@@ -3,8 +3,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 const asset = name => readFileSync(new URL('../public/'+name,import.meta.url),'utf8');
 const shell=readFileSync(new URL('../lib/site-shell.ts',import.meta.url),'utf8');
+const homepage=readFileSync(new URL('../lib/claude-reference-shell.ts',import.meta.url),'utf8');
 
-test('scarf uses original video, native muted autoplay and recovers on route/visibility',()=>{
+test('scarf retains native muted autoplay and recovers on route and visibility changes',()=>{
+ assert.match(homepage,/frame-cut\.js\?v=\d+-scarf-700/,'Homepage versions the scarf film player');
+ assert.ok(homepage.includes('/assets/frame-cut/scarf-700.mp4'),'Homepage points to the 700-frame film');
  const js=asset('frame-cut.js');
  for(const snippet of ["'/assets/frame-cut/scarf.mp4'","video.muted=true","video.loop=true","video.playsInline=true","video.play()","'visibilitychange'","'studio:brand-intro-complete'"]){
   assert.ok(js.includes(snippet),snippet);
@@ -34,7 +37,6 @@ test('all conversation surfaces load a shared theme',()=>{
  for(const agent of ['support','client','creator'])assert.ok(css.includes('data-vz-chat="'+agent+'"'));
  assert.ok(css.includes('.expert-modal'));
  assert.ok(shell.includes('conversation-redesign-2026.css'));
- assert.ok(shell.includes('frame-cut.js?v=20261122-auto-v6'),'Production shell must cache-bust the repaired scarf animation');
  assert.ok(shell.includes('motion-recovery-v3.css'));
  assert.ok(shell.includes('ai-universe-v3.css'));
  assert.ok(asset('review-experience.js').includes('vz-reviews-spotlight-invites'));

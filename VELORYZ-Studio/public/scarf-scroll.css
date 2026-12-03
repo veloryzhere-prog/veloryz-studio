@@ -1,0 +1,60 @@
+.scarf-scroll[data-scarf-scroll] {
+  position: relative;
+  --scarf-sticky-top: clamp(62px, 9svh, 100px);
+}
+.scarf-scroll[data-scroll-active]::after {
+  content: "";
+  display: block;
+  height: clamp(1400px, 235svh, 2400px);
+}
+.scarf-scroll[data-scarf-scroll] .scarf-sticky {
+  margin: 0 auto;
+  width: min(100%, 1120px, calc((100svh - var(--scarf-sticky-top) - 88px) * 16 / 9));
+}
+.scarf-scroll[data-scroll-active] .scarf-sticky {
+  position: sticky;
+  top: var(--scarf-sticky-top);
+}
+.scarf-scroll[data-scarf-scroll] .scarf-fabric {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #101115;
+  border-radius: clamp(12px, 2vw, 24px);
+}
+.scarf-scroll[data-scarf-scroll] .scarf-fabric > img,
+.scarf-scroll[data-scarf-scroll] .scarf-sequence-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.scarf-scroll[data-scarf-scroll] .sequence-ready > img { visibility: hidden; }
+.scarf-scroll[data-scarf-scroll] .scarf-sequence-canvas { visibility: hidden; pointer-events: none; }
+.scarf-scroll[data-scarf-scroll] .sequence-ready > .scarf-sequence-canvas { visibility: visible; }
+.scarf-scroll[data-scarf-scroll] .scarf-toolbar {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: .75rem 0;
+}
+.scarf-scroll[data-scarf-scroll] .scarf-toolbar input { flex: 1 1 8rem; min-width: 4rem; }
+.scarf-scroll[data-scarf-scroll] .scarf-position { min-width: 7ch; font-variant-numeric: tabular-nums; }
+.scarf-scroll[data-scarf-scroll] .scarf-toolbar [hidden] { display: none; }
+.scarf-scroll[data-scarf-scroll] :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.scarf-scroll-heading { margin-bottom: clamp(1rem, 4vw, 2rem); }
+.scarf-scroll-heading p { margin-top: .65rem; max-width: 36rem; }
+.vz-scarf-scroll { margin-block: clamp(3rem, 8vw, 7rem); }
+.scarf-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; }
+[data-scarf-playing] > .scarf-film { opacity: 1; }
+[data-scarf-playing] > .hero-image { visibility: hidden; }
+@media (max-width: 700px) {
+  .scarf-scroll[data-scroll-active]::after { height: clamp(850px, 145svh, 1450px); }
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  .scarf-scroll[data-scarf-scroll] { --scarf-sticky-top: 46px; }
+  .scarf-scroll[data-scroll-active]::after { height: 850px; }
+}

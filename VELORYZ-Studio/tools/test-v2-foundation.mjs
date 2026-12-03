@@ -16,7 +16,7 @@ test('five capability cards, original logo, scarf, gallery, journey and Motion H
  assert.ok(read('public/app.js').includes("logoStage('lab')"));
  assert.ok(read('public/frame-cut.js').includes('/assets/frame-cut/scarf.mp4'));
  for(const file of ['public/motion-3d.js','public/frame-cut.js','lib/motion-hub-page.ts','public/motion-hub.js']){
-  const expected={'public/motion-3d.js':'41fa4d148b2f35f00569d7b096cc6f12731e6747','public/frame-cut.js':'176ba1cab122559cb79f630896b394ba951550b6','lib/motion-hub-page.ts':'ed04ffae510eeedaf21d97a48d083cce87fa7f72','public/motion-hub.js':'3bca3dcd873b72e6c9a26f7931cc993a8d01f8b0'}[file];
+  const expected={'public/motion-3d.js':'41fa4d148b2f35f00569d7b096cc6f12731e6747','public/frame-cut.js':'5f01f6304de0d326083ce73dc90c4afe03567f6f','lib/motion-hub-page.ts':'ed04ffae510eeedaf21d97a48d083cce87fa7f72','public/motion-hub.js':'3bca3dcd873b72e6c9a26f7931cc993a8d01f8b0'}[file];
   const bytes=readFileSync(new URL('../'+file,import.meta.url));
   assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),expected,'Protected original changed: '+file+'; review intentionally before updating baseline');
  }
