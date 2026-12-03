@@ -73,7 +73,7 @@ export function secureHtml(html:string,status=200,privatePage=false,forceProduct
  // R48 Creator assets; keep the existing compatibility API.
  html=html.replace(/((?:src|href)="\/creator-v4\.(?:js|css))(?:\?[^"]*)?"/g,'$1?v=20261126-r48"');
  // R47 marketplace assets are versioned separately from shared design tokens.
- html=html.replace(/((?:src|href)="\/veloryz-open-library\.(?:js|css))(?:\?[^"]*)?"/g,'$1?v=20261126-r47"');
+ html=html.replace(/((?:src|href)="\/veloryz-open-library\.(?:js|css))(?:\?[^"]*)?"/g,'$1?v=20261203-preview-studio"');
  // Keep R46 runtime and lazy WebGL import on one cache generation.
  html=html.replace(/(src="\/(?:motion-clock|smooth-scroll|frame-cut|motion-boot|motion-3d|reference-review-loop)\.js)(?:\?[^"]*)?"/g,'$1?v=20261126-r46"');
  // R52 assets must not be rewritten to the earlier cached release.

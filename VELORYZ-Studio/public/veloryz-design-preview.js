@@ -1,141 +1,176 @@
-/* VELORYZ Studio premium project and full-site preview controller.
-   Actual site motion runs in its own scrolling document; parent page never
-   fakes the website scroll. Sandbox intentionally omits allow-same-origin. */
-(()=>{'use strict';
-const data=document.getElementById('vz-design-data');
-const content=document.getElementById('vz-concept');
-const stage=document.getElementById('vz-stage');
-const caption=document.getElementById('vz-preview-caption');
-if(!data||!content||!stage)return;
-let design;
-try{design=JSON.parse(data.textContent||'{}')}catch{return}
-const live=design.mode==='immersive',id=design.id;
-let frame=null,currentPercent=0,readyTimer=0;
-const setStatus=message=>{if(caption)caption.textContent=message};
-const escape=s=>String(s||'');
-function updateProgress(value){
- currentPercent=Math.max(0,Math.min(100,Math.round(Number(value)||0)));
- const bar=document.getElementById('vz-progress-fill');
- const label=document.getElementById('vz-progress-text');
- if(bar)bar.style.transform='scaleX('+(currentPercent/100)+')';
- if(label)label.textContent=currentPercent+'%';
-}
-function placeholder(title,message){
- const box=document.createElement('div');box.className='vz-market-preview-unavailable';
- const mark=document.createElement('span');mark.textContent='VELORYZ / PREVIEW';
- const h=document.createElement('h2');h.textContent=title;
- const p=document.createElement('p');p.textContent=message;
- const a=document.createElement('a');a.href='/create/?reference='+encodeURIComponent(id);
- a.textContent='Customize with VELORYZ ↗';
- box.append(mark,h,p,a);if(design.demo&&/^https:\/\//.test(design.demo)){const source=document.createElement('a');source.href=design.demo;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Open publisher demo ↗';box.append(source);}content.replaceChildren(box);setStatus(message);
-}
-function imagePreview(){
- clearTimeout(readyTimer);frame=null;stage.dataset.previewState='visual';updateProgress(0);
- if(!design.image)return placeholder('Preview under preparation','A full interactive website has not been installed for this project. You can use the visual direction in your VELORYZ project brief.');
- const img=document.createElement('img');
- img.className='vz-market-screenshot';img.src=design.image;
- img.decoding='async';img.referrerPolicy='no-referrer';
- img.alt=design.name+' — actual publisher or repository project media';
- img.addEventListener('error',()=>{
-  if(!img.dataset.fallback&&design.fallbackImage&&img.src!==design.fallbackImage){
-   img.dataset.fallback='yes';img.src=design.fallbackImage;return;
-  }
-  placeholder('Preview temporarily unavailable','The original media host cannot supply this preview right now. You can still request a tailored design from the Studio.');
+/* The poster stays available while the sandboxed demo starts. */
+(() => {
+ 'use strict';
+ const data = document.getElementById('vz-design-data');
+ const content = document.getElementById('vz-concept');
+ const stage = document.getElementById('vz-stage');
+ if (!data || !content || !stage) return;
+
+ let design;
+ try { design = JSON.parse(data.textContent); } catch { return; }
+ const poster = content.querySelector('[data-vz-poster]');
+ const posterImage = poster.querySelector('img');
+ const caption = document.getElementById('vz-preview-caption');
+ const widthOutput = document.getElementById('vz-preview-width');
+ const zoom = document.querySelector('[data-vz-zoom]');
+ const restart = document.querySelector('[data-vz-restart]');
+ const progress = document.getElementById('vz-progress-fill');
+ const overflow = document.querySelector('.vz-market-immersive-app') || stage;
+ const devices = [...document.querySelectorAll('[data-vz-device]')].filter(el => el.tagName === 'BUTTON');
+ const dialog = document.getElementById('vz-studio-about');
+ const credits = document.getElementById('vz-made-with');
+ const referenceLabel = design.previewKind === 'studio-demo' ? 'Studio demo screenshot' :
+  design.previewKind === 'github-repository-cover' ? 'Repository cover' :
+  design.previewKind === 'upstream-screenshot' ? 'Source screenshot' : 'Design reference';
+ let frame, timer;
+
+ function setStatus(value) {
+  if (caption && caption.textContent !== value) caption.textContent = value;
+ }
+
+ function updateProgress(percent) {
+  if (progress) progress.style.transform = 'scaleX(' + (percent / 100) + ')';
+ }
+
+ function syncWidth() {
+  if (widthOutput) widthOutput.value = Math.round(content.clientWidth) + ' px';
+ }
+
+ function setPoster(state, message) {
+  poster.hidden = false;
+  stage.dataset.previewState = state;
+  if (frame) frame.tabIndex = -1;
+  if (zoom) zoom.hidden = !posterImage || posterImage.hidden;
+  if (restart) restart.disabled = true;
+  setStatus(message);
+ }
+
+ function showLive(event) {
+  clearTimeout(timer);
+  const focusedPoster = poster.contains(document.activeElement);
+  const wasReady = stage.dataset.previewState === 'ready';
+  poster.hidden = true;
+  frame.tabIndex = 0;
+  stage.dataset.previewState = 'ready';
+  if (zoom) zoom.hidden = true;
+  if (restart) restart.disabled = false;
+  setStatus(event.degraded ? 'Live demo · some media may be unavailable' : 'Live demo');
+  if (focusedPoster && !wasReady) content.focus({preventScroll:true});
+ }
+
+ function command(name) {
+  // The sandboxed document has an opaque origin. These commands contain no user data.
+  frame?.contentWindow?.postMessage({type:'veloryz:preview-command',id:design.id,command:name}, '*');
+ }
+
+ function loadSite() {
+  if (!design.isRunnable || !design.localSource) return;
+  clearTimeout(timer);
+  if (document.activeElement === frame) content.focus({preventScroll:true});
+  frame?.remove();
+  const iframe = document.createElement('iframe');
+  iframe.className = 'vz-market-live-iframe';
+  iframe.title = design.name + ' interactive demo';
+  iframe.setAttribute('sandbox', 'allow-scripts');
+  iframe.referrerPolicy = 'no-referrer';
+  iframe.addEventListener('load', () => {
+   if (frame !== iframe) return;
+   command('report');
+  });
+  iframe.src = design.localSource + '?v=20261203-preview-studio';
+  frame = iframe;
+  setPoster('loading', 'Loading live demo…');
+  updateProgress(0);
+  content.append(iframe);
+  timer = setTimeout(() => {
+   if (frame === iframe && stage.dataset.previewState === 'loading') {
+    setPoster('fallback', 'Live demo is taking longer · ' + referenceLabel + ' shown');
+   }
+  }, 7000);
+ }
+
+ window.addEventListener('message', event => {
+  if (!frame || event.source !== frame.contentWindow || event.origin !== 'null') return;
+  const msg = event.data;
+  if (msg?.id !== design.id) return;
+  if (msg.type === 'veloryz:preview-ready' && msg.ok === true) showLive(msg);
+  if (msg.type === 'veloryz:preview-progress' && stage.dataset.previewState === 'ready' &&
+      Number.isFinite(msg.percent) && msg.percent >= 0 && msg.percent <= 100) updateProgress(msg.percent);
  });
- content.replaceChildren(img);
- setStatus((design.previewKind==='upstream-screenshot'?'Source screenshot':design.previewKind==='github-repository-cover'?'Repository cover':'Source reference')+' · interactive preview unavailable');
-}
-function loadSite(){
- clearTimeout(readyTimer);stage.dataset.previewState='loading';updateProgress(0);
- if(!design.isRunnable||!design.localSource){imagePreview();return}
- const iframe=document.createElement('iframe');
- iframe.className='vz-market-live-iframe';
- iframe.title=escape(design.name)+' — original website, scroll to explore';
- iframe.src=design.localSource+'?v=20261126-r43';
- iframe.loading='eager';
- iframe.referrerPolicy='strict-origin-when-cross-origin';
- // Browser-enforced opaque origin isolates upstream source from Studio login/DOM.
- // Do NOT add allow-same-origin to this sandbox.
- iframe.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-pointer-lock');
- iframe.setAttribute('allow','fullscreen');
- iframe.addEventListener('load',()=>{
-  if(frame!==iframe||stage.dataset.previewState==='ready')return;
-  setStatus('Checking the original website assets…');
-  command('report');
- },{once:true});
- iframe.addEventListener('error',()=>{if(frame!==iframe)return;if(design.image)imagePreview();else placeholder('Website temporarily unavailable','The preview could not load. The Studio can still help you scope this direction.')},{once:true});
- frame=iframe;
- content.replaceChildren(iframe);
- readyTimer=setTimeout(()=>{if(frame===iframe&&stage.dataset.previewState!=='ready')imagePreview()},18000);
- setStatus('Loading the real website...');
-}
-function command(name,delta=0){
- if(!frame?.contentWindow)return;
- // No secrets or user data pass through the untrusted iframe boundary.
- frame.contentWindow.postMessage({type:'veloryz:preview-command',id,command:name,delta:Math.max(-1800,Math.min(1800,Math.round(delta)))},'*');
-}
-window.addEventListener('message',event=>{
- if(!frame?.contentWindow||event.source!==frame.contentWindow)return;
- const msg=event.data;
- if(!msg||msg.id!==id)return;
- if(msg.type==='veloryz:preview-ready'){if(msg.ok===true){clearTimeout(readyTimer);stage.dataset.previewState='ready';setStatus('Interactive preview · scroll inside the website');}return;}
- if(msg.type!=='veloryz:preview-progress')return;
- const percent=Number(msg.percent);
- if(Number.isFinite(percent)&&percent>=0&&percent<=100)updateProgress(percent);
-});
-loadSite();
-document.addEventListener('click',event=>{
- const control=event.target.closest('[data-vz-device],[data-vz-restart],[data-vz-reload],[data-vz-fullscreen],[data-vz-close],#vz-made-with');
- if(!control)return;
- if(control.dataset.vzDevice){
-  const width=control.dataset.vzDevice;
-  if(!['desktop','tablet','mobile'].includes(width))return;
-  stage.dataset.vzDevice=width;
-  document.querySelectorAll('[data-vz-device]').forEach(button=>button.setAttribute('aria-pressed',String(button===control)));
-  setStatus('Viewport: '+width+(stage.dataset.previewState==='ready'?' · interactive website':stage.dataset.previewState==='loading'?' · checking website':' · visual reference'));
-  command('report');
-  return;
+
+ function fallbackImage(image) {
+  const fallback = image.dataset.fallbackSrc;
+  if (fallback && !image.dataset.fallbackTried && image.src !== fallback) {
+   image.dataset.fallbackTried = '1';
+   image.src = fallback;
+   return;
+  }
+  image.hidden = true;
+  if (image === posterImage) {
+   poster.querySelector('.vz-view-empty').hidden = false;
+   if (zoom) zoom.hidden = true;
+   if (!design.isRunnable) setStatus(design.demo ? 'Publisher demo available' : 'Source information');
+  }
  }
- if(control.matches('[data-vz-restart]')){if(frame)command('top');else content.scrollTop=0;setStatus('Returned to the beginning of the preview');return}
- if(control.matches('[data-vz-reload]')){loadSite();return}
- if(control.matches('[data-vz-fullscreen]')){
-  if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});return}
-  stage.requestFullscreen?.().catch(()=>setStatus('Fullscreen is unavailable on this device.'));
-  return;
+
+ document.addEventListener('error', event => {
+  if (event.target instanceof HTMLImageElement && event.target.hasAttribute('data-fallback-src')) fallbackImage(event.target);
+ }, true);
+ for (const image of document.querySelectorAll('img[data-fallback-src]')) {
+  if (image.complete && !image.naturalWidth) fallbackImage(image);
  }
- const dlg=document.getElementById('vz-studio-about');
- if(control.id==='vz-made-with'){if(dlg?.showModal)dlg.showModal();return}
- if(control.matches('[data-vz-close]'))dlg?.close?.();
-});
-const dlg=document.getElementById('vz-studio-about');
-dlg?.addEventListener('click',event=>{if(event.target===dlg)dlg.close()});
-// When user wheels over a static preview overlay (badge / shell), forward it to
-// the real website instead of making the outer page move while the site stays put.
-// Native mouse wheel *inside* the iframe remains untouched.
-stage.addEventListener('wheel',event=>{
- if(!frame||!design.isRunnable)return;
- if(event.target.closest('button,a'))return;
- event.preventDefault();
- command('wheel',event.deltaY);
-},{passive:false});
-// Full viewer is 100dvh and cannot scroll externally. Touch/mouse/trackpad
-// inside the iframe scroll the source document itself, driving IntersectionObserver,
-// CSS scroll timelines, Lenis, GSAP ScrollTrigger and native scroll effects.
-if(live){
- window.addEventListener('wheel',event=>{
-  if(!frame||!design.isRunnable)return;
-  if(event.target.closest('button,a,.vz-market-devices'))return;
-  if(stage.contains(event.target))return; // stage already forwards its overlay wheel
-  event.preventDefault();command('wheel',event.deltaY);
- },{passive:false});
-}
-document.addEventListener('error',event=>{
- const node=event.target;
- if(!(node instanceof HTMLImageElement))return;
- if(!node.matches('.vz-market-cover,.vz-market-related-card img'))return;
- const fallback=node.dataset.fallbackSrc;
- if(fallback&&!node.dataset.fallbackTried&&node.src!==fallback){
-  node.dataset.fallbackTried='1';node.src=fallback;
- }else node.style.opacity='.2';
-},true);
+
+ function selectDevice(value) {
+  stage.dataset.vzDevice = value;
+  devices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.vzDevice === value)));
+  syncWidth();
+ }
+
+ const initialDevice = new URL(location.href).searchParams.get('viewport');
+ selectDevice(devices.some(button => button.dataset.vzDevice === initialDevice) ? initialDevice :
+  (matchMedia('(max-width: 550px)').matches ? 'mobile' : 'desktop'));
+ for (const button of devices) button.addEventListener('click', () => {
+  selectDevice(button.dataset.vzDevice);
+  if (design.mode === 'immersive') {
+   const url = new URL(location.href);
+   url.searchParams.set('viewport', button.dataset.vzDevice);
+   history.replaceState(history.state, '', url);
+  }
+ });
+ if (typeof ResizeObserver === 'function') new ResizeObserver(syncWidth).observe(content);
+
+ for (const button of document.querySelectorAll('[data-vz-reload]')) {
+  button.hidden = !design.isRunnable;
+  button.addEventListener('click', loadSite);
+ }
+ restart?.addEventListener('click', () => command('top'));
+ zoom?.addEventListener('click', () => {
+  const active = poster.classList.toggle('vz-view-actual');
+  zoom.setAttribute('aria-pressed', String(active));
+  zoom.textContent = active ? 'Fit artwork' : 'Actual size';
+  poster.scrollTo({top:0,left:0,behavior:'instant'});
+ });
+ const fullscreen = document.querySelector('[data-vz-fullscreen]');
+ if (fullscreen) {
+  fullscreen.hidden = !document.fullscreenEnabled || !overflow.requestFullscreen;
+  fullscreen.addEventListener('click', async () => {
+   try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await overflow.requestFullscreen();
+   } catch { setStatus('This browser could not open fullscreen'); }
+  });
+  document.addEventListener('fullscreenchange', () => {
+   fullscreen.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+   syncWidth();
+  });
+ }
+ credits?.addEventListener('click', () => dialog?.showModal());
+ dialog?.addEventListener('close', () => credits?.focus());
+ if (design.isRunnable && design.mode === 'detail' && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+   if (entry.isIntersecting) { observer.disconnect(); loadSite(); }
+  }, {rootMargin:'160px'});
+  observer.observe(stage);
+ } else if (design.isRunnable) loadSite();
+ else setPoster('reference', design.demo ? referenceLabel + ' · publisher demo available' : referenceLabel);
 })();

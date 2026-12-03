@@ -70,7 +70,7 @@ async function waitForR9Deployment(){
     &&r20CssText.includes('.vz-r20-skip')
     &&r20JsText.includes("skip.textContent='Skip to main content'")
     &&homeHtmlText.includes('name="veloryz-experience-release" content="public-experience-20261124-r29"')
-    &&designText.includes('/veloryz-open-library.js?v=20261126-r47')
+    &&designText.includes('/veloryz-open-library.js?v=20261203-preview-studio')
     &&designText.includes('/veloryz-experience-r20.js?v=20261126-r42')
     &&creatorHtmlText.includes('/creator-v4.css?v=20261126-r48')
     &&creatorHtmlText.includes('/creator-v4.js?v=20261126-r48');
