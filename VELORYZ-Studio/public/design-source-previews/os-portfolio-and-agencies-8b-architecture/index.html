@@ -19,15 +19,47 @@
 <meta property="og:image" content="https://your-domain.example/preview.png" data-8b-placeholder="og-image">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%231a2430'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%23e7a36a'%3EM%3C%2Ftext%3E%3C%2Fsvg%3E" data-8b-placeholder="favicon">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
 /* latin-ext */
-
+@font-face {
+  font-family: 'Mozilla Headline';
+  font-style: normal;
+  font-weight: 500 700;
+  font-stretch: 75%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=QGYez-UXahmCOps4kyMKGuSA9pYt2_P-w2kFrS88o6dLYRvBSDSOuerB_FOB0oZ3bj6fbVaIV-ylzu14cYFNag&skey=523b0818d0b52296&v=v1) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 /* latin */
-
+@font-face {
+  font-family: 'Mozilla Headline';
+  font-style: normal;
+  font-weight: 500 700;
+  font-stretch: 75%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=QGYez-UXahmCOps4kyMKGuSA9pYt2_P-w2kFrS88o6dLYRvBSDSOuerB_FOB0oZ3bj6fbVaIV-ylzu14cY9Nag&skey=523b0818d0b52296&v=v1) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /* latin-ext */
-
+@font-face {
+  font-family: 'Mozilla Text';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=SZcY3FrnJ7S7WZIff2mJ7Tbp4zu7ULu3HkPOB4UcXttzpVE0mnxxlfnZBaApizc&skey=54da1218099dcf20&v=v1) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 /* latin */
-
+@font-face {
+  font-family: 'Mozilla Text';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=SZcY3FrnJ7S7WZIff2mJ7Tbp4zu7ULu3HkPOB4UcXttzpVE0mnxxlfnZBaAnizc&skey=54da1218099dcf20&v=v1) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 </style>
 <style data-8b-part="layers">
 @layer tokens, base, atoms, layout, sections, scenes;
@@ -668,7 +700,7 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
 <script data-8b-part="motion-gate">
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
 </script>
-<script src="/veloryz-preview-motion-bridge.js?v=20261203-preview-studio-2" async></script></head>
+<script src="/veloryz-preview-motion-bridge.js?v=20261126-r43" async></script></head>
 <body class="m-text">
 <!-- navigation: top bar: wordmark, four section links, Bring us a plot button; phone menu overlay -->
 <header id="navigation" data-8b-section="navigation">
@@ -700,14 +732,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="opening" data-8b-section="opening" aria-labelledby="op-title">
   <div class="op__stage" role="img" aria-label="A street of pastel apartment blocks under a pale sky, smeared into vertical slabs of colour">
     <div class="op__sky"></div>
-    <div class="op__slab"><div class="op__rise"><img class="op__img" src="./photo-1788263191133-f97e2749972d.webp" alt="" width="1600" height="1067" fetchpriority="high"></div></div>
-    <div class="op__slab"><div class="op__rise"><img class="op__img" src="./photo-1788263191133-f97e2749972d.webp" alt="" width="1600" height="1067"></div></div>
-    <div class="op__slab"><div class="op__rise"><img class="op__img" src="./photo-1788263191133-f97e2749972d.webp" alt="" width="1600" height="1067"></div></div>
-    <div class="op__slab"><div class="op__rise"><img class="op__img" src="./photo-1788263191133-f97e2749972d.webp" alt="" width="1600" height="1067"></div></div>
-    <div class="op__slab"><div class="op__rise"><img class="op__img" src="./photo-1788263191133-f97e2749972d.webp" alt="" width="1600" height="1067"></div></div>
-    <div class="op__slab"><div class="op__rise"><img class="op__img" src="./photo-1788263191133-f97e2749972d.webp" alt="" width="1600" height="1067"></div></div>
-    <div class="op__slab op__slab--gap"><div class="op__rise"><img class="op__img" src="./photo-1788263191133-f97e2749972d.webp" alt="" width="1600" height="1067"></div></div>
-    <div class="op__floor"><div class="op__rise"><img class="op__img" src="./photo-1788263191133-f97e2749972d.webp" alt="" width="1600" height="1067"></div></div>
+    <div class="op__slab"><div class="op__rise"><img class="op__img" src="https://images.unsplash.com/photo-1788263191133-f97e2749972d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cGFzdGVsJTIwYnVpbGRpbmclMjBzdHJlZXQlMjBwZWRlc3RyaWFufGVufDF8MHx8fDE3OTEyOTUyMjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="" width="1600" height="1067" fetchpriority="high"></div></div>
+    <div class="op__slab"><div class="op__rise"><img class="op__img" src="https://images.unsplash.com/photo-1788263191133-f97e2749972d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cGFzdGVsJTIwYnVpbGRpbmclMjBzdHJlZXQlMjBwZWRlc3RyaWFufGVufDF8MHx8fDE3OTEyOTUyMjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="" width="1600" height="1067"></div></div>
+    <div class="op__slab"><div class="op__rise"><img class="op__img" src="https://images.unsplash.com/photo-1788263191133-f97e2749972d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cGFzdGVsJTIwYnVpbGRpbmclMjBzdHJlZXQlMjBwZWRlc3RyaWFufGVufDF8MHx8fDE3OTEyOTUyMjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="" width="1600" height="1067"></div></div>
+    <div class="op__slab"><div class="op__rise"><img class="op__img" src="https://images.unsplash.com/photo-1788263191133-f97e2749972d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cGFzdGVsJTIwYnVpbGRpbmclMjBzdHJlZXQlMjBwZWRlc3RyaWFufGVufDF8MHx8fDE3OTEyOTUyMjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="" width="1600" height="1067"></div></div>
+    <div class="op__slab"><div class="op__rise"><img class="op__img" src="https://images.unsplash.com/photo-1788263191133-f97e2749972d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cGFzdGVsJTIwYnVpbGRpbmclMjBzdHJlZXQlMjBwZWRlc3RyaWFufGVufDF8MHx8fDE3OTEyOTUyMjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="" width="1600" height="1067"></div></div>
+    <div class="op__slab"><div class="op__rise"><img class="op__img" src="https://images.unsplash.com/photo-1788263191133-f97e2749972d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cGFzdGVsJTIwYnVpbGRpbmclMjBzdHJlZXQlMjBwZWRlc3RyaWFufGVufDF8MHx8fDE3OTEyOTUyMjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="" width="1600" height="1067"></div></div>
+    <div class="op__slab op__slab--gap"><div class="op__rise"><img class="op__img" src="https://images.unsplash.com/photo-1788263191133-f97e2749972d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cGFzdGVsJTIwYnVpbGRpbmclMjBzdHJlZXQlMjBwZWRlc3RyaWFufGVufDF8MHx8fDE3OTEyOTUyMjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="" width="1600" height="1067"></div></div>
+    <div class="op__floor"><div class="op__rise"><img class="op__img" src="https://images.unsplash.com/photo-1788263191133-f97e2749972d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cGFzdGVsJTIwYnVpbGRpbmclMjBzdHJlZXQlMjBwZWRlc3RyaWFufGVufDF8MHx8fDE3OTEyOTUyMjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="" width="1600" height="1067"></div></div>
   </div>
   <div class="op__first">
     <div class="op__copy">
@@ -738,7 +770,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-5">Walk the frontage. Each one stands at its real width, on a plot that had been empty for decades.</p>
       </div>
       <article class="bl__item" style="--plot: 4.1; --h: 60">
-        <div class="bl__photo"><div class="bl__shift"><img class="bl__img" src="./photo-1746426693858-0b7096bbe90d.webp" alt="A narrow white building with one tall recessed window between two older houses" width="1600" height="2137" loading="lazy"></div></div>
+        <div class="bl__photo"><div class="bl__shift"><img class="bl__img" src="https://images.unsplash.com/photo-1746426693858-0b7096bbe90d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bW9kZXJuJTIwbmFycm93JTIwaG91c2UlMjBmYWNhZGV8ZW58MXwxfHx8MTc5MTI5NTQ0OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A narrow white building with one tall recessed window between two older houses" width="1600" height="2137" loading="lazy"></div></div>
         <div class="bl__plate">
           <h3 class="m-text-6">11 Kerr Lane</h3>
           <p class="m-text-4">4.1 m plot · 5 floors · 2023</p>
@@ -746,7 +778,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </article>
       <article class="bl__item" style="--plot: 6.2; --h: 50">
-        <div class="bl__photo"><div class="bl__shift"><img class="bl__img" src="./photo-1726000164777-1e9b9a523f79.webp" alt="A slim house with three cantilevered glass balconies above a garage" width="1600" height="2400" loading="lazy"></div></div>
+        <div class="bl__photo"><div class="bl__shift"><img class="bl__img" src="https://images.unsplash.com/photo-1726000164777-1e9b9a523f79?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8bW9kZXJuJTIwbmFycm93JTIwaG91c2UlMjBmYWNhZGV8ZW58MXwxfHx8MTc5MTI5NTQ0OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A slim house with three cantilevered glass balconies above a garage" width="1600" height="2400" loading="lazy"></div></div>
         <div class="bl__plate">
           <h3 class="m-text-6">4 Saltmarket Row</h3>
           <p class="m-text-4">6.2 m plot · 4 floors · 2021</p>
@@ -754,7 +786,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </article>
       <article class="bl__item" style="--plot: 7.8; --h: 44">
-        <div class="bl__photo"><div class="bl__shift"><img class="bl__img" src="./photo-1750360563453-1c02464f2e97.webp" alt="A pale house with a deep timber-framed window above a planted terrace by the water" width="1600" height="2135" loading="lazy" style="object-position: 50% 38%"></div></div>
+        <div class="bl__photo"><div class="bl__shift"><img class="bl__img" src="https://images.unsplash.com/photo-1750360563453-1c02464f2e97?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8bW9kZXJuJTIwbmFycm93JTIwaG91c2UlMjBmYWNhZGV8ZW58MXwxfHx8MTc5MTI5NTQ0OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A pale house with a deep timber-framed window above a planted terrace by the water" width="1600" height="2135" loading="lazy" style="object-position: 50% 38%"></div></div>
         <div class="bl__plate">
           <h3 class="m-text-6">Quay 27</h3>
           <p class="m-text-4">7.8 m plot · 3 floors · 2022</p>
@@ -762,7 +794,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </article>
       <article class="bl__item" style="--plot: 5.5; --h: 56">
-        <div class="bl__photo"><div class="bl__shift"><img class="bl__img" src="./photo-1730117574369-4aa95bebf655.webp" alt="A small folded grey concrete house with one large window over a parking space" width="1600" height="2400" loading="lazy"></div></div>
+        <div class="bl__photo"><div class="bl__shift"><img class="bl__img" src="https://images.unsplash.com/photo-1730117574369-4aa95bebf655?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bW9kZXJuJTIwbmFycm93JTIwaG91c2UlMjBmYWNhZGV8ZW58MXwxfHx8MTc5MTI5NTQ0OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A small folded grey concrete house with one large window over a parking space" width="1600" height="2400" loading="lazy"></div></div>
         <div class="bl__plate">
           <h3 class="m-text-6">Mill &amp; Ash corner</h3>
           <p class="m-text-4">5.5 m plot · 2 floors · 2019</p>
@@ -770,7 +802,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </article>
       <article class="bl__item" style="--plot: 9; --h: 48">
-        <div class="bl__photo"><div class="bl__shift"><img class="bl__img" src="./photo-1582586587646-b55bb2058ea4.webp" alt="A narrow house clad in dark timber with tall dark-framed windows" width="1600" height="2400" loading="lazy" style="object-position: 50% 40%"></div></div>
+        <div class="bl__photo"><div class="bl__shift"><img class="bl__img" src="https://images.unsplash.com/photo-1582586587646-b55bb2058ea4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bW9kZXJuJTIwYXBhcnRtZW50JTIwZmFjYWRlJTIwdGltYmVyfGVufDF8MXx8fDE3OTEyOTczNTV8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A narrow house clad in dark timber with tall dark-framed windows" width="1600" height="2400" loading="lazy" style="object-position: 50% 40%"></div></div>
         <div class="bl__plate">
           <h3 class="m-text-6">18 Weir Road</h3>
           <p class="m-text-4">9 m plot · 4 floors · 2024</p>
@@ -795,8 +827,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <div class="sc__stage">
       <div class="sc__frame">
-        <div class="m-photo sc__photo"><img class="m-photo__img" src="./photo-1764237769304-fc44eb3109e5.webp" alt="Two people walk past a long white wall under a striped red and grey roof" width="1600" height="1030" loading="lazy"></div>
-        <div class="sc__smear" aria-hidden="true"><img src="./photo-1764237769304-fc44eb3109e5.webp" alt="" width="1600" height="1030" loading="lazy"></div>
+        <div class="m-photo sc__photo"><img class="m-photo__img" src="https://images.unsplash.com/photo-1764237769304-fc44eb3109e5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8bWluaW1hbCUyMGZhY2FkZSUyMHN0cmVldCUyMHdhbGtpbmclMjBwZXJzb258ZW58MXwwfHx8MTc5MTI5NTIyM3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="Two people walk past a long white wall under a striped red and grey roof" width="1600" height="1030" loading="lazy"></div>
+        <div class="sc__smear" aria-hidden="true"><img src="https://images.unsplash.com/photo-1764237769304-fc44eb3109e5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8bWluaW1hbCUyMGZhY2FkZSUyMHN0cmVldCUyMHdhbGtpbmclMjBwZXJzb258ZW58MXwwfHx8MTc5MTI5NTIyM3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="" width="1600" height="1030" loading="lazy"></div>
         <div class="sc__line" aria-hidden="true"></div>
         <ol class="sc__axis" aria-hidden="true">
           <li class="m-text-4 sc__tick">First light</li>
@@ -894,7 +926,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <figcaption><strong class="m-text-6">Margit Holm</strong><span>Weir Road</span></figcaption>
       </figure>
     </div>
-    <div class="m-photo nb__photo" data-8b-motion="resolve"><img class="m-photo__img" src="./photo-1764866261011-1fdfb1b45c4b.webp" alt="Two terraced houses side by side, one painted yellow and one pale blue" width="1600" height="1994" loading="lazy"></div>
+    <div class="m-photo nb__photo" data-8b-motion="resolve"><img class="m-photo__img" src="https://images.unsplash.com/photo-1764866261011-1fdfb1b45c4b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8cGFzdGVsJTIwZmFjYWRlJTIwc2h1dHRlcnN8ZW58MXwxfHx8MTc5MTI5NzM1Nnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="Two terraced houses side by side, one painted yellow and one pale blue" width="1600" height="1994" loading="lazy"></div>
     <div class="nb__floor" aria-hidden="true"></div>
   </div>
 </section>
@@ -908,13 +940,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <div class="fl__stage">
       <div class="fl__frame" role="img" aria-label="A narrow seven-storey building with vertical orange timber fins between two low houses">
-        <div class="fl__slice"><img src="./photo-1656917861513-0092a6401afd.webp" alt="" width="1600" height="2409" loading="lazy"></div>
-        <div class="fl__slice"><img src="./photo-1656917861513-0092a6401afd.webp" alt="" width="1600" height="2409" loading="lazy"></div>
-        <div class="fl__slice"><img src="./photo-1656917861513-0092a6401afd.webp" alt="" width="1600" height="2409" loading="lazy"></div>
-        <div class="fl__slice"><img src="./photo-1656917861513-0092a6401afd.webp" alt="" width="1600" height="2409" loading="lazy"></div>
-        <div class="fl__slice"><img src="./photo-1656917861513-0092a6401afd.webp" alt="" width="1600" height="2409" loading="lazy"></div>
-        <div class="fl__slice"><img src="./photo-1656917861513-0092a6401afd.webp" alt="" width="1600" height="2409" loading="lazy"></div>
-        <div class="fl__slice"><img src="./photo-1656917861513-0092a6401afd.webp" alt="" width="1600" height="2409" loading="lazy"></div>
+        <div class="fl__slice"><img src="https://images.unsplash.com/photo-1656917861513-0092a6401afd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bW9kZXJuJTIwbmFycm93JTIwaG91c2UlMjBmYWNhZGV8ZW58MXwxfHx8MTc5MTI5NTQ0OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=420&amp;q=60" alt="" width="1600" height="2409" loading="lazy"></div>
+        <div class="fl__slice"><img src="https://images.unsplash.com/photo-1656917861513-0092a6401afd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bW9kZXJuJTIwbmFycm93JTIwaG91c2UlMjBmYWNhZGV8ZW58MXwxfHx8MTc5MTI5NTQ0OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=420&amp;q=60" alt="" width="1600" height="2409" loading="lazy"></div>
+        <div class="fl__slice"><img src="https://images.unsplash.com/photo-1656917861513-0092a6401afd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bW9kZXJuJTIwbmFycm93JTIwaG91c2UlMjBmYWNhZGV8ZW58MXwxfHx8MTc5MTI5NTQ0OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=420&amp;q=60" alt="" width="1600" height="2409" loading="lazy"></div>
+        <div class="fl__slice"><img src="https://images.unsplash.com/photo-1656917861513-0092a6401afd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bW9kZXJuJTIwbmFycm93JTIwaG91c2UlMjBmYWNhZGV8ZW58MXwxfHx8MTc5MTI5NTQ0OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=420&amp;q=60" alt="" width="1600" height="2409" loading="lazy"></div>
+        <div class="fl__slice"><img src="https://images.unsplash.com/photo-1656917861513-0092a6401afd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bW9kZXJuJTIwbmFycm93JTIwaG91c2UlMjBmYWNhZGV8ZW58MXwxfHx8MTc5MTI5NTQ0OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=420&amp;q=60" alt="" width="1600" height="2409" loading="lazy"></div>
+        <div class="fl__slice"><img src="https://images.unsplash.com/photo-1656917861513-0092a6401afd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bW9kZXJuJTIwbmFycm93JTIwaG91c2UlMjBmYWNhZGV8ZW58MXwxfHx8MTc5MTI5NTQ0OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=420&amp;q=60" alt="" width="1600" height="2409" loading="lazy"></div>
+        <div class="fl__slice"><img src="https://images.unsplash.com/photo-1656917861513-0092a6401afd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bW9kZXJuJTIwbmFycm93JTIwaG91c2UlMjBmYWNhZGV8ZW58MXwxfHx8MTc5MTI5NTQ0OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=420&amp;q=60" alt="" width="1600" height="2409" loading="lazy"></div>
       </div>
     </div>
     <ol class="fl__list" data-8b-items=":scope > li" data-8b-fixed="7">
@@ -936,11 +968,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="m-text-5">We keep the office small on purpose: every plot is designed by the person who walked it.</p>
   </div>
   <ul class="st__row" data-8b-items=":scope > li" data-8b-fixed="5">
-    <li class="st__person" style="--studio-div-m-photo-translate-from-2: -34.483%; --studio-div-m-photo-translate-from-2-m: -55.619%"><div class="m-photo st__frame"><img class="m-photo__img" src="./photo-1772442198907-765685249ea4.webp" alt="A bearded man in a blue jacket studies a white architectural model at his desk" width="1600" height="2133" loading="lazy" style="object-position: 70% 40%"></div><p class="st__name"><strong class="m-text-6">Owen Marsh</strong><span>Founder, architect</span></p></li>
-    <li class="st__person" style="--studio-div-m-photo-translate-from-2: 36.364%; --studio-div-m-photo-translate-from-2-m: 58.655%"><div class="m-photo st__frame"><img class="m-photo__img" src="./photo-1625642336708-0e401083494e.webp" alt="A woman with long dark hair in profile against a sunlit stone wall" width="1600" height="2400" loading="lazy" style="object-position: 62% 70%"></div><p class="st__name"><strong class="m-text-6">Hana Okafor</strong><span>Architect, scans and site</span></p></li>
-    <li class="st__person" style="--studio-div-m-photo-translate-from-2: -19.231%; --studio-div-m-photo-translate-from-2-m: -31.018%"><div class="m-photo st__frame"><img class="m-photo__img" src="./photo-1714023498720-ccb2fdaa6a7d.webp" alt="A young man in a pale blue sweater against a sage green wall" width="1600" height="2400" loading="lazy"></div><p class="st__name"><strong class="m-text-6">Leo Varga</strong><span>Architect, structure</span></p></li>
-    <li class="st__person" style="--studio-div-m-photo-translate-from-2: 61.538%; --studio-div-m-photo-translate-from-2-m: 99.262%"><div class="m-photo st__frame"><img class="m-photo__img" src="./photo-1625642336668-3d806204b975.webp" alt="A woman in a white shirt beside a pale curtain" width="1600" height="2400" loading="lazy" style="object-position: 60% 40%"></div><p class="st__name"><strong class="m-text-6">Mei Lindqvist</strong><span>Project lead, planning</span></p></li>
-    <li class="st__person" style="--studio-div-m-photo-translate-from-2: -31.25%; --studio-div-m-photo-translate-from-2-m: -50.405%"><div class="m-photo st__frame"><img class="m-photo__img" src="./photo-1620058833760-3655c04bbf16.webp" alt="A young person in a dark T-shirt against a grey wall" width="1600" height="2400" loading="lazy"></div><p class="st__name"><strong class="m-text-6">Jun Park</strong><span>Model maker</span></p></li>
+    <li class="st__person" style="--studio-div-m-photo-translate-from-2: -34.483%; --studio-div-m-photo-translate-from-2-m: -55.619%"><div class="m-photo st__frame"><img class="m-photo__img" src="https://images.unsplash.com/photo-1772442198907-765685249ea4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8YXJjaGl0ZWN0JTIwcG9ydHJhaXQlMjBzdHVkaW98ZW58MXwxfHx8MTc5MTI5NTQ3M3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A bearded man in a blue jacket studies a white architectural model at his desk" width="1600" height="2133" loading="lazy" style="object-position: 70% 40%"></div><p class="st__name"><strong class="m-text-6">Owen Marsh</strong><span>Founder, architect</span></p></li>
+    <li class="st__person" style="--studio-div-m-photo-translate-from-2: 36.364%; --studio-div-m-photo-translate-from-2-m: 58.655%"><div class="m-photo st__frame"><img class="m-photo__img" src="https://images.unsplash.com/photo-1625642336708-0e401083494e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHBvcnRyYWl0JTIwd29tYW4lMjBwbGFpbiUyMHdhbGwlMjBuYXR1cmFsJTIwbGlnaHR8ZW58MXwxfHx8MTc5MTI5NTQ3MXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A woman with long dark hair in profile against a sunlit stone wall" width="1600" height="2400" loading="lazy" style="object-position: 62% 70%"></div><p class="st__name"><strong class="m-text-6">Hana Okafor</strong><span>Architect, scans and site</span></p></li>
+    <li class="st__person" style="--studio-div-m-photo-translate-from-2: -19.231%; --studio-div-m-photo-translate-from-2-m: -31.018%"><div class="m-photo st__frame"><img class="m-photo__img" src="https://images.unsplash.com/photo-1714023498720-ccb2fdaa6a7d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHBvcnRyYWl0JTIwbWFuJTIwcGxhaW4lMjB3YWxsJTIwZGF5bGlnaHR8ZW58MXwxfHx8MTc5MTI5NTQ3Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A young man in a pale blue sweater against a sage green wall" width="1600" height="2400" loading="lazy"></div><p class="st__name"><strong class="m-text-6">Leo Varga</strong><span>Architect, structure</span></p></li>
+    <li class="st__person" style="--studio-div-m-photo-translate-from-2: 61.538%; --studio-div-m-photo-translate-from-2-m: 99.262%"><div class="m-photo st__frame"><img class="m-photo__img" src="https://images.unsplash.com/photo-1625642336668-3d806204b975?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8cG9ydHJhaXQlMjB3b21hbiUyMHBsYWluJTIwd2FsbCUyMG5hdHVyYWwlMjBsaWdodHxlbnwxfDF8fHwxNzkxMjk1NDcxfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A woman in a white shirt beside a pale curtain" width="1600" height="2400" loading="lazy" style="object-position: 60% 40%"></div><p class="st__name"><strong class="m-text-6">Mei Lindqvist</strong><span>Project lead, planning</span></p></li>
+    <li class="st__person" style="--studio-div-m-photo-translate-from-2: -31.25%; --studio-div-m-photo-translate-from-2-m: -50.405%"><div class="m-photo st__frame"><img class="m-photo__img" src="https://images.unsplash.com/photo-1620058833760-3655c04bbf16?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8cG9ydHJhaXQlMjBtYW4lMjBwbGFpbiUyMHdhbGwlMjBkYXlsaWdodHxlbnwxfDF8fHwxNzkxMjk1NDcyfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A young person in a dark T-shirt against a grey wall" width="1600" height="2400" loading="lazy"></div><p class="st__name"><strong class="m-text-6">Jun Park</strong><span>Model maker</span></p></li>
   </ul>
 </section>
 
@@ -964,7 +996,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- contact: enquiry form between two street-photo slabs, then address, phone, email and hours (animation: scene:contact) -->
 <section id="contact" data-8b-section="contact" data-tone="dark" aria-labelledby="ct-title">
   <div class="ct__stage">
-    <div class="ct__slab ct__slab--l" aria-hidden="true"><img src="./photo-1788263191133-f97e2749972d.webp" alt="" width="1600" height="1067"></div>
+    <div class="ct__slab ct__slab--l" aria-hidden="true"><img src="https://images.unsplash.com/photo-1788263191133-f97e2749972d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cGFzdGVsJTIwYnVpbGRpbmclMjBzdHJlZXQlMjBwZWRlc3RyaWFufGVufDF8MHx8fDE3OTEyOTUyMjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="" width="1600" height="1067"></div>
     <form data-8b-placeholder="form" class="m-block ct__form" action="#" method="post" novalidate>
       <h2 class="m-text-3" id="ct-title">Bring us a plot</h2>
       <p class="m-text-5">Send an address and a rough width. We reply within a week, usually with a date to walk it together.</p>
@@ -976,10 +1008,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <label class="m-field"><span class="m-field__label">You are</span><select class="m-field__input" name="role"><option>The owner</option><option>A neighbour</option><option>Buying it</option><option>Just curious</option></select></label>
         <label class="m-field ct__wide"><span class="m-field__label">Anything we should know</span><textarea class="m-field__input" name="message" rows="4"></textarea></label>
       </div>
-      <p><button class="m-btn" type="button" data-demo-submit><span class="m-btn__label">Try demo form</span></button></p>
-      <p class="ct__status" role="status" hidden data-sent-text="Demo complete. No message was sent." data-error-text="Please add your name, an email address and the address of the plot."></p>
+      <p><button class="m-btn" type="submit"><span class="m-btn__label">Send the plot</span></button></p>
+      <p class="ct__status" role="status" hidden data-sent-text="Thank you. We will write within a week with a date to walk the plot." data-error-text="Please add your name, an email address and the address of the plot."></p>
     </form>
-    <div class="ct__slab ct__slab--r" aria-hidden="true"><img src="./photo-1788263191133-f97e2749972d.webp" alt="" width="1600" height="1067"></div>
+    <div class="ct__slab ct__slab--r" aria-hidden="true"><img src="https://images.unsplash.com/photo-1788263191133-f97e2749972d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cGFzdGVsJTIwYnVpbGRpbmclMjBzdHJlZXQlMjBwZWRlc3RyaWFufGVufDF8MHx8fDE3OTEyOTUyMjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="" width="1600" height="1067"></div>
   </div>
   <dl class="ct__details">
     <div><dt class="m-text-4">Studio</dt><dd>Ropewalk Yard 9<br>Bristol BS1 6XN</dd></div>
@@ -1017,7 +1049,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </ul>
     </div>
   </div>
-  <p class="ft__legal">© 2026 Midblock Architects Ltd. Registered in England.</p>
+  <p class="ft__legal">© 2026 Midblock Architects Ltd. Registered in England. · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
 </footer>
 <script data-8b-part="section-script:navigation">
 (() => {
@@ -1053,15 +1085,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   const form = document.querySelector('#contact .ct__form');
   if (!form) return;
   const status = form.querySelector('.ct__status');
-  const tryDemoForm = event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
     const ok = ['name', 'email', 'plot'].every(name => form.elements[name].value.trim()) && form.elements.email.checkValidity();
     status.textContent = ok ? status.dataset.sentText : status.dataset.errorText;
     status.hidden = false;
     if (ok) form.reset();
-  };
-  form.addEventListener('submit', tryDemoForm);
-  form.querySelector('[data-demo-submit]').addEventListener('click', tryDemoForm);
+  });
 })();
 </script>
 <script data-8b-part="motion-kit">
