@@ -25,7 +25,7 @@ for(let attempt=1;attempt<=maxAttempts;attempt++){
   ]);
   const exact=[home,creator,designPage,docsPage,designDetail].every(p=>p.status===200&&p.commit===expectedCommit&&p.body.includes('/veloryz-design-system-r45.css?v=20261126-r45'));
   const publicOK=exact&&[home,creator,designPage].every(p=>p.header===release&&p.body.includes('name="veloryz-ui-release"'));
-  const detailOK=designDetail.body.includes('/veloryz-design-preview.js?v=20261203-preview-studio')&&docsPage.body.includes('<main');
+  const detailOK=designDetail.body.includes('/veloryz-design-preview.js?v=20261203-preview-studio-2')&&docsPage.body.includes('<main');
   if(publicOK&&detailOK){
    const silkAssets=['/veloryz-silk-2026.css','/veloryz-ui-2026.css','/veloryz-silk-2026.js'];
    const pagesLinked=[home,creator,designDetail].every(page=>silkAssets.every(asset=>page.body.includes(asset+'?v=20261123-route-r5')));

@@ -1,7 +1,7 @@
 /* Non-sensitive commands for the isolated, local design demo. */
 (() => {
  'use strict';
- const match = location.pathname.match(/^\/design-source-previews\/([a-z0-9-]+)\/index\.html$/);
+ const match = location.pathname.match(/^\/design-source-previews\/([a-z0-9-]+)(?:\/index\.html|\/)?$/);
  if (!match || window.parent === window) return;
  const id = match[1];
  const tell = (type, data) => parent.postMessage({type,id,...data}, '*');
