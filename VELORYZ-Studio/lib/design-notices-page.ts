@@ -8,11 +8,13 @@ export function renderDesignNoticesPage():string{
  const sources=[...catalog.items].sort((a,b)=>a.name.localeCompare(b.name));
  const records=sources.map(item=>{
   const local=item.importStatus==='real-upstream-html'&&/^[a-z0-9-]+$/.test(item.id);
+  const studioBundle=item.assetMode==='studio-bundle';
   const licenseLink=local?'/design-source-previews/'+item.id+'/LICENSE':'';
   const origin=/^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/?$/.test(item.source)?item.source:'';
   return '<details class="vz-legal-item" id="'+escape(item.id)+'"><summary><span>'+escape(item.name)+'</span><small>'+escape(item.author)+'</small></summary><div class="vz-legal-details">'+
-   '<p>Upstream license: '+escape(item.license)+'. '+(local?'Original HTML is included in the local VELORYZ preview.':'This source is listed for design research; a working application import is not claimed.')+'</p>'+
+   '<p>Upstream license: '+escape(item.license)+'. '+(studioBundle?'The local demo is adapted from the original source.':local?'Original HTML is included in the local VELORYZ preview.':'This source is listed for design research; a working application import is not claimed.')+'</p>'+
    (licenseLink?'<a href="'+escape(licenseLink)+'" target="_blank" rel="noopener">Read original license</a>':'')+
+   (studioBundle?'<a href="/design-source-previews/'+escape(item.id)+'/CREDITS.md" target="_blank" rel="noopener">Demo asset credits</a>':'')+
    (origin?'<a href="'+escape(origin)+'" target="_blank" rel="noopener noreferrer">Original publisher / repository</a>':'')+
    (local?'<a href="/design-source-previews/'+escape(item.id)+'/README.md" target="_blank" rel="noopener">Original README</a>':'')+
    '</div></details>';

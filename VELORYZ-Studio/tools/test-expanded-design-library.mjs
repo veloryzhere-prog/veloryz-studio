@@ -37,6 +37,10 @@ for(const item of items){
   assert.match(html,/<html\b/i);
   assert.ok(html.length>5000,'No empty placeholder instead of real source HTML');
   has(html,'/veloryz-preview-motion-bridge.js','The real site must report scroll position: '+item.id);
+  if(item.assetMode==='studio-bundle'){
+   assert.ok(existsSync(resolve(root,dir+'poster.webp')),'Studio demos should load a local screenshot');
+   assert.doesNotMatch(html,/src=["']https?:|href=["']https?:[^"']+\.css/,'Studio demos use same-origin resources');
+  }
   if(item.assetMode==='upstream-hosted-assets'){
    assert.ok(!/<base\s+href=["']https?:\/\//i.test(html),'Internal hashes must stay local');
    has(html,'/studio-preview-assets-v2/'+item.id+'/','Assets must have a same-origin preview path');
@@ -78,7 +82,7 @@ has(detail,'/assets/brand/official/Main-Dark-Ink-Transparent.webp','Use original
 has(detail,'vz-market-pricebox','Price card on every detail');
 has(detail,'vz-market-related-grid','Real related projects');
 has(detail,"'/design/'+p.id+'/preview/'",'Same-domain live preview');
-has(detail,'id="vz-made-with"','Interactive watermark');
+has(detail,'id="vz-made-with"','Credits button outside the canvas');
 has(detail,'/legal/design-notices/','Legal notices remain accessible');
 assert.ok(!detail.includes('Try original live demo'));
 assert.ok(!detail.includes('Original repository & license ↗'));
@@ -86,21 +90,21 @@ assert.ok(!detail.includes('const original=designs.originals.find'),'Retired ori
 has(detail,'findDesignPreview','Direct route lookup remains static and reliable');
 has(detail,"isRunnable:Boolean(sourcePath(p))",'Do not claim an actual site exists for screenshot-only entries');
 
-has(preview,"setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-pointer-lock')",'Opaque-origin real-site isolation');
+has(preview,"setAttribute('sandbox', 'allow-scripts')",'Opaque-origin demo isolation with forms blocked');
 assert.ok(!/setAttribute\(['"]sandbox['"],[^)]*allow-same-origin/.test(preview),'Do not permit third-party code access to Studio origin');
-has(preview,"event.source!==frame.contentWindow",'Verify postMessage comes from current preview frame');
-has(preview,"msg.id!==id",'Reject foreign preview identifiers');
-has(preview,"type:'veloryz:preview-command'",'Forward scroll to real iframe document');
-has(preview,"command('wheel',event.deltaY)",'Scrolling over viewer overlay scrolls actual site');
+has(preview,"event.source !== frame.contentWindow",'Verify postMessage comes from current preview frame');
+has(preview,"msg?.id !== design.id",'Reject foreign preview identifiers');
+has(preview,"type:'veloryz:preview-command'",'Send only scoped commands to the demo document');
+assert.doesNotMatch(preview,/addEventListener\('wheel'/,'The browser owns scrolling inside the demo');
 has(preview,"requestFullscreen",'Full-screen controls');
-has(preview,"dlg?.showModal",'Made with Studio modal');
-has(preview,"updateProgress(percent)",'Full-page motion progress');
-has(bridge,"window.parent.postMessage",'Return real site position to parent');
-has(bridge,"event.source!==window.parent",'Motion bridge only accepts parent commands');
+has(preview,"dialog?.showModal",'Credits and license dialog');
+has(preview,'updateProgress(msg.percent)','Full-page motion progress');
+has(bridge,"parent.postMessage",'Return real site position to parent');
+has(bridge,"event.source !== window.parent",'Motion bridge only accepts parent commands');
 has(bridge,"window.scrollTo({top:0",'Real site restart');
-has(previewCss,'body.vz-market-immersive{overflow:hidden','Outer preview page must not scroll');
+has(previewCss,'body.vz-market-immersive { overflow:hidden','Outer preview page must not scroll');
 has(previewCss,'.vz-market-immersive-canvas','Dedicated viewport for original site');
-has(previewCss,'iframe{width:100%;height:100%','Full original website scroll area');
+has(previewCss,'iframe{border:0;display:block;width:100%;height:100%','Full original website scroll area');
 has(previewCss,'prefers-reduced-motion','Motion accessibility');
 
 has(server,'renderDesignFullPreview','The preview route is server-rendered');
