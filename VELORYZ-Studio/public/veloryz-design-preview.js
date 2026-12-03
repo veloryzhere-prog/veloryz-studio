@@ -77,7 +77,8 @@
    if (frame !== iframe) return;
    command('report');
   });
-  iframe.src = design.localSource + '?v=20261203-preview-studio';
+  // Workers Static Assets canonicalizes an index.html request to its directory.
+  iframe.src = design.localSource.replace(/index\.html$/, '') + '?v=20261203-preview-studio-2';
   frame = iframe;
   setPoster('loading', 'Loading live demo…');
   updateProgress(0);
