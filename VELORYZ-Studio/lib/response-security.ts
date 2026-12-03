@@ -53,9 +53,7 @@ export function secureHtml(html:string,status=200,privatePage=false,forceProduct
   headers['X-VELORYZ-Homepage-Release']='v2-layout-repair-20261126-r42';
  }
  const v2Assets=!privatePage&&status===200?(referenceMenu?'<link rel="stylesheet" href="/v2-home-warm.css?v=20261126-v2"><script defer src="/v2-home-warm.js?v=20261126-v2"></script>':'<link rel="stylesheet" href="/v2-workspaces.css?v=20261126-v2">'):'';
- const previewWorkspace=html.includes('<body class="vz-market-body vz-market-immersive">');
- const legacyLayoutAssets=previewWorkspace?'':'<link rel="stylesheet" href="/v2-layout-repair.css?v=20261126-r42">';
- html=html.replace('</head>','<link rel="stylesheet" href="/make-project.css"><link rel="stylesheet" href="/chat-experience.css">'+silkUiAssets+editorialAssets+menuAssets+qcAssets+v2Assets+legacyLayoutAssets+'<link rel="stylesheet" href="/veloryz-design-system-r45.css?v=20261126-r45"></head>');
+ html=html.replace('</head>','<link rel="stylesheet" href="/make-project.css"><link rel="stylesheet" href="/chat-experience.css">'+silkUiAssets+editorialAssets+menuAssets+qcAssets+v2Assets+'<link rel="stylesheet" href="/v2-layout-repair.css?v=20261126-r42"><link rel="stylesheet" href="/veloryz-design-system-r45.css?v=20261126-r45"></head>');
  // Version first-party UI resources so a regular browser cannot combine old cached CSS with new JavaScript.
  html=html.replace(/(src|href)="(\/[^"?#]+\.(?:css|js))"/g,(_,attribute,path)=>`${attribute}="${path}?v=veloryz-layout-20261126-r42"`);
  // Only refresh assets changed by R45; keep other release-specific cache contracts.
@@ -75,7 +73,7 @@ export function secureHtml(html:string,status=200,privatePage=false,forceProduct
  // R48 Creator assets; keep the existing compatibility API.
  html=html.replace(/((?:src|href)="\/creator-v4\.(?:js|css))(?:\?[^"]*)?"/g,'$1?v=20261126-r48"');
  // R47 marketplace assets are versioned separately from shared design tokens.
- html=html.replace(/((?:src|href)="\/veloryz-open-library\.(?:js|css))(?:\?[^"]*)?"/g,'$1?v=20261203-preview-studio"');
+ html=html.replace(/((?:src|href)="\/veloryz-open-library\.(?:js|css))(?:\?[^"]*)?"/g,'$1?v=20261126-r47"');
  // Keep R46 runtime and lazy WebGL import on one cache generation.
  html=html.replace(/(src="\/(?:motion-clock|smooth-scroll|frame-cut|motion-boot|motion-3d|reference-review-loop)\.js)(?:\?[^"]*)?"/g,'$1?v=20261126-r46"');
  // R52 assets must not be rewritten to the earlier cached release.

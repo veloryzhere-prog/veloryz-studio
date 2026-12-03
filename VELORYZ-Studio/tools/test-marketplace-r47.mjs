@@ -24,11 +24,7 @@ const filter=value=>events.change({target:{matches:s=>s==='[data-r47-preview]',v
 const count=html=>(html.match(/<article class="vz-source-card"/g)||[]).length;
 assert.equal(count(render()),24);
 filter('Interactive source');assert.equal(count(render()),11);
-filter('Publisher demo');assert.equal(count(render()),15);
-filter('Source information');assert.equal(count(render()),catalogue.filter(p=>!p.previewImage&&!p.liveDemo).length);
-filter('All');
-const cardHref=render().match(/class="vz-source-shot" href="([^"]+)"/)?.[1];
-assert.match(cardHref,/^\/design\/[a-z0-9-]+\/preview\/$/,'Card artwork opens the viewer directly');
+filter('No source image');assert.equal(count(render()),3);
 filter('All');
 const ids=catalogue.slice(0,4).map(p=>p.id);
 click('save',ids[0]);assert.equal(JSON.parse(store.get('veloryz.market.shortlist.r47'))[0],ids[0]);
@@ -43,5 +39,5 @@ click('save',ids[0]);assert.equal(JSON.parse(store.get('veloryz.market.shortlist
 const detail=read('lib/design-detail-page.ts');
 assert(detail.includes('reuse is not offered')&&detail.includes('Source and asset rights require verification before reuse.'));
 assert(detail.includes('No payment taken here'));
-assert(read('public/veloryz-design-preview.js').includes("setAttribute('sandbox', 'allow-scripts')"));
+assert(read('public/veloryz-design-preview.js').includes("setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-pointer-lock')"));
 console.log('PASS: 110 source records, accurate preview counts, working filter/shortlist/comparison state, rights disclosure and isolated preview.');
