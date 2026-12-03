@@ -24,6 +24,23 @@ const htmlDocumentPath=(p:string)=>{
  return Object.hasOwn(knowledgeRoutes,base)?knowledgeCanonical(base):isDocumentPath(base)?(base==='/docs'||base==='/docs/studio'||base==='/help/studio'?base+'/index.html':base+'.html'):base;
 };
 const serialise = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+const scarfScroll = `<section class="vz-scarf-scroll wrap" aria-labelledby="scarf-scroll-heading">
+ <header class="scarf-scroll-heading">
+  <h2 class="serif" id="scarf-scroll-heading">In motion.</h2>
+  <p>Scroll through the scarf’s folds, or use the timeline to inspect a frame.</p>
+ </header>
+ <div class="scarf-scroll" data-scarf-scroll="/assets/scarf1000/">
+  <figure class="scarf-sticky">
+   <div class="scarf-fabric"><img src="/assets/frame-cut/scarf.jpg" alt="The VELORYZ scarf suspended in space" width="1440" height="810" loading="lazy" decoding="async"></div>
+   <figcaption class="scarf-toolbar">
+    <label for="scarf-scroll-timeline">Scarf timeline</label>
+    <input id="scarf-scroll-timeline" type="range" min="0" max="999" step="1" value="0" aria-valuetext="Frame 1 of 1000">
+    <button class="btn" type="button" data-scarf-play aria-label="Play scarf sequence" hidden>Play</button>
+    <span aria-hidden="true" class="scarf-position">1 / 1000</span>
+   </figcaption>
+  </figure>
+ </div>
+</section>`;
 export async function GET(request: Request) {
  const path=new URL(request.url).pathname;
  // Source inventory is deployment-local even when the owner state API is hosted separately.
@@ -92,6 +109,10 @@ export async function GET(request: Request) {
   let html=claudeReferenceShell.replace('</head>',`<script>window.VELORYZ_REFERENCE_DATA=${serialise(appearance)};</script></head>`);
   // Respect the existing CMS switch for the original scarf without showing an unwanted film.
   if(site.showScarf===false)html=html.replace(/<section class="vz-reference-scarf"[\s\S]*?<\/section>/,'');
+  else {
+   html=html.replace('</head>','<link rel="stylesheet" href="/scarf-scroll.css"><script src="/scarf-scroll.js" defer></script></head>');
+   html=html.replace('<section class="cta" id="cta1">',scarfScroll+'<section class="cta" id="cta1">');
+  }
   html=pageMetadata(html,{title:'VELORYZ Studio | Website Design, Development & Creative Technology',
    description:'VELORYZ Studio builds thoughtful websites, visual identities, digital products and creative motion experiences.',
    url:base+'/',image:base+'/assets/brand/official/Main-Transparent.webp',site});

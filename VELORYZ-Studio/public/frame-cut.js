@@ -18,7 +18,9 @@ class VeloryzFrameCut extends HTMLElement {
   const allowed=()=>this.isConnected&&!document.hidden&&!(reduced.matches&&window.StudioMotion?.level!=='full')&&!connection?.saveData&&
     !['paused','reduced'].includes(window.StudioMotion?.level)&&!window.StudioMotion?.onboardingActive;
   const clearRetry=()=>{if(retryTimer){clearTimeout(retryTimer);retryTimer=0;}};
-  const load=()=>{if(loaded)return;loaded=true;video.src='/assets/frame-cut/scarf.mp4';video.load();};
+  const originalFilm='/assets/frame-cut/scarf.mp4';
+  let source=video.dataset?.scarfFilm||originalFilm;
+  const load=()=>{if(loaded)return;loaded=true;video.src=source;video.load();};
   const pause=()=>{clearRetry();generation++;attempting=false;if(!video.paused)video.pause();};
   const sync=()=>{
    if(!visible||!allowed()){pause();return;}
@@ -47,7 +49,10 @@ class VeloryzFrameCut extends HTMLElement {
   listen(video,'stalled',()=>{if(visible&&allowed()){clearRetry();retryTimer=setTimeout(sync,1500);}});
   listen(video,'waiting',()=>{if(visible&&allowed()){clearRetry();retryTimer=setTimeout(sync,1500);}});
   listen(video,'ended',()=>{try{video.currentTime=0;}catch{}sync();});
-  listen(video,'error',()=>{setState('unavailable');});
+  listen(video,'error',()=>{
+   if(source!==originalFilm){pause();source=originalFilm;loaded=false;sync();return;}
+   setState('unavailable');
+  });
   listen(video,'playing',()=>{if(visible&&allowed())setState('playing');else pause();});
   listen(video,'pause',()=>{if(this.getAttribute?.('data-scarf-state')==='playing')setState('paused');});
   listen(document,'visibilitychange',sync);
