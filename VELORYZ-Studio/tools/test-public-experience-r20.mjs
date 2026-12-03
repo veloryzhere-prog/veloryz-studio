@@ -57,7 +57,7 @@ assert(css.includes('/* R27 / cinematic chapter composition */')&&css.includes('
 assert(js.includes('const initR27Chapters=()=>')&&js.includes('vz-r27-chapter-rail')&&js.includes('vzR27Chapters'),'R27 chapter navigation missing');
 assert(css.includes('/* R29 / public layout containment and collision hardening */')&&css.includes('overflow-x:clip!important'),'R29 public layout stabilization missing');
 assert(creatorCss.includes('/* R29 / responsive layout stabilization')&&creatorCss.includes('@media(min-width:1381px)'),'R29 Creator responsive stabilization missing');
-assert(siteShell.includes('/creator-v4.js?v=20261126-r42')&&siteShell.includes('/creator-v4.css?v=20261126-v2-workspaces'),'R29 Creator cache identity missing');
+assert(siteShell.includes('/creator-v4.js?v=20261127-r54-fix1')&&siteShell.includes('/creator-v4.css?v=20261126-v2-workspaces')&&security.includes('$1?v=20261127-r56-1'),'R29 Creator cache identity missing');
 assert(app.includes('Dream boldly.<br>Build with purpose.')&&!app.includes('Study Smarter.<br>Build Better.'),'R22 footer brand copy refinement missing');
 
 assert(js.includes("vz-r20-assistant-route"),'Help/support route identity state missing');
