@@ -9,13 +9,14 @@
   const edits=typeof studioCMS!=='undefined'?studioCMS?.site?.documentation?.edits||{}:{};
   return (studioCatalog?.articles||[]).map(a=>{
    const override=edits[a.path.replace(/\/$/,'')]||{};
-   return {id:a.id,label:override.title||a.title,description:override.summary||a.summary,category:a.category,markdown:override.markdown||a.markdown||'',path:a.path,kind:a.id.startsWith('H-')?'Help Centre':'Studio documentation',visible:override.visible!==false};
+   return {id:a.id,label:override.title||a.title,description:override.summary||a.summary,category:a.category,markdown:override.markdown||a.markdown||'',path:docHtmlPath(a.path),kind:a.id.startsWith('H-')?'Help Centre':'Studio documentation',visible:override.visible!==false};
   }).filter(a=>a.visible);
  };
  const docs=()=>[...serviceDocs(),...productDocs()];
- const url=id=>docs().find(x=>x.id===id)?.path||'/docs/'+id+'/';
+ const docHtmlPath=p=>{const base=String(p||'').replace(/\/+$/,'');return base==='/docs'||base==='/docs/studio'||base==='/help/studio'?base+'/index.html':base.startsWith('/docs/')||base.startsWith('/help/studio/')?base+'.html':p;};
+ const url=id=>docHtmlPath(docs().find(x=>x.id===id)?.path||'/docs/'+id+'/');
  const config=()=>({...defaults,...(typeof studioCMS!=='undefined'?studioCMS?.site?.documentation||{}:{})});
- const slug=()=>location.pathname.match(/^\/docs\/([a-z0-9-]+)\/?$/)?.[1]||'';
+ const slug=()=>{const value=location.pathname.match(/^\/docs\/([a-z0-9-]+)(?:\.html|\/)?$/)?.[1]||'';return value==='index'?'':value;};
  function href(value){
   const str=String(value||'').trim(),m=str.match(/(?:^|\/)([\w-]+\.md)(#[a-z0-9_-]+)?$/i);
   if(m){const d=docs().find(x=>x.filename===m[1]);if(d)return url(d.id)+(m[2]||'');}
@@ -125,6 +126,7 @@
   return '<div class="docs-shell docs-superhub"><section class="docs-superhero"><div class="docs-superhero-eyebrow">VELORYZ / THE KNOWLEDGE SYSTEM</div><h1>Everything you need.<br><em>Nothing left to guess.</em></h1><p>An organised, searchable library for creating with VELORYZ, collaborating with the Studio team and shipping with confidence.</p><div class="docs-superhero-stat"><span><strong>'+docs().length+'</strong> public references</span><span>Three places to start</span><span>Search every topic below</span></div></section>'+
    '<section class="docs-choice-section" aria-label="Choose your documentation destination"><div class="docs-choice-grid">'+choices.map((c,i)=>
     '<a class="docs-choice docs-choice-'+c.kind+'" href="'+c.href+'"><div class="docs-choice-top"><span>'+c.tag+'</span><strong>0'+(i+1)+'</strong></div>'+cardArt(c.kind)+'<div class="docs-choice-count">'+c.num+' <span>ARTICLES</span></div><h2>'+c.title+'</h2><p>'+c.body+'</p><span class="docs-choice-link">'+c.link+' <span aria-hidden="true">↗</span></span></a>').join('')+'</div></section>'+
+   '<section class="docs-r20-start" aria-label="Start with a common goal"><div><small>START HERE</small><strong>Choose the outcome, not the entire library.</strong><span>Four common paths before you browse every published reference.</span></div><a href="/docs/overview.html"><small>NEW TO VELORYZ</small><strong>Getting started</strong><span>How the Studio works and where to begin ↗</span></a><a href="/docs/pricing.html"><small>PLANNING A PROJECT</small><strong>Pricing & scope</strong><span>Understand estimates, scope and what changes cost ↗</span></a><a href="/docs/client-portal.html"><small>ACTIVE PROJECT</small><strong>Client portal</strong><span>Access, invitations, milestones and handover ↗</span></a><a href="/docs/copyright.html"><small>RIGHTS & DELIVERY</small><strong>Copyright & licensing</strong><span>Source files, licences and third-party assets ↗</span></a></section>'+
    '<section class="docs-content" id="documentation-directory"><div class="docs-search-heading"><div><span>THE COMPLETE LIBRARY</span><h2>Find an answer. Keep moving.</h2><p class="docs-dir-intro">'+docs().length+' articles · Help Centre, Studio documentation and practical Studio service references.</p></div><label class="docs-search"><span class="sr-only">Search all documentation</span><input type="search" id="docs-search" value="'+esc(term)+'" placeholder="Search all articles, topics or questions..." autocomplete="off"></label></div>'+
    '<div class="docs-category-row" role="group" aria-label="Documentation topics">'+groups.map(c=>'<button type="button" data-doc-category="'+esc(c)+'" aria-pressed="'+(group===c)+'" class="'+(group===c?'active':'')+'">'+esc(c)+'</button>').join('')+'</div><div id="docs-results">'+cards()+'</div></section>'+
    '<section class="docs-related-paths"><h2>Need another way in?</h2><div><a href="/sitemap/">Human-readable site map ↗</a><a href="/sitemap.xml">XML sitemap ↗</a><a href="/contact/">Contact the Studio ↗</a></div></section></div>';

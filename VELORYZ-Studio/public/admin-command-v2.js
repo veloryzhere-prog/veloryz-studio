@@ -4,9 +4,9 @@
 (function () {
   'use strict';
   const navGroups = [
-    {title:'WORKSPACE', links:[['command','Command center','grid'],['overview','Studio overview','grid'],['enquiries','Enquiry inbox','content'],['client-portal','Client workspaces','work'],['payments','Payment requests','offer']]},
+    {title:'WORKSPACE', links:[['command-v2','Command center','grid'],['overview','Studio overview','grid'],['enquiries','Enquiry inbox','content'],['client-portal','Client workspaces','work'],['payments','Payment requests','offer']]},
     {title:'STUDIO INTELLIGENCE', links:[['ai-minds','AI character minds','brand'],['knowledge-ai','AI agent console','settings'],['platform','AI & platform settings','settings']]},
-    {title:'CREATIVE CONTROL', links:[['projects','Projects & showcases','work'],['catalogue','Design library','brand'],['media','Media studio','media'],['offers','Ads & announcements','offer'],['content','Pages & copy','content'],['branding','Brand assets','brand'],['documentation','Documentation CMS','content']]},
+    {title:'CREATIVE CONTROL', links:[['projects','Projects & showcases','work'],['catalogue','Design library','brand'],['media-studio-v2','Media studio','media'],['offers','Ads & announcements','offer'],['content','Pages & copy','content'],['branding','Brand assets','brand'],['documentation','Documentation CMS','content']]},
     {title:'OPERATIONS', links:[['settings','Site settings','settings'],['system-health','System health','settings'],['history','Version history','history']]}
   ];
   const characters = [
@@ -37,7 +37,7 @@
       ).join('');
       return '<div class="sc-nav-group"><div class="sc-nav-heading">'+group.title+'</div><nav class="admin-nav" aria-label="'+group.title.toLowerCase()+'">'+links+'</nav></div>';
     }).join('');
-    return '<aside class="sidebar sc-sidebar"><a href="#/command" class="admin-brand sc-brand" aria-label="Veloryz Studio Control home"><span class="sc-brand-symbol">V</span><span><strong>VELORYZ<span class="sc-brand-suffix"> / CONTROL</span></strong><small>THE STUDIO OS</small></span></a>'+
+    return '<aside class="sidebar sc-sidebar"><a href="#/command-v2" class="admin-brand sc-brand" aria-label="Veloryz Studio Control home"><span class="sc-brand-symbol">V</span><span><strong>VELORYZ<span class="sc-brand-suffix"> / CONTROL</span></strong><small>THE STUDIO OS</small></span></a>'+
       '<button type="button" class="sc-sidebar-search" data-sc-jump><span aria-hidden="true">⌕</span> Search every console <kbd>Ctrl K</kbd></button>'+
       '<div class="sc-nav-scroll">'+groups+'</div>'+
       '<div class="sidebar-bottom sc-sidebar-bottom"><div class="sc-live-note"><span class="sc-led"></span><span>OWNER WORKSPACE<br><small>Private administration</small></span></div>'+
@@ -49,7 +49,7 @@
     const needsDraft=!!(workspace.dirty||workspace.hasDraft);
     return '<section class="sc-welcome"><div class="sc-welcome-copy"><span class="sc-kicker"><span class="sc-led"></span> VELORYZ CONTROL / HOME</span>'+
       '<h1>Your studio.<br><em>In your control.</em></h1><p>One focused workspace for your website, intelligent assistants, creative media and every client conversation.</p>'+
-      '<div class="sc-welcome-actions"><a href="#/ai-minds" class="admin-button">Open AI mind studio ↗</a><a href="#/media" class="admin-button secondary">Explore media library</a></div></div>'+
+      '<div class="sc-welcome-actions"><a href="#/ai-minds" class="admin-button">Open AI mind studio ↗</a><a href="#/media-studio-v2" class="admin-button secondary">Explore media library</a></div></div>'+
       '<div class="sc-welcome-visual" aria-hidden="true"><span class="sc-orbit sc-orbit-one"></span><span class="sc-orbit sc-orbit-two"></span><span class="sc-orbit sc-orbit-three"></span><span class="sc-core">V</span><span class="sc-visual-caption">CREATE / CONTROL / EVOLVE</span></div></section>'+
       '<div class="sc-status-ribbon"><div><span class="sc-status-indicator '+(needsDraft?'is-pending':'')+'"></span><strong>'+(workspace.dirty?'Unsaved edits in this session':workspace.hasDraft?'A saved draft is awaiting publication':'Published content is up to date')+'</strong><small>Site edits use the Save draft → Preview → Publish workflow.</small></div><div><a href="/admin/preview" target="_blank" rel="noopener" class="sc-text-action">Preview ↗</a><button class="admin-button secondary" data-action="save">Save draft</button><button class="admin-button" data-action="publish">Publish site ↗</button></div></div>'+
       '<div class="sc-stat-grid">'+stat(String((s.projects||[]).length).padStart(2,'0'),'Portfolio projects',featured+' currently featured','#/projects')+
@@ -60,7 +60,7 @@
       '<div class="sc-tool-grid">'+
       tile('#/ai-minds','✳','AI Mind Studio','Individual briefs and character behaviour for the five advisers.','PERSONAS')+
       tile('#/knowledge-ai','◈','AI Agent Console','Provider, model, instructions, encrypted keys and live tests.','4 AGENTS')+
-      tile('#/media','▣','Media Studio','Upload, browse and reuse images and project films.','ASSETS')+
+      tile('#/media-studio-v2','▣','Media Studio','Upload, browse and reuse images and project films.','ASSETS')+
       tile('#/content','◫','Website CMS','Homepage, services, people and editorial content.','PAGES')+
       tile('#/offers','✦','Campaign Control','Announcements, popups, advertisements and schedules.','CAMPAIGNS')+
       tile('#/client-portal','◎','Client Operations','Project progress, deliverables, approvals and messages.','WORKFLOW')+
@@ -92,30 +92,33 @@
       '<div class="sc-mind-actions"><button class="admin-button" type="button" data-action="save">Save character draft</button><a href="#/platform" class="admin-button secondary">Provider & model settings ↗</a><button class="admin-button secondary" type="button" data-sc-test-ai>Test provider</button></div><div id="sc-mind-test" class="sc-diagnostic-output" role="status" aria-live="polite"></div></section></div>'+
       '<section class="sc-mind-footer"><div><span class="sc-kicker">03 / INDEPENDENT ASSISTANTS</span><h2>Role-based intelligence, separately configured.</h2><p>Help, support, client guidance and project planning each have their own settings, access and provider checks.</p></div><a href="#/knowledge-ai">Open the full AI agent console ↗</a></section>';
   }
+  function safeMediaTile(item){const url=mediaR51SafeUrl(item),image=String(item.mime||'').startsWith('image/');return '<article class="media-card"><div class="media-thumb">'+(image&&url?'<img src="'+htmlSafe(url)+'" alt="" loading="lazy">':icon('film'))+'</div><div class="media-card-info"><strong>'+htmlSafe(item.filename)+'</strong><small>'+htmlSafe(item.mime)+' · '+htmlSafe(mediaR51Size(item.size))+'</small><div class="media-card-actions"><button type="button" data-r51-media-inspect="'+htmlSafe(item.id)+'">Inspect</button>'+(url?'<button type="button" data-action="copy-media" data-id="'+htmlSafe(item.id)+'">Copy link</button><a href="'+htmlSafe(url)+'" target="_blank" rel="noopener noreferrer">Open ↗</a>':'')+'</div></div></article>';}
   function media(){
+    if(typeof mediaR51Error!=='undefined'&&mediaR51Error)return mediaPage();
+    if(preview)return mediaPage();
     const images=mediaItems.filter(x=>String(x.mime||'').startsWith('image/'));
     const videos=mediaItems.filter(x=>String(x.mime||'').startsWith('video/'));
     const size=mediaItems.reduce((n,x)=>n+Number(x.size||0),0);
     const modes=[['all','All assets',mediaItems.length],['image','Images',images.length],['video','Videos',videos.length]];
     const tiles=mediaItems.map(item=>{
       const kind=String(item.mime||'').split('/')[0];
-      return '<div class="sc-media-item" data-sc-media-card data-kind="'+htmlSafe(kind)+'" data-name="'+htmlSafe(String(item.filename||'').toLowerCase())+'">'+mediaCard(item)+'</div>';
+      return '<div class="sc-media-item" data-sc-media-card data-kind="'+htmlSafe(kind)+'" data-name="'+htmlSafe(String(item.filename||'').toLowerCase())+'">'+(typeof mediaR51SafeUrl==='function'?safeMediaTile(item):mediaCard(item))+'</div>';
     }).join('');
     return heading('Creative control / library','Media Studio','A dedicated place to manage your image assets, brand files, campaign artwork and project films.')+
       '<section class="sc-media-overview"><div><span class="sc-kicker">ASSET CONTROL</span><h2>One library.<br>Every visual.</h2><p>Upload once, choose the asset inside projects, campaigns, brand settings or your studio pages.</p>'+
       '<div class="sc-media-hero-actions"><button class="admin-button" data-action="upload">+ Upload media</button><button class="admin-button secondary" type="button" data-sc-diagnostics>Check storage connection</button></div></div>'+
       '<div class="sc-media-art" aria-hidden="true"><span class="sc-media-shape a"></span><span class="sc-media-shape b"></span><span class="sc-media-shape c"></span><span class="sc-media-art-label">MEDIA / STUDIO</span></div></section>'+
-      '<div class="sc-media-stats">'+stat(String(mediaItems.length).padStart(2,'0'),'Library items','Images + videos','#/media')+
-      stat(String(images.length).padStart(2,'0'),'Images','PNG / JPG / WebP / GIF / AVIF','#/media')+
-      stat(String(videos.length).padStart(2,'0'),'Project films','MP4 / WebM','#/media')+
-      stat(fmtBytes(size),'Stored in library','Current visible asset total','#/media')+'</div>'+
+      '<div class="sc-media-stats">'+stat(String(mediaItems.length).padStart(2,'0'),'Library items','Images + videos','#/media-studio-v2')+
+      stat(String(images.length).padStart(2,'0'),'Images','PNG / JPG / WebP / GIF / AVIF','#/media-studio-v2')+
+      stat(String(videos.length).padStart(2,'0'),'Project films','MP4 / WebM','#/media-studio-v2')+
+      stat(fmtBytes(size),'Returned inventory size','Up to 200 returned assets; not total storage usage','#/media-studio-v2')+'</div>'+
       '<div class="sc-upload-drop" id="sc-media-drop" tabindex="0" role="button" aria-label="Drop an image or video here, or press Enter to choose a file"><span class="sc-drop-symbol">↥</span><div><strong>Drop images and films here</strong><p>Or use the Upload media button. Images up to 8 MB; videos up to 25 MB.</p></div><button type="button" class="admin-button secondary" data-action="upload">Choose files</button></div>'+
       '<div id="sc-media-diagnostics" class="sc-diagnostic-output" aria-live="polite" role="status"></div><div id="upload-state"></div>'+
       '<div class="sc-media-toolbar"><div><span class="sc-kicker">ASSET LIBRARY</span><h2>Browse your uploads</h2></div><label class="sc-media-search"><span aria-hidden="true">⌕</span><input type="search" data-sc-media-search value="'+htmlSafe(mediaQuery)+'" placeholder="Search filenames…" aria-label="Search media files"></label></div>'+
       '<div class="sc-media-tabs" role="group" aria-label="Filter media by file type">'+modes.map(([id,label,count])=>'<button type="button" data-sc-media-mode="'+id+'" aria-pressed="'+(mediaMode===id)+'" class="'+(mediaMode===id?'active':'')+'">'+label+' <span>'+count+'</span></button>').join('')+'</div>'+
       (!mediaLoaded?'<section class="sc-media-empty">Loading your private library…</section>':mediaItems.length?'<div class="sc-media-grid">'+tiles+'</div><p class="sc-media-empty" id="sc-media-no-results" hidden>No files match this filter.</p>':
       '<section class="sc-media-empty"><strong>Start with your first upload.</strong><p>Uploaded images and videos will be reusable throughout your studio.</p><button class="admin-button" data-action="upload">Upload your first file</button></section>')+
-      '<p class="sc-media-footnote">Archiving hides an asset from new selections; already-published links may still reference it. Storage status depends on server configuration and cannot be confirmed from browser controls alone.</p>';
+      '<p class="sc-media-footnote">Archiving is disabled to protect existing published media links. Uploaded website media has public URLs; do not upload confidential files. Storage status depends on server configuration and cannot be confirmed from browser controls alone.</p>';
   }
   function health(){
     return heading('Operations / diagnostics','System Health','Check your private integration configuration, upload listing, AI connections and source-content validation without exposing secrets.')+
@@ -125,7 +128,7 @@
       '<section class="sc-health-card"><span>'+symbol+'</span><strong>'+title+'</strong><small>'+detail+'</small></section>').join('')+'</div>'+
       '<div id="sc-health-results" role="status" aria-live="polite" class="sc-health-results"><p>Checks have not been run in this session. Click Run system checks to query your real service endpoints.</p></div>'+
       '<div class="sc-two-column"><section class="sc-panel"><div class="sc-panel-head"><span class="sc-kicker">CONFIGURATION</span><h2>Connected services</h2></div><div class="sc-action-list">'+
-      '<a href="#/platform"><span>✳</span> AI provider and model <b>↗</b></a><a href="#/knowledge-ai"><span>◈</span> Independent assistant settings <b>↗</b></a><a href="#/media"><span>▣</span> Media files and upload testing <b>↗</b></a></div></section>'+
+      '<a href="#/platform"><span>✳</span> AI provider and model <b>↗</b></a><a href="#/knowledge-ai"><span>◈</span> Independent assistant settings <b>↗</b></a><a href="#/media-studio-v2"><span>▣</span> Media files and upload testing <b>↗</b></a></div></section>'+
       '<section class="sc-panel"><div class="sc-panel-head"><span class="sc-kicker">RELEASE CONTROL</span><h2>Before publishing</h2></div><div class="sc-action-list">'+
       '<a href="#/history"><span>↶</span> Review publication history <b>↗</b></a><a href="#/documentation"><span>≡</span> Review documentation CMS <b>↗</b></a>'+
       '<button data-action="content-audit"><span>✓</span> Review site content <b>↗</b></button></div></section></div>'+
@@ -209,7 +212,7 @@
     }
   });
   document.addEventListener('keydown',event=>{
-    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();openJump();return;}
+    // Ctrl/Cmd+K stays with the current Studio OS command palette.
     if(event.key==='Escape'&&document.getElementById('sc-jump')){event.preventDefault();closeJump();return;}
     if(event.key==='Enter'&&event.target.id==='sc-jump-query'){
       const first=[...document.querySelectorAll('[data-sc-jump-item]')].find(node=>!node.hidden);
@@ -229,8 +232,9 @@
     const zone=event.target.closest?.('#sc-media-drop');if(!zone)return;
     event.preventDefault();zone.classList.remove('is-dragging');
     const files=[...(event.dataTransfer?.files||[])];
-    if(files.length>1)toast('Please upload one asset at a time.');
-    if(files[0])uploadFile(files[0]);
+    if(preview||(typeof mediaR51Uploading!=='undefined'&&mediaR51Uploading))return;
+    if(files.length!==1){toast('Please upload one asset at a time.');return;}
+    uploadFile(files[0]);
   });
   window.AdminCommandV2={sidebar,command,minds,media,health,applyMediaFilter};
 })();

@@ -13,16 +13,16 @@ assert(shell.indexOf('/motion-clock.js')<shell.indexOf('/visual-motion-v4.js'));
 assert(shell.indexOf('/motion-clock.js')<shell.indexOf('/smooth-scroll.js'));
 assert(shell.indexOf('/lenis-vendored.js')<shell.indexOf('/smooth-scroll.js'));
 assert.match(lenisSource,/autoRaf:!window\.VeloryzMotionClock/);
-assert.match(lenisSource,/\.attachLenis\(lenis\)/);
-assert.match(lenisSource,/\.detachLenis\(lenis\)/);
+assert.match(lenisSource,/\.attachLenis\(engine\)/);
+assert.match(lenisSource,/\.detachLenis\(engine\)/);
 assert.match(visual,/clock\?\.subscribeScroll\(schedule\)/);
-assert.match(scarf,/clock\?\.subscribeScroll\(schedule\)/);
+assert.doesNotMatch(scarf,/clock\?\.subscribeScroll|requestAnimationFrame|addEventListener\('scroll'/,'The lightweight scarf is video-only; it must not consume scroll frames.');
 
 const queue=new Map();
 let nextId=0;
 const handlers={};
 const document={hidden:false,documentElement:{dataset:{motion:'full'}},addEventListener:(type,fn)=>handlers[type]=fn};
-const window={addEventListener:()=>{}};
+const window={addEventListener:(type,fn)=>handlers[type]=fn};
 vm.runInNewContext(clockSource,{
  window,document,console,
  requestAnimationFrame(fn){const id=++nextId;queue.set(id,fn);return id;},
@@ -59,6 +59,17 @@ document.hidden=false;
 handlers.visibilitychange();
 assert.equal(queue.size,1,'Work should resume after the tab becomes visible');
 clock.cancel('hidden');
-flush();
-assert.equal(queue.size,0);
-console.log('PASS: Lenis, scarf and scene motion run through one frame clock, respect visibility, coalesce frames and clean up.');
+assert.equal(queue.size,0,'Last cancelled task must release the pending frame');
+let cancelledRuns=0;
+clock.request('first',()=>clock.cancel('second'));
+clock.request('second',()=>cancelledRuns++);
+flush();assert.equal(cancelledRuns,0,'Cancellation applies to work in the same frame');
+let removed=0;const one={on(){return()=>removed++},raf(){}},two={on(){return()=>removed++},raf(){}};
+clock.attachLenis(one);clock.attachLenis(one);assert.equal(removed,0);clock.attachLenis(two);assert.equal(removed,1);clock.detachLenis(two);assert.equal(removed,2);
+clock.request('restore',()=>sceneRuns++);handlers.pagehide();assert.equal(queue.size,0);handlers.pageshow();assert.equal(queue.size,1);flush();assert.equal(queue.size,0);
+const homeSource=read('lib/claude-reference-shell.ts');
+const home=JSON.parse(homeSource.slice(homeSource.indexOf('export default ')+15).trim().replace(/;$/,''));
+assert(home.includes('/lenis-vendored.js')&&home.includes('/smooth-scroll.js')&&home.includes('/motion-clock.js'),'Homepage must use the shared Lenis engine');
+assert(home.indexOf('/motion-clock.js')<home.indexOf('/smooth-scroll.js'));
+assert(home.includes("VeloryzMotionClock.request('reference-home',tick)"));
+console.log('PASS: shared Lenis animation clock and visual scenes, zero scarf scroll frames, visibility, coalescing, teardown.');

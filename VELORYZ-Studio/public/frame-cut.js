@@ -1,111 +1,77 @@
-/* VELORYZ frame-cut: one reliable rAF scroll progress for original V, rings and scarf film.
- * No CSS view-timeline dependency; no image redraw and no scroll hijacking.
+/* VELORYZ original scarf film — motion-aware, route-safe, automatic playback.
+ * Native muted inline video remains the animation engine; no duplicate rAF loops.
  */
 class VeloryzFrameCut extends HTMLElement {
-  connectedCallback() {
-    queueMicrotask(() => { if (this.isConnected && !this.cleanup) this.mount(); });
-  }
-  disconnectedCallback() { this.cleanup?.(); this.cleanup=null; }
-  mount() {
-    const scarf=this.querySelector('.frame-scarf');
-    const button=this.querySelector('.frame-toggle');
-    const stage=this.querySelector('.frame-stage');
-    if(!scarf||!button||!stage)return;
-    const controller=new AbortController();
-    const listen=(target,type,fn,options={})=>target?.addEventListener?.(type,fn,{...options,signal:controller.signal});
-    const clamp=value=>Math.min(1,Math.max(0,value));
-    const mix=(a,b,t)=>a+(b-a)*t;
-    const part=(p,a,b)=>clamp((p-a)/(b-a));
-    let full=false,near=false,held=false,playing=false,frame=0,videoLoadStarted=false;
-    let observer;
-    const clock=window.VeloryzMotionClock;
-    const frameKey=Symbol('scarf-frame');
-    const requestFrame=callback=>clock?clock.request(frameKey,callback):requestAnimationFrame(callback);
-    const cancelFrame=()=>clock?clock.cancel(frameKey):cancelAnimationFrame(frame);
-    let unsubscribeScroll;
-    const style=(name,value)=>this.style.setProperty(name,String(value));
-    const setProgress=p=>{
-      // Match the original authored choreography, including the pause before scarf reveal.
-      const intro=part(p,0,.38),outro=part(p,.47,.69);
-      const easeOut=t=>1-Math.pow(1-t,3);
-      const zoom=easeOut(intro);
-      const x=mix(0,13,outro),y=mix(0,-3,outro);
-      const scale=intro<1?mix(4.1,1,zoom):mix(1,.58,outro);
-      const angle=intro<1?mix(12,0,zoom):mix(0,17,outro);
-      style('--scarf-progress',p.toFixed(5));
-      style('--scarf-x',x.toFixed(3)+'%');
-      style('--scarf-y',y.toFixed(3)+'%');
-      style('--scarf-scale',scale.toFixed(4));
-      style('--scarf-angle',angle.toFixed(3)+'deg');
-      style('--scarf-emblem-opacity',(1-outro).toFixed(4));
-      style('--scarf-rings-opacity',part(p,.06,.32).toFixed(4));
-      style('--scarf-film-opacity',part(p,.47,.69).toFixed(4));
-      style('--scarf-film-scale',mix(1.05,1,part(p,.47,.69)).toFixed(4));
-    };
-    const label=()=>{
-      button.textContent=scarf.paused?'Play scarf':'Pause scarf';
-      button.setAttribute('aria-label',button.textContent);
-    };
-    const pause=()=>{
-      if(playing||!scarf.paused){playing=false;scarf.pause();}
-    };
-    const update=()=>{
-      frame=0;
-      if(!this.isConnected)return;
-      full=window.StudioMotion?.level==='full';
-      this.toggleAttribute('data-full',full);
-      if(!full||document.hidden){
-        pause();button.hidden=true;this.removeAttribute('data-focus');setProgress(0);return;
-      }
-      const bounds=this.getBoundingClientRect();
-      const stageHeight=stage.clientHeight||window.innerHeight||1;
-      // Sticky stage travels over the height of the entire scene minus the viewport.
-      const travel=Math.max(1,bounds.height-stageHeight);
-      const progress=clamp(-bounds.top/travel);
-      const visible=bounds.top<stageHeight&&bounds.bottom>0;
-      // The rAF controller runs only on actual scroll/resize/change events.
-      setProgress(progress);
-      this.toggleAttribute('data-focus',visible&&bounds.top<=1&&bounds.bottom>=stageHeight-1);
-      if(near&&visible&&progress>=.22&&!videoLoadStarted){
-        videoLoadStarted=true;
-        scarf.preload='auto';
-        scarf.src='/assets/frame-cut/scarf.mp4';
-      }
-      const film=near&&visible&&progress>=.47;
-      button.hidden=!film;
-      if(!film||held){pause();return;}
-      if(!playing){
-        playing=true;
-        const promise=scarf.play();
-        promise?.catch?.(()=>{
-          if(playing){playing=false;held=true;label();}
-        });
-      }
-    };
-    const schedule=()=>{
-      if(!frame)frame=requestFrame(update);
-    };
-    unsubscribeScroll=clock?.subscribeScroll(schedule);
-    const preference=()=>{schedule();};
-    if(typeof IntersectionObserver==='function'){
-      observer=new IntersectionObserver(([entry])=>{near=entry.isIntersecting; if(!near)pause();schedule();},{rootMargin:'60% 0px'});
-      observer.observe(this);
-    }else near=true;
-    listen(window,'scroll',schedule,{passive:true});
-    listen(window,'resize',schedule,{passive:true});
-    listen(window,'pageshow',schedule);
-    listen(document,'visibilitychange',schedule);
-    listen(document,'studio:route',schedule);
-    listen(button,'click',()=>{held=!scarf.paused; if(!held)playing=false; schedule();});
-    listen(scarf,'play',label);
-    listen(scarf,'pause',label);
-    window.StudioMotion?.addEventListener?.('change',preference);
-    schedule();
-    this.cleanup=()=>{
-      controller.abort();observer?.disconnect();cancelFrame();unsubscribeScroll?.();
-      window.StudioMotion?.removeEventListener?.('change',preference);
-      pause();scarf.removeAttribute('src');scarf.load();
-    };
-  }
+ connectedCallback(){queueMicrotask(()=>{if(this.isConnected&&!this.cleanup)this.mount();});}
+ disconnectedCallback(){this.cleanup?.();this.cleanup=null;}
+ mount(){
+  const video=this.querySelector('.frame-scarf');if(!video)return;
+  const controller=new AbortController(),signal=controller.signal;
+  const setState=value=>this.setAttribute('data-scarf-state',value);
+  const listen=(el,name,fn)=>el?.addEventListener?.(name,fn,{signal});
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  let observer,visible=false,attempting=false,loaded=false,lastError='',retryTimer=0,generation=0;
+  video.defaultMuted=true;video.muted=true;video.loop=true;video.autoplay=true;video.playsInline=true;
+  video.setAttribute('muted','');video.setAttribute('autoplay','');video.setAttribute('loop','');video.setAttribute('playsinline','');
+  video.preload='auto';
+  const allowed=()=>this.isConnected&&!document.hidden&&!(reduced.matches&&window.StudioMotion?.level!=='full')&&!connection?.saveData&&
+    !['paused','reduced'].includes(window.StudioMotion?.level)&&!window.StudioMotion?.onboardingActive;
+  const clearRetry=()=>{if(retryTimer){clearTimeout(retryTimer);retryTimer=0;}};
+  const originalFilm='/assets/frame-cut/scarf.mp4';
+  let source=video.dataset?.scarfFilm||originalFilm;
+  const load=()=>{if(loaded)return;loaded=true;video.src=source;video.load();};
+  const pause=()=>{clearRetry();generation++;attempting=false;if(!video.paused)video.pause();};
+  const sync=()=>{
+   if(!visible||!allowed()){pause();return;}
+   load();
+   if(!video.paused||attempting)return;
+   attempting=true;const attempt=++generation;
+   try {
+    Promise.resolve(video.play()).then(()=>{if(attempt!==generation){if(!visible||!allowed())video.pause();return;}if(!visible||!allowed()){pause();return;}lastError='';setState('playing');},error=>{
+     if(attempt!==generation)return;
+     lastError=error?.name||'PlaybackError';setState('blocked');
+     // Browsers can deny autoplay. Retry once media is ready or after user interaction.
+     // Do not spam play() from a timer if permissions forbid it.
+    }).finally(()=>{if(attempt===generation)attempting=false;});
+   }catch(error){attempting=false;lastError=error?.name||'PlaybackError';setState('blocked');}
+  };
+  const onUserGesture=()=>{if(lastError&&allowed()&&visible){lastError='';sync();}};
+  if(typeof IntersectionObserver==='function'){
+   observer=new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.target===this){
+     visible=entry.isIntersecting;sync();
+    }
+   },{rootMargin:'360px 0px',threshold:0});
+   observer.observe(this);
+  }else visible=true;
+  listen(video,'canplay',sync);
+  listen(video,'stalled',()=>{if(visible&&allowed()){clearRetry();retryTimer=setTimeout(sync,1500);}});
+  listen(video,'waiting',()=>{if(visible&&allowed()){clearRetry();retryTimer=setTimeout(sync,1500);}});
+  listen(video,'ended',()=>{try{video.currentTime=0;}catch{}sync();});
+  listen(video,'error',()=>{
+   if(source!==originalFilm){pause();source=originalFilm;loaded=false;sync();return;}
+   setState('unavailable');
+  });
+  listen(video,'playing',()=>{if(visible&&allowed())setState('playing');else pause();});
+  listen(video,'pause',()=>{if(this.getAttribute?.('data-scarf-state')==='playing')setState('paused');});
+  listen(document,'visibilitychange',sync);
+  listen(window,'pageshow',sync);
+  listen(window,'focus',sync);
+  listen(document,'pointerdown',onUserGesture);
+  listen(document,'keydown',onUserGesture);
+  listen(document,'studio:route',sync);
+  listen(document,'studio:motion-intro-complete',sync);
+  listen(document,'studio:brand-intro-complete',sync);
+  listen(window.StudioMotion,'change',sync);
+  reduced.addEventListener?.('change',sync);
+  connection?.addEventListener?.('change',sync);
+  sync();
+  this.cleanup=()=>{
+   controller.abort();observer?.disconnect();clearRetry();
+   reduced.removeEventListener?.('change',sync);connection?.removeEventListener?.('change',sync);
+   pause();video.removeAttribute('src');video.load();
+  };
+ }
 }
 if(!customElements.get('veloryz-frame-cut'))customElements.define('veloryz-frame-cut',VeloryzFrameCut);

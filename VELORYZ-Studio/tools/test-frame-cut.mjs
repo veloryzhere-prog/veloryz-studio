@@ -1,71 +1,70 @@
+/* Scarf-only autoplay regression: no overlays, manual controls or scroll physics. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-
-let FrameCut, visibility;
-const frames=new Map();
-let frameId=0;
-const window=Object.assign(new EventTarget(),{innerHeight:800,StudioMotion:Object.assign(new EventTarget(),{level:'full'})});
+const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const src=read('public/frame-cut.js'),css=read('public/frame-cut.css'),app=read('public/app.js');
+assert.doesNotThrow(()=>new vm.Script(src));
+assert.doesNotMatch(src,/addEventListener\(\s*['"](?:scroll|wheel)['"]|requestAnimationFrame|subscribeScroll|--scarf-progress/);
+assert.doesNotMatch(css,/340svh|280svh|position:sticky|\.frame-(?:emblem|rings|title|footer|overlay|toggle)/);
+assert.doesNotMatch(app,/class="frame-(?:emblem|rings|mark|overlay|toggle|title|footer|eyebrow)"/);
+const scarfMarkup=app.match(/<veloryz-frame-cut\b[\s\S]*?<\/veloryz-frame-cut>/)?.[0]||'';
+assert(scarfMarkup,'The scarf section should exist');
+for(const phrase of ['VELORYZ / A STUDY IN MOTION','01 / Fabric · Form · Flow','Made to<br><em>move.</em>','Play scarf motion','Pause scarf motion'])
+ assert(!scarfMarkup.includes(phrase),'Removed scarf text/control still present in scarf section: '+phrase);
+assert.match(app,/<veloryz-frame-cut role="group"/);
+assert.match(app,/<video class="frame-scarf" autoplay muted loop playsinline preload="none"/);
+assert.match(src,/video\.autoplay=true/);
+assert.match(css,/object-fit:contain/);
+let Constructor,observe,disconnects=0;
+const window=Object.assign(new EventTarget(),{StudioMotion:Object.assign(new EventTarget(),{level:'full',onboardingActive:false})});
 const document=Object.assign(new EventTarget(),{hidden:false});
-class Element extends EventTarget {
-  attrs=new Map();hidden=false;isConnected=true;
-  hasAttribute(k){return this.attrs.has(k);}
-  toggleAttribute(k,on){if(on)this.attrs.set(k,'');else this.attrs.delete(k);}
-  removeAttribute(k){this.attrs.delete(k);}
-  setAttribute(k,v){this.attrs.set(k,String(v));}
+const device=Object.assign(new EventTarget(),{saveData:false});
+const media=Object.assign(new EventTarget(),{matches:false});
+class Node extends EventTarget{
+ constructor(){super();this.attrs=new Map();this.isConnected=true;}
+ setAttribute(k,v){this.attrs.set(k,String(v))}
+ hasAttribute(k){return this.attrs.has(k)}
+ removeAttribute(k){this.attrs.delete(k)}
 }
-class Video extends Element {
-  paused=true;readyState=4;
-  set src(v){this.attrs.set('src',v);}
-  play(){this.paused=false;this.dispatchEvent(new Event('play'));return Promise.resolve();}
-  pause(){this.paused=true;this.dispatchEvent(new Event('pause'));}
-  load(){}
+class Video extends Node{
+ paused=true;loads=0;plays=0;preload='none';
+ set src(v){this.setAttribute('src',v)}
+ get src(){return this.attrs.get('src')}
+ play(){this.paused=false;this.plays++;return Promise.resolve()}
+ pause(){this.paused=true}
+ load(){this.loads++}
 }
-function flush(){let ticks=0;while(frames.size){if(++ticks>30)throw Error('rAF loop never settled');for(const [id,cb] of [...frames]){frames.delete(id);cb();}}}
-vm.runInNewContext(fs.readFileSync(new URL('../public/frame-cut.js',import.meta.url),'utf8'),{
-  window,document,HTMLElement:Element,AbortController,queueMicrotask,
-  customElements:{get(){return undefined;},define(name,clazz){FrameCut=clazz;}},
-  requestAnimationFrame(fn){frames.set(++frameId,fn);return frameId;},
-  cancelAnimationFrame(id){frames.delete(id);},
-  IntersectionObserver:class {constructor(callback){visibility=callback;}observe(){}disconnect(){}}
+vm.runInNewContext(src,{
+ window,document,navigator:{connection:device},matchMedia:()=>media,HTMLElement:Node,
+ queueMicrotask,AbortController,
+ customElements:{get:()=>undefined,define:(name,klass)=>{assert.equal(name,'veloryz-frame-cut');Constructor=klass}},
+ IntersectionObserver:class{constructor(fn){observe=fn}observe(){}disconnect(){disconnects++}},
+ console
 });
-const scene=new FrameCut(),scarf=new Video(),button=new Element();
-const vars=new Map();
-scene.style={setProperty(k,v){vars.set(k,v)}};
-const stage={clientHeight:800};
-scene.querySelector=s=>({'.frame-scarf':scarf,'.frame-toggle':button,'.frame-stage':stage})[s];
-let top=0;
-scene.getBoundingClientRect=()=>({top,bottom:top+1960,height:1960});
-scene.mount();flush();
-assert.equal(scene.hasAttribute('data-full'),true);
-assert.equal(Number(vars.get('--scarf-scale')),4.1);
-assert.equal(scarf.hasAttribute('src'),false);
-visibility([{isIntersecting:true}]);flush();
-const scroll=y=>{top=-y;window.dispatchEvent(new Event('scroll'));flush()};
-scroll(522);
-assert.ok(Math.abs(Number(vars.get('--scarf-progress'))-.45)<.001);
-assert.equal(Number(vars.get('--scarf-rings-opacity')),1);
-assert.equal(scarf.hasAttribute('src'),true);
-assert.equal(scarf.paused,true);
-scroll(850);
-assert.equal(scarf.paused,false);
-assert.ok(Number(vars.get('--scarf-film-opacity'))>.5);
-assert.ok(Number(vars.get('--scarf-emblem-opacity'))<.5);
-assert.equal(button.hidden,false);
-button.dispatchEvent(new Event('click'));flush();
-assert.equal(scarf.paused,true);
-scroll(180);
-assert.ok(Math.abs(Number(vars.get('--scarf-progress'))-180/1160)<.001);
-assert.equal(Number(vars.get('--scarf-film-opacity')),0);
-assert.equal(button.hidden,true);
-window.StudioMotion.level='reduced';
-window.StudioMotion.dispatchEvent(new Event('change'));flush();
-assert.equal(scene.hasAttribute('data-full'),false);
-assert.equal(scarf.paused,true);
-assert.equal(button.hidden,true);
-window.StudioMotion.level='full';
-window.StudioMotion.dispatchEvent(new Event('change'));flush();
-assert.equal(scene.hasAttribute('data-full'),true);
+const scene=new Constructor(),video=new Video();
+scene.querySelector=selector=>selector==='.frame-scarf'?video:null;
+scene.mount();
+assert(!video.hasAttribute('src'),'Video should not fetch its heavy source before intersection');
+assert(video.autoplay&&video.muted&&video.loop&&video.playsInline,'Browser autoplay requires muted inline looping playback');
+observe([{target:scene,isIntersecting:true,intersectionRatio:.3}]);
+assert.equal(video.src,'/assets/frame-cut/scarf.mp4');
+assert.equal(video.paused,false,'Scarf automatically plays on entry');
+observe([{target:scene,isIntersecting:false,intersectionRatio:0}]);
+assert.equal(video.paused,true,'Offscreen video must pause to save resources');
+await Promise.resolve();await Promise.resolve();
+assert.notEqual(scene.attrs.get('data-scarf-state'),'playing','Late play resolution must not report offscreen playback');
+document.hidden=true;
+observe([{target:scene,isIntersecting:true,intersectionRatio:.3}]);
+assert.equal(video.paused,true,'Hidden tabs must never autoplay');
+document.hidden=false;
+media.matches=true;window.StudioMotion.level='reduced';media.dispatchEvent(new Event('change'));
+assert.equal(video.paused,true,'Respect reduced motion');
+media.matches=false;window.StudioMotion.level='full';media.dispatchEvent(new Event('change'));
+assert.equal(video.paused,false,'Motion resumes automatically when allowed');
+device.saveData=true;device.dispatchEvent(new Event('change'));
+assert.equal(video.paused,true,'Save Data prevents autoplay');
 scene.disconnectedCallback();
-assert.equal(frames.size,0);
-console.log('PASS: scroll-controlled original V/rings/scarf, both directions, preload, playback, pause, motion preference and teardown.');
+assert.equal(video.hasAttribute('src'),false,'Release video resource after navigating away');
+assert(disconnects>0,'Disconnect the observer');
+console.log('PASS: scarf-only autoplay, no labels or controls, visibility, reduced motion, data saving and cleanup.');

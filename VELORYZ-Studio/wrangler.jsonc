@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "veloryz-studio01",
+  "main": "./dist/server/index.js",
+  "assets": {
+    "directory": "./dist/client"
+  },
+  "compatibility_date": "2026-11-23",
+  "keep_vars": true,
+  "no_bundle": true,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": ["**/*.js", "**/*.mjs"]
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "build": {
+    "command": "corepack pnpm build"
+  }
+}

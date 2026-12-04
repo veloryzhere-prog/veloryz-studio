@@ -17,11 +17,11 @@ new Script(admin,{filename:'admin.js'});
 assert.ok(shell.indexOf('admin-command-v2.js')<shell.indexOf('admin.js?v'),'addon must load before core admin script');
 assert.ok(shell.includes('admin-command-v2.css'),'new styles must be loaded by the admin shell');
 for(const text of [
-  "command:AdminCommandV2.command",
-  "'ai-minds':AdminCommandV2.minds",
-  "'system-health':AdminCommandV2.health",
-  "media:AdminCommandV2.media",
-  "function sidebar(){return AdminCommandV2.sidebar();}"
+  "'command-v2':()=>window.AdminCommandV2?.command()||commandPage()",
+  "'ai-minds':()=>window.AdminCommandV2?.minds()||aiMindsetPage()",
+  "'system-health':()=>window.AdminCommandV2?.health()||healthPage()",
+  "'media-studio-v2':()=>window.AdminCommandV2?.media()||mediaPage()",
+  "window.VeloryzStudioOS?.sidebar"
 ])assert.ok(admin.includes(text),'missing admin route or override: '+text);
 for(const id of ['aryan','happy','nikhil','milky','ritik'])
   assert.ok(existsSync(path.join(root,'public','assets','ai-avatars',id+'.webp')),'missing adviser avatar '+id);
@@ -46,7 +46,7 @@ const app=context.window.AdminCommandV2;
 for(const key of ['sidebar','command','minds','media','health','applyMediaFilter'])assert.equal(typeof app[key],'function','missing UI entry point: '+key);
 const screens={command:app.command(),minds:app.minds(),media:app.media(),health:app.health(),sidebar:app.sidebar()};
 for(const [name,html] of Object.entries(screens))assert.ok(html.length>1000,name+' console should have complete content');
-for(const route of ['#/ai-minds','#/knowledge-ai','#/media','#/content','#/client-portal','#/offers'])
+for(const route of ['#/ai-minds','#/knowledge-ai','#/media-studio-v2','#/content','#/client-portal','#/offers'])
   assert.ok(screens.command.includes(route),'command center missing navigation to '+route);
 assert.ok(screens.minds.includes('data-bind="site.aryanBrief"'),'mind editor must bind to existing CMS draft');
 assert.ok(screens.minds.includes('data-sc-test-ai'),'main AI provider should be testable');

@@ -22,4 +22,4 @@ for(const id of Object.keys(personas)){
 const shell=fs.readFileSync(new URL('../lib/site-shell.ts',import.meta.url),'utf8');
 assert(shell.includes('studio-warm-v3.css'),'Final warm stylesheet must be loaded');
 assert(shell.indexOf('studio-warm-v3.css')>shell.indexOf('journey-planner.css'),'Warm layer must load after other site styles');
-console.log('PASS: all five fictional avatar assets, concise social replies, separated studio facts, language guidance and final stylesheet ordering.');
+console.log('PASS: all five fictional persona identities, concise social replies, separated studio facts, language guidance and final stylesheet ordering.');

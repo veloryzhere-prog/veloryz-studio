@@ -1,9 +1,9 @@
 /* VELORYZ Client Portal — clean app workspace, styled to match the requested
    MonoDesk dashboard reference. Original implementation; no third-party CSS copied. */
 :root{
- --cp-bg:#f0f1f3;--cp-side:#fff;--cp-white:#fff;--cp-ink:#18191b;--cp-text:#292b2e;--cp-sub:#71757a;
- --cp-line:#e3e4e6;--cp-soft:#f6f7f8;--cp-green:#00794b;--cp-blue:#2563eb;--cp-orange:#ed541f;
- --cp-radius:13px;--cp-shadow:0 2px 5px rgba(24,28,30,.035),0 0 1px rgba(24,28,30,.08);
+ --cp-bg:var(--vz-ds-paper,#f0f1f3);--cp-side:var(--vz-ds-surface,#fff);--cp-white:var(--vz-ds-surface,#fff);--cp-ink:var(--vz-ds-ink,#18191b);--cp-text:var(--vz-ds-text,#292b2e);--cp-sub:var(--vz-ds-muted,#71757a);
+ --cp-line:var(--vz-ds-line,#e3e4e6);--cp-soft:var(--vz-ds-soft,#f6f7f8);--cp-green:#00794b;--cp-blue:#2563eb;--cp-orange:#ed541f;
+ --cp-radius:var(--vz-ds-radius,13px);--cp-shadow:0 2px 5px rgba(24,28,30,.035),0 0 1px rgba(24,28,30,.08);
 }
 *{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--cp-bg);color:var(--cp-text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}a{text-decoration:none;color:inherit}button,a{touch-action:manipulation}svg,img{display:block}img{max-width:100%}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:650;letter-spacing:-.035em}*:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
@@ -52,3 +52,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity
 @media(prefers-reduced-motion:reduce){.cp-button,.cp-toast{transition:none!important}}
 
 .cp-refresh-button{border:1px solid #e1e3e5;border-radius:7px;background:#fff;color:#62676b;font-size:11px;font-weight:720;padding:7px 11px;white-space:nowrap}.cp-refresh-button:hover{background:#f7f8f9;color:#24272b}@media(max-width:480px){.cp-refresh-button span{display:none}.cp-refresh-button{padding:7px 10px}}
+
+.cp-ai-archive{margin:20px 0;padding:20px;border:1px solid var(--vz-ds-line,#e3dfd9);border-radius:12px;display:grid;gap:12px;overflow-wrap:anywhere}.cp-ai-archive h2{margin:0;font-size:20px}.cp-ai-archive p{margin:0;font-size:13px;line-height:1.6}.cp-ai-archive-actions{display:flex;gap:8px;flex-wrap:wrap}.cp-ai-archive button{min-height:44px;padding:9px 12px;border:1px solid var(--vz-ds-control-line,#8b8177);border-radius:8px;background:#fff;color:#211e1b}.cp-ai-archive label{font-size:13px}.cp-ai-archive input[type=file]{display:block;max-width:100%;margin:6px 0}.cp-ai-archive pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:220px;overflow:auto}
+
+.cp-r50-check{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--vz-ds-line,#e3dfd9)}.cp-r50-check span{display:grid;gap:4px;min-width:0}.cp-r50-check small{font-size:12px;color:var(--vz-ds-muted,#655f58)}.cp-r50-check button{min-height:44px;background:#fff;color:#211e1b;border:1px solid var(--vz-ds-control-line,#8b8177);padding:8px 12px;border-radius:8px;flex-shrink:0}.cp-app-nav button:focus-visible,.cp-r50-check button:focus-visible{outline:2px solid var(--vz-ds-focus,#9e432d);outline-offset:3px}.cp-file-list-row{overflow-wrap:anywhere}.cp-file-list-row .cp-file-meta{min-width:0}@media(max-width:600px){.cp-file-list-row{flex-wrap:wrap}.cp-r50-check{align-items:flex-start}}

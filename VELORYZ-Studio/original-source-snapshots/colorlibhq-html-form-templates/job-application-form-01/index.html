@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Application Form V01 | Colorlib</title>
+  
+  	<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="cl-jobapp01-demo">
+    <section class="cl-jobapp01" aria-labelledby="cl-jobapp01-title">
+      <header class="cl-jobapp01__head">
+        <span class="cl-jobapp01__logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><path d="M4 22 16 4l12 18H4Z" fill="#2563eb"/><path d="M10 22l6-9 6 9" fill="#93c5fd"/><rect x="4" y="24" width="24" height="4" rx="2" fill="#1e3a8a"/></svg>
+        </span>
+        <div>
+          <p class="cl-jobapp01__company">Kestrel Robotics &middot; Engineering</p>
+          <h1 class="cl-jobapp01__title" id="cl-jobapp01-title">Apply: Senior Firmware Engineer</h1>
+          <ul class="cl-jobapp01__meta" aria-label="Job details">
+            <li>Bristol or remote (UK)</li>
+            <li>Full time</li>
+            <li>&pound;68,000&ndash;&pound;82,000</li>
+          </ul>
+        </div>
+      </header>
+
+      <form class="cl-jobapp01__form" data-form novalidate>
+        <p class="cl-jobapp01__req-note">Fields marked <span aria-hidden="true">*</span><span class="cl-jobapp01__vh">with an asterisk</span> are required.</p>
+
+        <fieldset class="cl-jobapp01__section">
+          <legend class="cl-jobapp01__legend"><span class="cl-jobapp01__step" aria-hidden="true">1</span>Personal details</legend>
+          <div class="cl-jobapp01__grid">
+            <div class="cl-jobapp01__field" data-field>
+              <label class="cl-jobapp01__label" for="cl-jobapp01-first">First name <span aria-hidden="true">*</span></label>
+              <input class="cl-jobapp01__input" id="cl-jobapp01-first" name="first" data-msg="Enter your first name." type="text" autocomplete="given-name" required aria-describedby="cl-jobapp01-first-err">
+              <p class="cl-jobapp01__error" id="cl-jobapp01-first-err" data-error></p>
+            </div>
+            <div class="cl-jobapp01__field" data-field>
+              <label class="cl-jobapp01__label" for="cl-jobapp01-last">Last name <span aria-hidden="true">*</span></label>
+              <input class="cl-jobapp01__input" id="cl-jobapp01-last" name="last" data-msg="Enter your last name." type="text" autocomplete="family-name" required aria-describedby="cl-jobapp01-last-err">
+              <p class="cl-jobapp01__error" id="cl-jobapp01-last-err" data-error></p>
+            </div>
+            <div class="cl-jobapp01__field" data-field>
+              <label class="cl-jobapp01__label" for="cl-jobapp01-email">Email <span aria-hidden="true">*</span></label>
+              <input class="cl-jobapp01__input" id="cl-jobapp01-email" name="email" data-msg="Enter your email address." type="email" autocomplete="email" required placeholder="name@example.com" aria-describedby="cl-jobapp01-email-err">
+              <p class="cl-jobapp01__error" id="cl-jobapp01-email-err" data-error></p>
+            </div>
+            <div class="cl-jobapp01__field" data-field>
+              <label class="cl-jobapp01__label" for="cl-jobapp01-phone">Phone <span class="cl-jobapp01__opt">Optional</span></label>
+              <input class="cl-jobapp01__input" id="cl-jobapp01-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +\(\)\-]{7,20}" placeholder="07700 900123" aria-describedby="cl-jobapp01-phone-err">
+              <p class="cl-jobapp01__error" id="cl-jobapp01-phone-err" data-error></p>
+            </div>
+            <div class="cl-jobapp01__field cl-jobapp01__field--full" data-field>
+              <label class="cl-jobapp01__label" for="cl-jobapp01-city">Where are you based? <span aria-hidden="true">*</span></label>
+              <input class="cl-jobapp01__input" id="cl-jobapp01-city" name="city" data-msg="Enter the town or city you are based in." type="text" autocomplete="address-level2" required placeholder="Town or city" aria-describedby="cl-jobapp01-city-err">
+              <p class="cl-jobapp01__error" id="cl-jobapp01-city-err" data-error></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="cl-jobapp01__section">
+          <legend class="cl-jobapp01__legend"><span class="cl-jobapp01__step" aria-hidden="true">2</span>Your CV</legend>
+          <div class="cl-jobapp01__field" data-field data-file-field>
+            <div class="cl-jobapp01__file" data-file-box>
+              <svg class="cl-jobapp01__file-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+              <div class="cl-jobapp01__file-text">
+                <label class="cl-jobapp01__label" for="cl-jobapp01-cv">Upload your CV <span aria-hidden="true">*</span></label>
+                <p class="cl-jobapp01__hint" id="cl-jobapp01-cv-hint" data-file-status>PDF, DOC or DOCX, up to 5 MB</p>
+              </div>
+              <input class="cl-jobapp01__file-input" id="cl-jobapp01-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-describedby="cl-jobapp01-cv-hint cl-jobapp01-cv-err" data-file>
+              <span class="cl-jobapp01__file-btn" aria-hidden="true">Choose file</span>
+              <button class="cl-jobapp01__file-remove" type="button" data-file-remove hidden>Remove<span class="cl-jobapp01__vh"> CV</span></button>
+            </div>
+            <p class="cl-jobapp01__error" id="cl-jobapp01-cv-err" data-error></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="cl-jobapp01__section">
+          <legend class="cl-jobapp01__legend"><span class="cl-jobapp01__step" aria-hidden="true">3</span>Cover letter</legend>
+          <div class="cl-jobapp01__field" data-field>
+            <label class="cl-jobapp01__label" for="cl-jobapp01-letter">Why are you a good fit for this role? <span aria-hidden="true">*</span></label>
+            <p class="cl-jobapp01__hint" id="cl-jobapp01-letter-hint">Tell us about embedded work you are proud of. 100&ndash;2,000 characters.</p>
+            <textarea class="cl-jobapp01__input cl-jobapp01__input--area" id="cl-jobapp01-letter" name="letter" data-msg="Tell us why you are a good fit for the role." rows="7" required minlength="100" maxlength="2000" aria-describedby="cl-jobapp01-letter-hint cl-jobapp01-letter-count cl-jobapp01-letter-err"></textarea>
+            <p class="cl-jobapp01__count" id="cl-jobapp01-letter-count" data-count>0 / 2,000</p>
+            <p class="cl-jobapp01__error" id="cl-jobapp01-letter-err" data-error></p>
+          </div>
+          <div class="cl-jobapp01__field" data-field>
+            <label class="cl-jobapp01__check">
+              <input type="checkbox" name="consent" required aria-describedby="cl-jobapp01-consent-err">
+              <span>I agree that Kestrel Robotics may keep my application for 12 months, as described in the candidate privacy notice. <span aria-hidden="true">*</span></span>
+            </label>
+            <p class="cl-jobapp01__error" id="cl-jobapp01-consent-err" data-error></p>
+          </div>
+        </fieldset>
+
+        <div class="cl-jobapp01__actions">
+          <button class="cl-jobapp01__submit" type="submit">Submit application</button>
+          <p class="cl-jobapp01__hint">Demo &mdash; nothing is sent.</p>
+        </div>
+        <div class="cl-jobapp01__summary" role="status" aria-live="polite" data-live></div>
+      </form>
+
+      <div class="cl-jobapp01__done" data-success tabindex="-1" hidden>
+        <span class="cl-jobapp01__done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <h2 class="cl-jobapp01__done-title">Application received</h2>
+        <p class="cl-jobapp01__done-text" data-done-text>Thanks for applying. We reply to every applicant within 10 working days.</p>
+        <ol class="cl-jobapp01__next">
+          <li><strong>Review</strong> &mdash; the hiring team reads your CV and letter.</li>
+          <li><strong>Intro call</strong> &mdash; 30 minutes with the engineering lead.</li>
+          <li><strong>Technical session</strong> &mdash; a paired debugging exercise, no take-home test.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+	<script src="js/snippet.js"></script>
+</body>
+</html>

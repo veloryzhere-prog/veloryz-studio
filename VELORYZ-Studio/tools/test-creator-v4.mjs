@@ -11,9 +11,9 @@ const history={
  pushState(_state,_title,path){location.href='https://veloryz.online'+path;},
  replaceState(_state,_title,path){location.href='https://veloryz.online'+path;}
 };
-const root={set outerHTML(text){output=text},get outerHTML(){return output}};
+const root={querySelector(){return null},set outerHTML(text){output=text},get outerHTML(){return output}};
 const doc={
- addEventListener(type,handler){listeners[type]=handler;},
+ addEventListener(type,handler){if(!listeners[type])listeners[type]=handler;},
  querySelector(key){
   if(key==='.v4-root')return root;
   if(key==='#v4-question-title')return {focus(){}};
@@ -33,11 +33,12 @@ const sessionStorage={
 };
 const ctx=vm.createContext({
  console,window:win,document:doc,sessionStorage,location,history,URL,
- TextEncoder,TextDecoder,setTimeout,clearTimeout,
+ TextEncoder,TextDecoder,setTimeout,clearTimeout,queueMicrotask,
  crypto:{randomUUID:()=> 'c162bb72-2d79-44da-bc7f-7bf073b62933'},
  navigator:{clipboard:{writeText:async()=>{}}},
- AbortController,
+ AbortController,AbortSignal,
  fetch:async(url,options)=>{
+  if(url==='/api/project-submissions/config')return {ok:true,json:async()=>({contractVersion:1,mode:'legacy'})};
   assert.equal(url,'/api/enquiries');
   fetchCount++;request=JSON.parse(options.body);
   return {ok:true,json:async()=>({ok:true,reference:'VZ-EXAMPLE-123'})};
@@ -46,13 +47,14 @@ const ctx=vm.createContext({
 vm.runInContext(read('planner-model.js'),ctx);
 ctx.window.VeloryzPlanner=ctx.VeloryzPlanner;
 vm.runInContext('let projectBrief=VeloryzPlanner.normalize(),chosenDesign=null;let createPage=()=>"";',ctx);
+vm.runInContext(read('creator-registration-r52.js'),ctx);
 vm.runInContext(read('creator-v4.js'),ctx);
 const creator=ctx.window.VeloryzCreatorV4;
 assert.equal(creator.templateCount,12);
 assert.equal(creator.referenceCount,26);
 assert.equal(ctx.VeloryzPlanner.features.length,16);
 output=vm.runInContext('createPage()',ctx);
-assert(output.includes('Start a project'));
+assert(output.includes('Start your project'));
 assert(output.includes('v4-welcome'));
 assert(!output.includes('v4-category-grid'));
 assert(!output.includes('v4-top-next')); // Only Start is shown on welcome.
@@ -106,6 +108,9 @@ creator.go('review');
 assert(output.includes('v4-review-sheet'));
 assert(output.includes('Send my project'));
 assert(output.includes('v4-consent'));
+for(const marker of ['v52-final','v52-estimate','Project base','Additional pages','Feature allowances','Scope contingency','Payment due now','₹0','Main-Dark-Ink-Transparent.webp','/docs/privacy.html','Save editable brief','Download planning proposal'])assert(output.includes(marker),marker);
+click({v4Action:'submit'});
+assert.equal(fetchCount,0,'Explicit consent is required');
 listeners.change({target:{closest:()=>root,checked:true,hasAttribute:key=>key==='data-v4-consent'}});
 click({v4Action:'submit'});
 await new Promise(resolve=>setImmediate(resolve));
@@ -113,7 +118,7 @@ assert.equal(fetchCount,1);
 assert.equal(request.kind,'project');
 assert.equal(request.email,'client@example.com');
 assert.equal(request.requestId,'c162bb72-2d79-44da-bc7f-7bf073b62933');
-assert(request.message.startsWith('PROJECT CREATOR V4'));
+assert(request.message.startsWith('PROJECT CREATOR V5'));
 assert(request.message.includes('Member accounts'));
 assert(request.message.length<=2000);
 assert.equal(request.consent,true);
@@ -124,6 +129,7 @@ assert(output.includes('/client/'));
 assert(output.includes('12 hours'));
 assert(output.includes('team'));
 assert(output.includes('Project submitted'));
+for(const marker of ['v52-receipt','Main-Transparent.webp','Pending studio review','No payment taken','Copy reference','/support/','/docs/client-portal.html','No invitation or email has been automatically issued'])assert(output.includes(marker),marker);
 assert(!storage.has('veloryz.creator.v4'));
 assert(!storage.has('veloryz.planner.v1'));
 vm.runInContext(read('creator-proposal.js'),ctx);

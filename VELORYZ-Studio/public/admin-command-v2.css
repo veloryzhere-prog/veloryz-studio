@@ -1,15 +1,15 @@
 /* VELORYZ / Admin Command Center 2.0 · scoped to the owner admin interface */
-:root{--sidebar:262px;--sc-night:#181d1a;--sc-moss:#243126;--sc-cream:#f7f8f4;--sc-stroke:#e5e9e1;--sc-gray:#64716a;--sc-ink:#1b2922;--sc-lime:#e3fac9;--sc-peach:#f8c8b4;--sc-round:18px;--sc-shadow:0 14px 44px rgba(30,43,35,.045)}
-.admin-layout{background:#f7f8f5;color:var(--sc-ink)}
-.admin-layout .admin-main{min-width:0}
-.admin-layout .admin-content{padding:clamp(22px,3vw,46px);max-width:1640px}
-.admin-layout .sidebar.sc-sidebar{background:var(--sc-night);color:#e9efe8;padding:25px 15px 14px;box-shadow:none;isolation:isolate}
+body.sc-v2-active{--sc-night:#181d1a;--sc-moss:#243126;--sc-cream:#f7f8f4;--sc-stroke:#e5e9e1;--sc-gray:#64716a;--sc-ink:#1b2922;--sc-lime:#e3fac9;--sc-peach:#f8c8b4;--sc-round:18px;--sc-shadow:0 14px 44px rgba(30,43,35,.045)}
+body.sc-v2-active .admin-layout{background:#f7f8f5;color:var(--sc-ink)}
+body.sc-v2-active .admin-layout .admin-main{min-width:0}
+body.sc-v2-active .admin-layout .admin-content{padding:clamp(22px,3vw,46px);max-width:1640px}
+body.sc-v2-active .admin-layout .sidebar.sc-sidebar{background:var(--sc-night);color:#e9efe8;padding:25px 15px 14px;box-shadow:none;isolation:isolate}
 .sc-sidebar:before{content:"";position:absolute;inset:0 0 auto;height:245px;background:radial-gradient(ellipse at 5% -10%,rgba(155,190,131,.17),transparent 69%);pointer-events:none;z-index:-1}
-.admin-layout .sc-brand{padding:6px 11px 27px;gap:12px}
+body.sc-v2-active .admin-layout .sc-brand{padding:6px 11px 27px;gap:12px}
 .sc-brand-symbol{width:38px;height:38px;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,#e8f8d8,#b0d4a7);border:1px solid #ffffff44;border-radius:13px;color:#25432e;font-size:23px;font-weight:800;letter-spacing:-.09em;transform:skew(-7deg)}
-.admin-layout .sc-brand strong{display:block;font-size:15px;letter-spacing:-.045em;color:#f7fbf4;white-space:nowrap;font-weight:700}
-.admin-layout .sc-brand .sc-brand-suffix{font-size:9px;font-weight:500;color:#b8c7b7;letter-spacing:.035em}
-.admin-layout .sc-brand small{display:block;letter-spacing:.17em;font-size:8px;margin-top:5px;color:#a3b2a2}
+body.sc-v2-active .admin-layout .sc-brand strong{display:block;font-size:15px;letter-spacing:-.045em;color:#f7fbf4;white-space:nowrap;font-weight:700}
+body.sc-v2-active .admin-layout .sc-brand .sc-brand-suffix{font-size:9px;font-weight:500;color:#b8c7b7;letter-spacing:.035em}
+body.sc-v2-active .admin-layout .sc-brand small{display:block;letter-spacing:.17em;font-size:8px;margin-top:5px;color:#a3b2a2}
 .sc-sidebar-search{width:100%;background:#ffffff0b;border:1px solid #ffffff1e;border-radius:11px;color:#aebcad;display:flex;align-items:center;gap:9px;font-size:11px;padding:11px 12px;text-align:left;margin-bottom:19px}
 .sc-sidebar-search>span{font-size:20px;line-height:0}
 .sc-sidebar-search kbd{font:inherit;font-size:9px;margin-left:auto;color:#97a794;background:#ffffff0c;padding:3px 6px;border-radius:4px;border:1px solid #ffffff17}
@@ -18,16 +18,16 @@
 .sc-nav-scroll::-webkit-scrollbar{width:4px}.sc-nav-scroll::-webkit-scrollbar-thumb{background:#516155;border-radius:10px}
 .sc-nav-group{margin-bottom:17px}
 .sc-nav-heading{font-size:9px;font-weight:750;letter-spacing:.15em;color:#879b8b;margin:0 12px 9px}
-.admin-layout .sc-sidebar .admin-nav{gap:2px}
-.admin-layout .sc-sidebar .admin-nav a{min-height:40px;position:relative;padding:10px 11px;border:1px solid transparent;border-radius:9px;gap:11px;color:#b1c0b3;font-size:11px;font-weight:500;white-space:nowrap;transition:background .2s,border .2s,color .2s,transform .25s}
-.admin-layout .sc-sidebar .admin-nav a:hover{color:#f7fff2;background:#ffffff11;transform:none}
-.admin-layout .sc-sidebar .admin-nav a.active{background:#e4f6d1;color:#1b3225;border-color:#e4f6d1;box-shadow:0 5px 18px #0002}
-.admin-layout .sc-sidebar .admin-nav a.active .a-icon{color:#355439}
+body.sc-v2-active .admin-layout .sc-sidebar .admin-nav{gap:2px}
+body.sc-v2-active .admin-layout .sc-sidebar .admin-nav a{min-height:40px;position:relative;padding:10px 11px;border:1px solid transparent;border-radius:9px;gap:11px;color:#b1c0b3;font-size:11px;font-weight:500;white-space:nowrap;transition:background .2s,border .2s,color .2s,transform .25s}
+body.sc-v2-active .admin-layout .sc-sidebar .admin-nav a:hover{color:#f7fff2;background:#ffffff11;transform:none}
+body.sc-v2-active .admin-layout .sc-sidebar .admin-nav a.active{background:#e4f6d1;color:#1b3225;border-color:#e4f6d1;box-shadow:0 5px 18px #0002}
+body.sc-v2-active .admin-layout .sc-sidebar .admin-nav a.active .a-icon{color:#355439}
 .sc-nav-icon{width:18px;height:18px;display:grid;place-items:center;flex:none}
 .sc-nav-icon .a-icon{width:16px;height:16px}
 .sc-active-dot{margin-left:auto;border-radius:50%;background:#4d8a51;width:5px;height:5px}
 .sc-nav-count{margin-left:auto;display:grid;place-items:center;min-width:21px;height:20px;border-radius:6px;background:#ffffff14;font-size:9px;font-weight:700}
-.admin-layout .sc-sidebar .admin-nav a.active .sc-nav-count{background:#cae5ae;color:#315034}
+body.sc-v2-active .admin-layout .sc-sidebar .admin-nav a.active .sc-nav-count{background:#cae5ae;color:#315034}
 .sc-sidebar-bottom{flex:none;margin-top:7px;padding:12px 3px 0;border-top:1px solid #ffffff17}
 .sc-live-note{display:flex;align-items:center;gap:10px;margin:0 7px 11px;padding:10px 8px;color:#cbdaca;font-size:9px;letter-spacing:.09em;line-height:1.7}
 .sc-live-note small{color:#8ca18d;letter-spacing:0;font-size:9px}
@@ -37,20 +37,20 @@
 .sc-sidebar-bottom .sidebar-user strong{font-size:11px;color:#f1f6ed;font-weight:600}
 .sc-sidebar-bottom .sidebar-user span{font-size:9px;color:#92a593}
 .sc-sidebar-bottom .sidebar-user button{margin-left:auto;border:0;color:#b0c0b2;background:#ffffff12;min-width:34px;min-height:34px}
-.admin-layout .admin-topbar{height:76px;padding:0 clamp(20px,3vw,42px);background:rgba(252,253,250,.96);border-bottom:1px solid #e4eae2;box-shadow:none}
-.admin-layout .breadcrumbs{color:#93a097;font-size:11px;gap:10px}
-.admin-layout .breadcrumbs strong{font-weight:650;color:#2a3b2e}
-.admin-layout .workspace-label{color:#94a397}
-.admin-layout .topbar-actions{gap:8px}
-.admin-layout .topbar-actions .status-label{margin-right:7px;font-size:10px;color:#5b705c}
-.admin-layout .topbar-actions .admin-button{border-radius:9px;padding:10px 13px;font-weight:650}
-.admin-layout .topbar-actions .admin-button:not(.secondary){background:#203c2b;border-color:#203c2b;color:#f5fff2}
-.admin-layout .topbar-actions .admin-button.secondary{background:#fff}
-.admin-layout :is(.admin-panel,.form-card,.editable-person,.ka-panel,.docs-admin-panel){box-shadow:var(--sc-shadow);border-radius:16px;border-color:#e2e9e2}
-.admin-layout .admin-page-heading h1{font-weight:600;letter-spacing:-.065em}
-.admin-layout .admin-page-heading p{font-size:12px;color:#64736a}
-.admin-layout .admin-eyebrow{font-weight:700;letter-spacing:.13em;color:#668268}
-.admin-layout .admin-button{font-weight:650}
+body.sc-v2-active .admin-layout .admin-topbar{height:76px;padding:0 clamp(20px,3vw,42px);background:rgba(252,253,250,.96);border-bottom:1px solid #e4eae2;box-shadow:none}
+body.sc-v2-active .admin-layout .breadcrumbs{color:#93a097;font-size:11px;gap:10px}
+body.sc-v2-active .admin-layout .breadcrumbs strong{font-weight:650;color:#2a3b2e}
+body.sc-v2-active .admin-layout .workspace-label{color:#94a397}
+body.sc-v2-active .admin-layout .topbar-actions{gap:8px}
+body.sc-v2-active .admin-layout .topbar-actions .status-label{margin-right:7px;font-size:10px;color:#5b705c}
+body.sc-v2-active .admin-layout .topbar-actions .admin-button{border-radius:9px;padding:10px 13px;font-weight:650}
+body.sc-v2-active .admin-layout .topbar-actions .admin-button:not(.secondary){background:#203c2b;border-color:#203c2b;color:#f5fff2}
+body.sc-v2-active .admin-layout .topbar-actions .admin-button.secondary{background:#fff}
+body.sc-v2-active .admin-layout :is(.admin-panel,.form-card,.editable-person,.ka-panel,.docs-admin-panel){box-shadow:var(--sc-shadow);border-radius:16px;border-color:#e2e9e2}
+body.sc-v2-active .admin-layout .admin-page-heading h1{font-weight:600;letter-spacing:-.065em}
+body.sc-v2-active .admin-layout .admin-page-heading p{font-size:12px;color:#64736a}
+body.sc-v2-active .admin-layout .admin-eyebrow{font-weight:700;letter-spacing:.13em;color:#668268}
+body.sc-v2-active .admin-layout .admin-button{font-weight:650}
 .sc-jump-trigger{border:1px solid #d9e3d9;border-radius:10px;padding:10px 12px;background:#fff;display:flex;align-items:center;gap:10px;color:#4f6554;font-size:10px;min-height:38px}
 .sc-jump-trigger kbd{font-size:9px;padding:2px 4px;background:#edf4e8;border-radius:4px;color:#638365}
 .sc-jump-trigger:hover{background:#eff7e9}
@@ -222,10 +222,10 @@
 .sc-jump-results small{font-size:10px;color:#98a99b;margin-left:auto}
 .sc-jump-results b{color:#839e8a;font-weight:400}
 .sc-jump-results a[hidden]{display:none}
-.admin-layout .ka-agent-card{border-radius:13px}
-.admin-layout .ka-agent-card.is-active{box-shadow:0 8px 23px #295a3217}
-.admin-layout .form-card-header h2,.admin-layout .panel-header h2{font-weight:650;letter-spacing:-.04em}
-.admin-layout .admin-nav a:focus-visible,.admin-layout :is(.sc-tool,.sc-stat,.sc-persona,.sc-sidebar-search,.sc-jump-trigger,.sc-upload-drop):focus-visible{outline:3px solid #7dba79;outline-offset:3px}
+body.sc-v2-active .admin-layout .ka-agent-card{border-radius:13px}
+body.sc-v2-active .admin-layout .ka-agent-card.is-active{box-shadow:0 8px 23px #295a3217}
+body.sc-v2-active .admin-layout .form-card-header h2,body.sc-v2-active .admin-layout .panel-header h2{font-weight:650;letter-spacing:-.04em}
+body.sc-v2-active .admin-layout .admin-nav a:focus-visible,body.sc-v2-active .admin-layout :is(.sc-tool,.sc-stat,.sc-persona,.sc-sidebar-search,.sc-jump-trigger,.sc-upload-drop):focus-visible{outline:3px solid #7dba79;outline-offset:3px}
 @media(max-width:1300px){
  .sc-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sc-media-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -233,9 +233,9 @@
  .sc-jump-trigger kbd{display:none}
 }
 @media(max-width:1020px){
- :root{--sidebar:220px}
+ body.sc-v2-active{--sc-compact:1}
  .sc-brand .sc-brand-suffix{display:none}
- .admin-layout .sc-sidebar .admin-nav a{font-size:10px;gap:9px}
+ body.sc-v2-active .admin-layout .sc-sidebar .admin-nav a{font-size:10px;gap:9px}
  .sc-sidebar-search kbd{display:none}
  .sc-stat-grid,.sc-media-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sc-welcome h1{font-size:clamp(34px,5vw,51px)}
@@ -248,21 +248,21 @@
  .sc-persona-arrow{display:none}
 }
 @media(max-width:900px){
- .admin-layout .sidebar.sc-sidebar{width:min(295px,85vw)}
+ body.sc-v2-active .admin-layout .sidebar.sc-sidebar{width:min(295px,85vw)}
  .sc-sidebar-search kbd{display:inline}
  .sc-brand .sc-brand-suffix{display:inline}
- .admin-layout .sc-sidebar .admin-nav a{font-size:11px}
+ body.sc-v2-active .admin-layout .sc-sidebar .admin-nav a{font-size:11px}
  .sc-jump-trigger{display:none}
  .sc-two-column{grid-template-columns:1fr}
  .sc-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:660px){
- .admin-layout .admin-content{padding:18px 14px 45px}
- .admin-layout .admin-topbar{height:auto;min-height:72px;padding:12px 13px;gap:8px}
- .admin-layout .topbar-actions{gap:4px;flex-wrap:wrap}
- .admin-layout .topbar-actions .status-label{display:none}
- .admin-layout .topbar-actions .admin-button{font-size:10px;min-height:36px}
- .admin-layout .topbar-actions .draft-label{display:none}
+ body.sc-v2-active .admin-layout .admin-content{padding:18px 14px 45px}
+ body.sc-v2-active .admin-layout .admin-topbar{height:auto;min-height:72px;padding:12px 13px;gap:8px}
+ body.sc-v2-active .admin-layout .topbar-actions{gap:4px;flex-wrap:wrap}
+ body.sc-v2-active .admin-layout .topbar-actions .status-label{display:none}
+ body.sc-v2-active .admin-layout .topbar-actions .admin-button{font-size:10px;min-height:36px}
+ body.sc-v2-active .admin-layout .topbar-actions .draft-label{display:none}
  .sc-welcome{grid-template-columns:1fr;min-height:0}
  .sc-welcome-copy{padding:26px 22px 30px}
  .sc-welcome-visual{display:none}
@@ -315,7 +315,7 @@
  .sc-media-item .media-thumb{height:170px}
 }
 @media(prefers-reduced-motion:reduce){
- .admin-layout .sc-tool,.admin-layout .sc-stat,.admin-layout .sc-sidebar a{transition:none!important;transform:none!important}
+ body.sc-v2-active .admin-layout .sc-tool,body.sc-v2-active .admin-layout .sc-stat,body.sc-v2-active .admin-layout .sc-sidebar a{transition:none!important;transform:none!important}
  .sc-welcome-visual *{animation:none!important}
 }
 /* Private System Health console */

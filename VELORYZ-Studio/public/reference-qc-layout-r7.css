@@ -1,0 +1,261 @@
+/* VELORYZ / QC Layout Stabilisation R7
+ * Applied only to the ACTIVE public reference-shell homepage.
+ * Improves overlap, touch targets, narrow navigation, and fluid type while
+ * retaining official 3D V, editorial hero, scarf, menu R6 and real site routes.
+ *
+ * This is a deliberately small, final corrective layer, not another theme.
+ */
+body.vz-reference-site .vz-material-hero {
+  max-width:100%;
+  overflow-x:clip;
+}
+body.vz-reference-site .vz-material-hero #heroTxt {
+  min-width:0;
+}
+body.vz-reference-site .vz-material-hero .btns .btn {
+  min-height:46px;
+  line-height:1.25;
+  text-wrap:balance;
+}
+body.vz-reference-site .vz-material-hero :is(.vz-hero-edition,.vz-hero-eyebrow,.vz-hero-practices) {
+  max-width:100%;
+}
+body.vz-reference-site .vz-material-hero .vz-3d-controls,
+body.vz-reference-site .vz-material-hero #bigV {
+  box-sizing:border-box;
+}
+body.vz-reference-site .vz-material-hero .vz-3d-control-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+}
+body.vz-reference-site .vz-material-hero .vz-3d-control-buttons button {
+  min-height:38px;
+  min-width:38px;
+  line-height:1.2;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+@media (min-width:921px) {
+  /* The legacy hero could put long typography over the real 3D model.
+   * Reserve a true right-hand visual area instead of z-index fighting.
+   */
+  body.vz-reference-site .vz-material-hero #heroTxt {
+    width:100%;
+    padding-right:clamp(320px,34vw,540px);
+  }
+  body.vz-reference-site .vz-material-hero #h1 {
+    max-width:100%;
+    font-size:clamp(4.7rem,7.45vw,9.25rem);
+    line-height:.96;
+    overflow-wrap:normal;
+  }
+  body.vz-reference-site .vz-material-hero #h1 .ln {
+    overflow:hidden;
+    min-height:1.1em;
+    padding-bottom:.15em;
+  }
+  body.vz-reference-site .vz-material-hero #bigV {
+    right:clamp(22px,4vw,75px);
+  }
+  body.vz-reference-site .vz-material-hero .vz-3d-controls {
+    right:clamp(23px,4vw,77px);
+    width:min(410px,36vw);
+    max-width:calc(100vw - 45px);
+    top:calc(clamp(80px,11svh,126px) + clamp(280px,31vw,430px) + 16px);
+  }
+  body.vz-reference-site .vz-material-hero .vz-3d-control-buttons button {
+    padding:9px 12px;
+  }
+}
+@media (min-width:921px) and (max-width:1220px) {
+  body.vz-reference-site .vz-material-hero #heroTxt {
+    padding-right:clamp(310px,35vw,430px);
+  }
+  body.vz-reference-site .vz-material-hero #h1 {
+    font-size:clamp(4rem,7.1vw,7.2rem);
+  }
+  body.vz-reference-site .vz-material-hero .vz-3d-controls {
+    width:min(380px,38vw);
+    right:clamp(18px,3vw,40px);
+  }
+}
+@media (max-width:920px) {
+  /* Below this breakpoint the model becomes a top-row artwork and the
+   * editorial copy flows beneath it. Keep controls in normal flow.
+   */
+  body.vz-reference-site .vz-material-hero #heroTxt {
+    width:100%;
+    padding-right:clamp(18px,5vw,48px);
+  }
+  body.vz-reference-site .vz-material-hero .vz-3d-controls {
+    position:relative!important;
+    inset:auto!important;
+    width:min(490px,calc(100% - 36px))!important;
+    margin:clamp(14px,2.4svh,24px) auto 0!important;
+    padding:14px!important;
+  }
+  body.vz-reference-site .vz-material-hero .vz-3d-control-buttons button {
+    min-height:42px;
+    padding:8px 11px;
+  }
+  body.vz-reference-site .vz-material-hero #h1 {
+    max-width:100%;
+  }
+}
+@media (max-width:540px) {
+  /* The previous model right:-6vw clipped the actual V edge at 320px. */
+  body.vz-reference-site .vz-material-hero #bigV {
+    right:clamp(10px,3.9vw,20px)!important;
+    width:min(58vw,260px)!important;
+    height:min(58vw,260px)!important;
+    aspect-ratio:1;
+  }
+  /* 3 fixed header actions + official logo are impossible to fit at 320px.
+   * 'Create' remains in the fullscreen menu and the hero CTA.
+   */
+  body.vz-reference-site .vz-header-actions .vz-header-create {
+    display:none!important;
+  }
+  body.vz-reference-site .vz-header-actions {
+    right:max(10px,env(safe-area-inset-right,0px));
+    gap:7px;
+    max-width:calc(100vw - 128px);
+  }
+  body.vz-reference-site .vz-header-actions > #mb.vz-menu-morph {
+    flex-shrink:0;
+    min-width:107px!important;
+    padding-inline:11px!important;
+  }
+  body.vz-reference-site .vz-material-hero #heroTxt {
+    padding-inline:clamp(17px,4.5vw,24px);
+  }
+  body.vz-reference-site .vz-material-hero .btns {
+    display:flex;
+    flex-wrap:wrap;
+    width:100%;
+  }
+  body.vz-reference-site .vz-material-hero .btns .btn {
+    max-width:100%;
+    min-width:0;
+    text-align:center;
+  }
+  body.vz-reference-site .vz-material-hero .vz-3d-controls {
+    width:calc(100% - 34px)!important;
+  }
+  body.vz-reference-site .vz-material-hero .vz-3d-control-buttons {
+    gap:8px;
+  }
+  body.vz-reference-site .vz-material-hero .vz-3d-control-buttons button {
+    min-height:44px;
+    min-width:44px;
+  }
+  body.vz-reference-site #mn .vz-menu-container {
+    padding-inline:clamp(17px,5vw,24px);
+  }
+}
+@media (max-width:360px) {
+  body.vz-reference-site .vz-header-actions .vz-home-motion-button {
+    min-width:38px;
+    max-width:40px;
+    padding-inline:8px!important;
+  }
+  body.vz-reference-site .vz-material-hero #h1 {
+    font-size:clamp(2.38rem,11vw,3.2rem);
+    letter-spacing:-.045em;
+  }
+  body.vz-reference-site .vz-material-hero .vz-hero-practices {
+    gap:8px 11px;
+  }
+}
+@media (hover:none),(pointer:coarse) {
+  body.vz-reference-site .vz-material-hero :is(.btn,[data-logo-action]),
+  body.vz-reference-site :is(#mb,.vz-header-create) {
+    -webkit-tap-highlight-color:transparent;
+  }
+}
+/* Keyboard focus is always visible even if any legacy style removes outline. */
+body.vz-reference-site .vz-material-hero .vz-3d-control-buttons button:focus-visible {
+  outline:3px solid var(--acc,#e2482b);
+  outline-offset:3px;
+}
+
+
+/* Screenshot QC follow-up (320–540px): the two full-width floating contact
+ * pills obscured the hero's main CTA and text. Keep both services available,
+ * but expose compact, properly named 50px touch controls on narrow phones.
+ * Desktop original Uiverse WhatsApp interaction stays unchanged.
+ */
+@media (max-width:540px) {
+  body.vz-reference-site .vz-ai-dock[data-open="false"] .vz-ai-launch {
+    box-sizing:border-box;
+    width:50px!important;
+    min-width:50px!important;
+    max-width:50px!important;
+    height:50px!important;
+    min-height:50px!important;
+    padding:4px!important;
+    justify-content:center!important;
+    border-radius:14px!important;
+    gap:0!important;
+  }
+  body.vz-reference-site .vz-ai-dock[data-open="false"] .vz-ai-launch img {
+    width:40px!important;
+    height:40px!important;
+    border-radius:11px!important;
+    flex:none;
+  }
+  body.vz-reference-site .vz-ai-dock[data-open="false"] .vz-ai-launch span {
+    position:absolute!important;
+    width:1px!important;
+    height:1px!important;
+    padding:0!important;
+    margin:-1px!important;
+    overflow:hidden!important;
+    clip-path:inset(50%)!important;
+    white-space:nowrap!important;
+  }
+  body.vz-reference-site .vz-ai-dock[data-open="false"] .vz-ai-launch::after {
+    position:absolute;
+    right:-2px;
+    top:-2px;
+    width:7px;
+    height:7px;
+    border:2px solid var(--bg,#f7f0e4);
+    box-shadow:none;
+  }
+  body.vz-reference-site a.whatsapp-float.vz-wa-uiverse {
+    box-sizing:border-box;
+    display:grid!important;
+    place-items:center;
+    width:50px!important;
+    height:50px!important;
+    min-width:50px!important;
+    min-height:50px!important;
+    right:12px!important;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
+    padding:7px!important;
+    border-radius:14px!important;
+    background:#25D366!important;
+    color:#fff!important;
+  }
+  body.vz-reference-site a.whatsapp-float.vz-wa-uiverse .vz-wa-uiverse-label {
+    position:absolute!important;
+    width:1px!important;
+    height:1px!important;
+    padding:0!important;
+    margin:-1px!important;
+    overflow:hidden!important;
+    clip-path:inset(50%)!important;
+    white-space:nowrap!important;
+  }
+  body.vz-reference-site a.whatsapp-float.vz-wa-uiverse .vz-wa-uiverse-icon {
+    position:static!important;
+    width:25px!important;
+    height:25px!important;
+    opacity:1!important;
+    transform:none!important;
+    fill:#fff!important;
+    color:#fff!important;
+  }
+}

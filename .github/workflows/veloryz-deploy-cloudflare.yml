@@ -1,0 +1,126 @@
+name: Deploy VELORYZ to Cloudflare
+on:
+  push:
+    branches: [main]
+    paths:
+      - "VELORYZ-Studio/**"
+      - "package.json"
+      - "wrangler.jsonc"
+      - ".github/workflows/veloryz-deploy-cloudflare.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: veloryz-cloudflare-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout current main
+        uses: actions/checkout@v4
+
+      - name: Install Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Enable pnpm
+        run: corepack enable
+
+      - name: Select Cloudflare credential without exposing it
+        id: cf
+        shell: bash
+        env:
+          CF_TOKEN_PRIMARY: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_TOKEN_ALT: ${{ secrets.CF_API_TOKEN }}
+          CF_TOKEN_WORKERS: ${{ secrets.CLOUDFLARE_WORKERS_API_TOKEN }}
+          CF_ACCOUNT_SECRET: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          token="${CF_TOKEN_PRIMARY:-}"
+          [ -n "$token" ] || token="${CF_TOKEN_ALT:-}"
+          [ -n "$token" ] || token="${CF_TOKEN_WORKERS:-}"
+          account="${CF_ACCOUNT_SECRET:-79ba8abc7fa1363384b49c1e18c02c45}"
+          printf 'account=%s\n' "$account" >> "$GITHUB_OUTPUT"
+          if [ -z "$token" ]; then
+            echo "No direct-deploy Cloudflare API token is configured; Cloudflare Git integration remains the publication path."
+            printf 'available=false\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "::add-mask::$token"
+          printf 'token=%s\n' "$token" >> "$GITHUB_OUTPUT"
+          printf 'available=true\n' >> "$GITHUB_OUTPUT"
+
+      - name: Install app dependencies
+        working-directory: VELORYZ-Studio
+        run: corepack pnpm install --frozen-lockfile
+
+      - name: Validate shared R45 design system
+        working-directory: VELORYZ-Studio
+        run: node tools/test-design-system-r45.mjs
+
+      - name: Validate R47 marketplace
+        working-directory: VELORYZ-Studio
+        run: node tools/test-marketplace-r47.mjs
+      - name: Validate R48 Creator flow and submission safety
+        working-directory: VELORYZ-Studio
+        run: node tools/test-creator-r48.mjs
+      - name: Validate R49 streamed intelligence transport
+        working-directory: VELORYZ-Studio
+        run: node tools/test-intelligence-r49.mjs
+      - name: Validate R50 protected workspace
+        working-directory: VELORYZ-Studio
+        run: node tools/test-client-workspace-r50.mjs
+      - name: Validate R51.1 Studio OS shell
+        working-directory: VELORYZ-Studio
+        run: node tools/test-admin-os-r51.mjs
+      - name: Validate R51.2 executive dashboard and action inbox
+        working-directory: VELORYZ-Studio
+        run: node tools/test-admin-dashboard-r51.mjs
+      - name: Validate R51.3 CRM and operations summary
+        working-directory: VELORYZ-Studio
+        run: node tools/test-admin-crm-r51.mjs
+      - name: Validate R51.4 finance and reconciliation
+        working-directory: VELORYZ-Studio
+        run: node tools/test-admin-finance-r51.mjs
+      - name: Validate R51.5 intelligence center
+        working-directory: VELORYZ-Studio
+        run: node tools/test-admin-intelligence-r51.mjs
+      - name: Validate R51.6 visual CMS
+        working-directory: VELORYZ-Studio
+        run: node tools/test-admin-visual-cms-r51.mjs
+
+      - name: Build current production Worker
+        working-directory: VELORYZ-Studio
+        run: corepack pnpm build
+
+      - name: Verify generated Worker and R14 homepage cleanup
+        working-directory: VELORYZ-Studio
+        run: |
+          node tools/test-generated-cloudflare-output.mjs
+          node tools/test-design-market-r9.mjs
+
+      - name: Deploy generated Worker to Cloudflare
+        if: steps.cf.outputs.available == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ steps.cf.outputs.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ steps.cf.outputs.account }}
+        run: VELORYZ-Studio/node_modules/.bin/wrangler deploy --config wrangler.jsonc
+
+      - name: Note Cloudflare Git integration publication path
+        if: steps.cf.outputs.available != 'true'
+        run: echo "Direct API deploy skipped because no supported token secret is configured; Cloudflare Git integration will publish this commit."
+
+      - name: Verify live homepage after direct deploy
+        if: steps.cf.outputs.available == 'true'
+        env:
+          VELORYZ_LIVE_URL: https://veloryz.online
+          VELORYZ_UI_RELEASE: silk-ui-20261123-r5
+          VELORYZ_PROBE_ATTEMPTS: 20
+        working-directory: VELORYZ-Studio
+        run: node tools/check-live-ui-release.mjs
