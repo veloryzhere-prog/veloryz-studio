@@ -6,7 +6,7 @@ const escapeHTML=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const E=escapeHTML;
 const icons={grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',work:'M3 7h18v13H3zM8 7V4h8v3',content:'M6 3h9l4 4v14H6zM9 11h7M9 15h7M14 3v5h5',offer:'M20 13 11 22 2 13V3h10l8 8zM7 7h.01',brand:'m12 3 9 17H3zM8 16h8',media:'M3 4h18v16H3zM3 16l6-6 4 4 3-3 5 5M15 8h.01',history:'M3 11a9 9 0 1 1 2 7M3 4v7h7M12 7v5l4 2',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',arrow:'M6 18 18 6M6 6h12v12',plus:'M12 4v16M4 12h16',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',save:'M4 3h13l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8',publish:'M12 16V3M7 8l5-5 5 5M4 15v6h16v-6',edit:'m15 4 5 5M4 20l5-1L21 7l-5-5L4 14z',trash:'M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7',search:'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM15 15l6 6',upload:'M12 16V3M7 8l5-5 5 5M3 15v6h18v-6',link:'M9 15l6-6M8 16l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0M16 8l1-1a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0',logout:'M9 4H3v16h6M9 12h13M17 7l5 5-5 5',lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4M12 14v3',check:'m4 12 5 5L20 6',menu:'M4 6h16M4 12h16M4 18h16',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v6M12 7h.01',film:'M3 4h18v16H3zM7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4',download:'M12 3v13M7 11l5 5 5-5M3 16v5h18v-5'};
 function icon(name){return `<svg class="a-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]||icons.grid}"></path></svg>`;}
-const navigation=[['overview','Overview','grid'],['action-inbox','Action inbox','content'],['reviews','Community Reviews','content'],['command','Command center','settings'],['ai-control','AI Control Centre','settings'],['projects','Projects & work','work'],['enquiries','Project console','content'],['client-portal','Client management','work'],['project-operations','Project operations','work'],['submission-center','Submission intelligence','content'],['client-identities','Client identities','work'],['business-control','Business control','grid'],['catalogue','Design catalogue','work'],['platform','Platform pages','content'],['payments','Payment requests','content'],['content','Site content','content'],['documentation','Documentation','content'],['knowledge-ai','AI Management','settings'],['ai-mindset','AI Mindset','settings'],['offers','Broadcasts & ads','offer'],['branding','Brand & logos','brand'],['media','Media library','media'],['history','Version history','history'],['health','System diagnostics','info'],['settings','Studio settings','settings']];
+const navigation=[['overview','Overview','grid'],['action-inbox','Action inbox','content'],['reviews','Community Reviews','content'],['command','Command center','settings'],['ai-control','AI Control Centre','settings'],['projects','Projects & work','work'],['enquiries','Project console','content'],['client-portal','Client management','work'],['project-operations','Project operations','work'],['submission-center','Submission intelligence','content'],['client-identities','Client identities','work'],['business-control','Business control','grid'],['catalogue','Design catalogue','work'],['platform','Platform pages','content'],['payments','Payment requests','content'],['content','Site content','content'],['documentation','Documentation','content'],['knowledge-ai','AI Management','settings'],['ai-mindset','AI Mindset','settings'],['offers','Broadcasts & ads','offer'],['branding','Brand & logos','brand'],['media','Media library','media'],['history','Version history','history'],['health','System diagnostics','info'],['settings','Studio settings','settings'],['command-v2','Command Center 2.0','grid'],['ai-minds','AI Mind Studio','brand'],['media-studio-v2','Media Studio 2.0','media'],['system-health','System Health 2.0','info']];
 const adminRoute=()=>location.hash.startsWith('#/')?location.hash.slice(2):location.pathname.replace(/\/$/,'')==='/admin/client-portal'?'client-portal':'overview';
 let workspace=null,section=adminRoute(),contentTab='homepage',campaignFilter='all',editor=null,editorKind='',editorDirty=false,mediaItems=[],historyItems=[],mediaLoaded=false,historyLoaded=false,busy=false,modalFocus=null;
 const modalStack=[];
@@ -40,6 +40,7 @@ function safeRender(){
 function render(){
  if(!workspace)return;section=adminRoute();if(!navigation.some(x=>x[0]===section))section='overview';
  document.title=`${navigation.find(x=>x[0]===section)[1]} — VELORYZ Studio Control`;
+ document.body.classList.toggle('sc-v2-active',['command-v2','ai-minds','media-studio-v2','system-health'].includes(section));
  const os=window.VeloryzStudioOS;
  if(os){
   const tab=typeof aiHubTab==='undefined'?'assistants':aiHubTab;
@@ -58,7 +59,7 @@ function render(){
  if(section==='payments'&&!paymentsLoaded&&!paymentsLoading&&!paymentsError)loadPayments();
  if(section==='enquiries'&&!enquiryLoaded&&!enquiryLoading)loadEnquiries();
   if(section==='client-portal'&&!preview&&!cpLoaded&&!cpLoading)cpLoad();
- if(section==='media'&&!mediaLoaded)loadMedia();if(section==='history'&&!historyLoaded)loadHistory();
+ if(['media','media-studio-v2'].includes(section)&&!mediaLoaded)loadMedia();if(section==='media-studio-v2')window.AdminCommandV2?.applyMediaFilter();if(section==='history'&&!historyLoaded)loadHistory();
 }
 function heading(label,title,description,action=''){return `<div class="admin-page-heading"><div><div class="admin-eyebrow">${label}</div><h1>${title}</h1><p>${description}</p></div>${action||`<span class="heading-date">${new Date().toLocaleDateString('en-IN',{weekday:'long'})}<br>${compactDate(Date.now())}</span>`}</div>`;}
 function pageContent(){
@@ -77,6 +78,7 @@ function pageContent(){
  'knowledge-ai':typeof knowledgeAiAdmin==='function'?knowledgeAiAdmin:null,
  'ai-mindset':aiMindsetPage,offers:offersPage,branding:brandingPage,
  media:mediaPage,history:historyPage,health:healthPage,settings:settingsPage};
+ Object.assign(handlers,{'command-v2':()=>window.AdminCommandV2?.command()||commandPage(),'ai-minds':()=>window.AdminCommandV2?.minds()||aiMindsetPage(),'media-studio-v2':()=>window.AdminCommandV2?.media()||mediaPage(),'system-health':()=>window.AdminCommandV2?.health()||healthPage()});
  const fn=handlers[section];
  return typeof fn==='function'?fn():
  '<section class="form-card"><div class="form-card-header"><h2>This console needs an updated script.</h2><p>Your Studio dashboard is still available. Refresh after the host publishes updated assets.</p></div><a href="#/overview" class="admin-button">Open Studio overview ↗</a></section>';
@@ -330,7 +332,7 @@ function openOfferEditor(id,kind='offer',placement='popup'){
 }
 
 function updateMediaPreview(path,value,type){const input=$(`[data-media-input="${path}"]`);if(input)input.value=value;const el=$(`[data-media-preview="${path}"]`);if(el)el.innerHTML=value?type==='video'?`<video src="${E(value)}" controls preload="metadata"></video>`:`<img src="${E(value)}" alt="Selected media preview">`:icon(type==='video'?'film':'media');}
-async function loadMedia(){if(mediaR51Loading)return;mediaR51Error='';if(preview){mediaLoaded=true;mediaItems=[];if(section==='media')render();return;}mediaR51Loading=true;try{const data=await api('/api/admin/media');if(!Array.isArray(data.items))throw Error('Invalid media inventory response.');mediaItems=data.items;mediaLoaded=true;}catch(error){mediaR51Error=error.message;mediaItems=[];mediaLoaded=true;toast(error.message);}finally{mediaR51Loading=false;if(section==='media')render();}}
+async function loadMedia(){if(mediaR51Loading)return;mediaR51Error='';if(preview){mediaLoaded=true;mediaItems=[];if(['media','media-studio-v2'].includes(section))render();return;}mediaR51Loading=true;try{const data=await api('/api/admin/media');if(!Array.isArray(data.items))throw Error('Invalid media inventory response.');mediaItems=data.items;mediaLoaded=true;}catch(error){mediaR51Error=error.message;mediaItems=[];mediaLoaded=true;toast(error.message);}finally{mediaR51Loading=false;if(['media','media-studio-v2'].includes(section))render();}}
 async function loadHistory(){if(preview){historyLoaded=true;historyItems=[];if(section==='history')render();return;}try{const data=await api('/api/admin/history');historyItems=data.items;historyLoaded=true;if(section==='history')render();}catch(error){toast(error.message);}}
 let mediaCallback=null,mediaFilter='image';
 async function chooseMedia(callback,type='image'){
@@ -371,7 +373,7 @@ async function uploadFile(file,select=false){
   if(!item?.id||!/^\/media\/[a-z0-9-]+$/i.test(item.url||''))throw new Error('Upload response was incomplete. Refresh Media Library before retrying, to avoid a duplicate.');
   mediaItems.unshift(item);mediaLoaded=true;mediaR51Error='';
   if(select&&mediaCallback){const callback=mediaCallback;mediaCallback=null;closeModal();callback(item.url);}
-  else if(section==='media')render();
+  else if(['media','media-studio-v2'].includes(section))render();
   toast('Upload saved. '+(select?'Image or video selected — save and publish your changes.':'Choose this asset on a project, campaign, or showcase.'));
  }catch(error){
   const detail=error.name==='TimeoutError'?'Upload timed out. Please check Media Library before trying again.':error.status===413?'This file exceeds the server upload limit.':error.status===503?'Media storage is temporarily unavailable. Check Studio Control → Connections.':error.status===401?'Your admin session expired. Unlock the workspace and retry.':error.message;
@@ -379,7 +381,7 @@ async function uploadFile(file,select=false){
   progress.textContent=message;
   progress.setAttribute('role','alert');
   toast(message);
- }finally{mediaR51Uploading=false;if(progress.getAttribute('role')!=='alert')progress.remove();if(section==='media'&&!select&&progress.getAttribute('role')!=='alert')render();}
+ }finally{mediaR51Uploading=false;if(progress.getAttribute('role')!=='alert')progress.remove();if(['media','media-studio-v2'].includes(section)&&!select&&progress.getAttribute('role')!=='alert')render();}
 }
 function applyProjectFilter(){const query=($('#project-search')?.value||'').toLowerCase(),filter=$('#project-filter')?.value||'all';$$('[data-project-row]').forEach(row=>{const p=workspace.state.projects.find(p=>p.id===row.dataset.projectRow);row.hidden=!p.name.toLowerCase().includes(query)||(filter==='featured'&&!p.featured)||(filter==='visible'&&!p.published)||(filter==='hidden'&&p.published);});}
 document.addEventListener('input',event=>{

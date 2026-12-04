@@ -145,6 +145,9 @@ jobs:
       - name: Verify simple Community Feedback UI and working owner Reviews / AI Control Centre
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node tools/test-community-admin-v3.mjs
+      - name: Verify optional Command Center 2.0 consoles
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node tools/test-admin-command-v2.mjs
       - name: Verify detailed Studio Control console, AI Mindset and owner actions
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node tools/test-admin-detail.mjs
