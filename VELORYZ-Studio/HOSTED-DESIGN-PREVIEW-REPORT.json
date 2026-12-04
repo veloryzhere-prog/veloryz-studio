@@ -1,0 +1,288 @@
+{
+  "previous": 360,
+  "added": 378,
+  "cento": 100,
+  "dawidolko": 158,
+  "uiuxlabz": 120,
+  "addedStandalone": 29,
+  "hosted": 433,
+  "uniqueHosted": 433,
+  "all": 738,
+  "htmlOnly": 252,
+  "collection": 8,
+  "missing": 45,
+  "sharedImages": [],
+  "discovery": "GitHub publisher inventories and explicit demo references; URL liveness and iframe support not tested",
+  "unresolved": [
+    {
+      "id": "os-template-libraries-8b-site-template-collection",
+      "name": "8B site template collection",
+      "source": "https://github.com/8bsite",
+      "license": "MIT on template repos"
+    },
+    {
+      "id": "os-template-libraries-bcms-starters",
+      "name": "BCMS starters",
+      "source": "https://github.com/bcms/starters",
+      "license": "MIT"
+    },
+    {
+      "id": "os-commerce-and-b2b-vercel-commerce",
+      "name": "Vercel Commerce",
+      "source": "https://github.com/vercel/commerce",
+      "license": "MIT"
+    },
+    {
+      "id": "os-commerce-and-b2b-shopify-hydrogen",
+      "name": "Shopify Hydrogen",
+      "source": "https://github.com/Shopify/hydrogen",
+      "license": "MIT"
+    },
+    {
+      "id": "os-commerce-and-b2b-medusa-commerce-platform",
+      "name": "Medusa commerce platform",
+      "source": "https://github.com/medusajs/medusa",
+      "license": "MIT (core; review packages)"
+    },
+    {
+      "id": "os-commerce-and-b2b-medusa-b2b-starter",
+      "name": "Medusa B2B starter",
+      "source": "https://github.com/medusajs/b2b-starter",
+      "license": "MIT"
+    },
+    {
+      "id": "os-commerce-and-b2b-spree-commerce",
+      "name": "Spree Commerce",
+      "source": "https://github.com/spree/spree",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "os-commerce-and-b2b-vendure-storefront",
+      "name": "Vendure storefront",
+      "source": "https://github.com/vendurehq/storefront",
+      "license": "MIT (front-end)"
+    },
+    {
+      "id": "os-commerce-and-b2b-bagisto",
+      "name": "Bagisto",
+      "source": "https://github.com/bagisto/bagisto",
+      "license": "MIT"
+    },
+    {
+      "id": "os-commerce-and-b2b-the-front-kit-starter",
+      "name": "The Front Kit starter",
+      "source": "https://github.com/thefrontkit/nextjs-ecommerce-starter",
+      "license": "MIT"
+    },
+    {
+      "id": "os-grocery-and-delivery-next-grocery",
+      "name": "Next grocery",
+      "source": "https://github.com/alexnguyennz/grocery",
+      "license": "MIT"
+    },
+    {
+      "id": "os-grocery-and-delivery-organicfarm-multivendor",
+      "name": "OrganicFarm Multivendor",
+      "source": "https://github.com/Fouzia-Oreen/OrganicFarm_MultiVendor-Grocery-Ecommerce",
+      "license": "MIT"
+    },
+    {
+      "id": "os-grocery-and-delivery-open-food-network",
+      "name": "Open Food Network",
+      "source": "https://github.com/openfoodfoundation/openfoodnetwork",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "os-grocery-and-delivery-next-restaurant-app",
+      "name": "Next Restaurant App",
+      "source": "https://github.com/blackslashcreative/next-restaurant-app",
+      "license": "MIT"
+    },
+    {
+      "id": "os-logistics-and-transport-warp-tools",
+      "name": "Warp Tools",
+      "source": "https://github.com/wearewarp/warp-tools",
+      "license": "MIT"
+    },
+    {
+      "id": "os-project-management-plane",
+      "name": "Plane",
+      "source": "https://github.com/makeplane/plane",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "os-project-management-wekan",
+      "name": "Wekan",
+      "source": "https://github.com/wekan/wekan",
+      "license": "MIT"
+    },
+    {
+      "id": "os-project-management-appflowy",
+      "name": "AppFlowy",
+      "source": "https://github.com/AppFlowy-IO/AppFlowy",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "os-project-management-taiga-front",
+      "name": "Taiga Front",
+      "source": "https://github.com/taigaio/taiga-front",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "os-dashboards-and-saas-refine",
+      "name": "Refine",
+      "source": "https://github.com/refinedev/refine",
+      "license": "MIT"
+    },
+    {
+      "id": "os-dashboards-and-saas-coreui-free-react-admin",
+      "name": "CoreUI free React admin",
+      "source": "https://github.com/coreui/coreui-free-react-admin-template",
+      "license": "MIT"
+    },
+    {
+      "id": "os-publishing-and-blogs-lonestone-astro",
+      "name": "Lonestone Astro",
+      "source": "https://github.com/lonestone/astro-template",
+      "license": "MIT"
+    },
+    {
+      "id": "os-travel-and-hotel-robinson",
+      "name": "Robinson",
+      "source": "https://github.com/nikcladis/robinson",
+      "license": "MIT"
+    },
+    {
+      "id": "os-travel-and-hotel-hotel-booking-system",
+      "name": "Hotel Booking System",
+      "source": "https://github.com/thanhhoa3514/hotel-booking-system",
+      "license": "MIT"
+    },
+    {
+      "id": "os-real-estate-real-estate-site",
+      "name": "Real Estate Site",
+      "source": "https://github.com/jkarelins/real-estate-site",
+      "license": "MIT"
+    },
+    {
+      "id": "os-jobs-and-hiring-bordful",
+      "name": "Bordful",
+      "source": "https://github.com/craftled/bordful",
+      "license": "MIT"
+    },
+    {
+      "id": "os-nonprofit-and-community-smartergiving-nonprofit",
+      "name": "SmarterGiving nonprofit",
+      "source": "https://github.com/smartergiving/free-nonprofit-starter-website",
+      "license": "MIT"
+    },
+    {
+      "id": "os-nonprofit-and-community-flarum",
+      "name": "Flarum",
+      "source": "https://github.com/flarum/flarum",
+      "license": "MIT"
+    },
+    {
+      "id": "os-nonprofit-and-community-discourse",
+      "name": "Discourse",
+      "source": "https://github.com/discourse/discourse",
+      "license": "GPL-2.0"
+    },
+    {
+      "id": "os-healthcare-and-forms-nhs-design-system-resources",
+      "name": "NHS design system resources",
+      "source": "https://github.com/jibrel/Awesome-healthcare-UI",
+      "license": "PER ITEM REVIEW"
+    },
+    {
+      "id": "os-motion-and-ui-components-motion-framer-motion",
+      "name": "Motion / Framer Motion",
+      "source": "https://github.com/motiondivision/motion",
+      "license": "MIT"
+    },
+    {
+      "id": "os-motion-and-ui-components-lenis",
+      "name": "Lenis",
+      "source": "https://github.com/darkroomengineering/lenis",
+      "license": "MIT"
+    },
+    {
+      "id": "os-motion-and-ui-components-motion-primitives",
+      "name": "Motion Primitives",
+      "source": "https://github.com/ibelick/motion-primitives",
+      "license": "MIT"
+    },
+    {
+      "id": "os-motion-and-ui-components-magic-ui",
+      "name": "Magic UI",
+      "source": "https://github.com/magicuidesign/magicui",
+      "license": "MIT (OSS core)"
+    },
+    {
+      "id": "os-motion-and-ui-components-shadcn-ui",
+      "name": "shadcn/ui",
+      "source": "https://github.com/shadcn-ui/ui",
+      "license": "MIT"
+    },
+    {
+      "id": "os-motion-and-ui-components-react-three-fiber",
+      "name": "React Three Fiber",
+      "source": "https://github.com/pmndrs/react-three-fiber",
+      "license": "MIT"
+    },
+    {
+      "id": "os-motion-and-ui-components-drei",
+      "name": "Drei",
+      "source": "https://github.com/pmndrs/drei",
+      "license": "MIT"
+    },
+    {
+      "id": "os-motion-and-ui-components-react-spring",
+      "name": "React Spring",
+      "source": "https://github.com/pmndrs/react-spring",
+      "license": "MIT"
+    },
+    {
+      "id": "os-motion-and-ui-components-anime-js",
+      "name": "Anime.js",
+      "source": "https://github.com/juliangarnier/anime",
+      "license": "MIT"
+    },
+    {
+      "id": "os-motion-and-ui-components-lottie-web",
+      "name": "Lottie Web",
+      "source": "https://github.com/airbnb/lottie-web",
+      "license": "MIT"
+    },
+    {
+      "id": "os-motion-and-ui-components-uiverse-galaxy",
+      "name": "Uiverse Galaxy",
+      "source": "https://github.com/uiverse-io/galaxy",
+      "license": "MIT (repo)"
+    },
+    {
+      "id": "os-motion-and-ui-components-velora-ui",
+      "name": "Velora UI",
+      "source": "https://github.com/ColorlibHQ/velora-ui",
+      "license": "MIT (free core)"
+    },
+    {
+      "id": "os-motion-and-ui-components-react-bits",
+      "name": "React Bits",
+      "source": "https://github.com/DavidHDev/react-bits",
+      "license": "MIT + Commons Clause"
+    },
+    {
+      "id": "os-restricted-inspiration-framer-marketplace-examples",
+      "name": "Framer marketplace examples",
+      "source": "https://www.framer.com/marketplace/",
+      "license": "PER TEMPLATE TERMS"
+    },
+    {
+      "id": "os-restricted-inspiration-gsap",
+      "name": "GSAP",
+      "source": "https://gsap.com/",
+      "license": "PROPRIETARY / TERMS"
+    }
+  ]
+}
