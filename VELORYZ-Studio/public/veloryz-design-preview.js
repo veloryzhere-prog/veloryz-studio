@@ -36,12 +36,14 @@ function placeholder(title,message){
 function loadSite(){
  clearTimeout(readyTimer);sourceUI();stage.dataset.previewState='loading';updateProgress(0);frame=null;
  if(!sourceUrl()){if(live){placeholder(design.originalChildren?.length?'Choose an original design':'Original HTML not available',design.originalChildren?.length?'This is a collection. Select one of its actual source websites below.':'This record requires its original source or a verified application build. A screenshot is not an HTML preview.');if(Array.isArray(design.originalChildren)&&design.originalChildren.length){const list=document.createElement('div');list.style.cssText='display:flex;flex-wrap:wrap;gap:10px;max-height:45vh;overflow:auto;padding:12px';for(const item of design.originalChildren){if(!/^[a-z0-9-]+$/.test(item.id))continue;const a=document.createElement('a');a.href='/design/'+item.id+'/preview/?veloryz-studios';a.textContent=item.name+' ↗';list.append(a)}content.firstElementChild?.append(list)}return}placeholder('Original source unavailable','This design has no installed original source or publisher demo.');return}
- const iframe=document.createElement('iframe');
+ const existing=content.querySelector?.('iframe[data-vz-initial]');
+ const iframe=existing||document.createElement('iframe');
+ if(existing)existing.removeAttribute('data-vz-initial');
  iframe.className='vz-market-live-iframe';
  iframe.title=escape(design.name)+' — original website, scroll to explore';
- iframe.src=hosted()?sourceUrl():sourceUrl()+'?v=20261204-original-fix-v5&veloryz-studios';
+ if(!existing)iframe.src=hosted()?sourceUrl():sourceUrl()+'?v=20261204-original-fix-v5&veloryz-studios';
  iframe.loading='eager';
- iframe.referrerPolicy='strict-origin-when-cross-origin';
+ iframe.referrerPolicy='no-referrer';
  // Local originals are opaque-origin; hosted mode has a publisher-only frame-src.
  if(hosted()&&new URL(sourceUrl(),location.href).origin!==location.origin){
   // The server permits only this exact external origin in frame-src, never self.
@@ -56,9 +58,10 @@ function loadSite(){
  },{once:true});
  iframe.addEventListener('error',()=>{if(frame!==iframe)return;placeholder('Website temporarily unavailable','The preview could not load. The Studio can still help you scope this direction.')},{once:true});
  frame=iframe;
- content.replaceChildren(iframe);
+ if(!existing)content.replaceChildren(iframe);
  readyTimer=setTimeout(()=>{if(frame===iframe&&stage.dataset.previewState!=='ready'){stage.dataset.previewState='unconfirmed';setStatus(hosted()?'Publisher site is loading or blocked · try the original link or HTML mode if available':'Original HTML loaded or loading · asset readiness not confirmed');}},18000);
  setStatus(hosted()?'Opening the original publisher website…':'Loading the real website...');
+ if(existing&&!hosted())command('report');
 }
 function command(name,delta=0){
  if(hosted()||!frame?.contentWindow)return;

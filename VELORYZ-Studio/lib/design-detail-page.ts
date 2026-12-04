@@ -118,7 +118,8 @@ function previewStage(p:DesignPreviewRecord,immersive=false,selection=selectDesi
  return '<div class="vz-market-device-shell" id="vz-stage" data-vz-device="desktop">'+
  '<div class="vz-market-browser"><div class="vz-market-dots" aria-hidden="true"><i></i><i></i><i></i></div>'+
  '<span class="vz-market-browser-address" id="vz-browser-address" title="'+esc(selection.url||p.id)+'">'+esc(selection.url||'Choose a source')+'</span><span>VELORYZ VIEW</span></div>'+
- '<div class="vz-market-display" id="vz-concept" aria-label="Actual design preview" aria-live="polite"><div class="vz-market-loading">Opening the experience…</div></div>'+
+ '<div class="vz-market-display" id="vz-concept" aria-label="Actual design preview" aria-live="polite">'+
+ (selection.url?'<iframe data-vz-initial class="vz-market-live-iframe" title="'+esc(p.name)+' — original website" src="'+esc(selection.kind==='hosted'?selection.url:selection.url+'?v=20261204-original-fix-v5&veloryz-studios')+'" sandbox="'+(selection.kind==='hosted'?'allow-scripts allow-same-origin allow-modals allow-pointer-lock':'allow-scripts allow-modals allow-pointer-lock')+'" referrerpolicy="no-referrer" allow="fullscreen" loading="eager"></iframe>':'<div class="vz-market-loading">Choose an original source to preview.</div>')+'</div>'+
  '<button id="vz-made-with" class="vz-market-watermark" type="button" aria-haspopup="dialog" aria-controls="vz-studio-about" title="About the VELORYZ preview experience">'+
  '<strong>V.</strong><span>Preview by <b>VELORYZ</b></span><span aria-hidden="true">↗</span></button>'+
  '</div>';
