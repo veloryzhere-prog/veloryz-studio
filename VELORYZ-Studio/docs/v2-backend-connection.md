@@ -65,3 +65,21 @@ Supabase background/scheduling: https://supabase.com/docs/guides/functions/backg
 ### Validation
 
 Worker tests cover concurrent claims, one successful send, replay, ambiguous send hold, preparation failure, and missing mail configuration. Popup tests cover focus, close/return focus and reference escaping. Long PDF tests verify pagination, final-field retention and Hindi text rendering. Existing intake and safe-retry regression suites pass. Live combined-email verification is recorded below after deployment.
+
+### Live evidence and remaining approval
+
+The current V3 edge deployment is active. QA reference VZ-DC0B46E6FC62 created exactly one linked workspace, one invitation and no legacy email job. The combined Gmail email was independently found in the owner Inbox with its 372,105-byte PDF. Secure invitation entry opened the correct client project; the invitation was consumed and a client message and studio reply appeared in the same private thread. Queue attempts remained one. Supabase mail audit SELECT/INSERT grants were repaired for service_role only; anon/authenticated access remains revoked.
+
+The follow-up candidate adds optional company/phone and the submission date to the email, optional company/phone to the PDF, and labels unconfirmed SMTP audit entries as uncertain. This candidate passed worker and content tests but is NOT deployed: automatic approval review rejected the live replacement bundle for production-outage/workflow-disruption risk and requires user re-approval. Keep V3 active until approval. No authentication, routing, legacy receipt, or SMTP transport code is changed by this candidate.
+
+The V2 Pages deployment and V1 Cloudflare deployment succeeded. Existing broad V1 documentation/live-UI gates still fail; this release is not represented as an all-green full-platform verification.
+
+## Architectural milestone edition (pending deployment)
+
+The new shared renderer replaces the earlier multipage dossier with a strict one- or two-page architectural summary. It uses white paper, charcoal text, hairline borders, two-column identification, the actual library reference and a proposed 30/35/35 milestone table. The browser downloader is fully local and uses this same renderer. A print-optimized HTML preview and matching combined email are provided in the V2 communication-designs/architectural route.
+
+The existing VZ registration stays authoritative. VLZ-year-[same 12-hex suffix] and ORD-date-[same suffix] are display aliases; a stable CL email-digest tracking label is not an access code. Private one-time invitation generation, hashing, expiry, queue leases, send-state handling, rate limits and authentication remain the existing mechanisms. The renderer receives no invitation credential. The template receives that code only for the single combined email.
+
+The email states that the brief was received, rather than falsely saying a human reviewed it. Client budget amounts are proposed only, with no deposit due until a scope/fee agreement; ranges or discussion budgets remain unpriced. Exact integer-minor-unit splits reconcile to the total. Dates and IDs come from the same model for email and PDF. Custom-work ownership preserves third-party licences. No gateway configuration, tax identity, invoice compliance, paid status or fixed revision allowance is invented. The current Gmail sender is retained: outbound contact@veloryz.online is not verified by this template change.
+
+The architectural source is staged in draft PR #85 and not deployed to the live Edge Function because automatic approval review previously blocked a production replacement and requires explicit approval of that risk. The currently verified V3 onboarding continues running. After approval, verify a new combined-email attachment and IDs through the real workflow before marking this edition live.
