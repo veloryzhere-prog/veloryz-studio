@@ -4,10 +4,10 @@
 (()=>{
 'use strict';
 const GROUPS=[
- {title:'Operations',caption:'01 / KEEP THE STUDIO MOVING',items:['overview','action-inbox','reviews','command','enquiries','client-portal','payments']},
- {title:'Creative production',caption:'02 / MAKE & PUBLISH',items:['projects','catalogue','content','branding','media','offers']},
- {title:'Studio intelligence',caption:'03 / AI & KNOWLEDGE',items:['ai-control','ai-mindset','knowledge-ai','platform','documentation']},
- {title:'Governance',caption:'04 / SYSTEMS & HISTORY',items:['history','health','settings']}
+ {title:'Operations',caption:'01 / KEEP THE STUDIO MOVING',items:['overview','action-inbox','reviews','command','command-v2','enquiries','client-portal','payments']},
+ {title:'Creative production',caption:'02 / MAKE & PUBLISH',items:['projects','catalogue','content','branding','media','media-studio-v2','offers']},
+ {title:'Studio intelligence',caption:'03 / AI & KNOWLEDGE',items:['ai-control','ai-mindset','ai-minds','knowledge-ai','platform','documentation']},
+ {title:'Governance',caption:'04 / SYSTEMS & HISTORY',items:['history','health','system-health','settings']}
 ];
 const META={
  'action-inbox':{group:'OPERATIONS',eyebrow:'ACTION INBOX',description:'Prioritized outstanding enquiries, client actions, reviews and payments.',steps:['Review coverage.','Open the source console to act.'],related:[['enquiries','Enquiries'],['client-portal','Clients']]},

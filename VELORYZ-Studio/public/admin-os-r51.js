@@ -2,16 +2,16 @@
 (()=>{
 'use strict';
 const groups=[
- {id:'home',label:'Home',routes:['overview','action-inbox','command']},
+ {id:'home',label:'Home',routes:['overview','action-inbox','command','command-v2']},
  {id:'business',label:'Business',routes:['business-control','enquiries','submission-center','client-identities','client-portal','project-operations','payments']},
- {id:'creative',label:'Creative',routes:['projects','content','catalogue','media','branding','platform']},
+ {id:'creative',label:'Creative',routes:['projects','content','catalogue','media','media-studio-v2','branding','platform']},
  {id:'growth',label:'Growth',routes:['offers','reviews']},
- {id:'intelligence',label:'Intelligence',routes:['ai-control','knowledge-ai','ai-mindset']},
+ {id:'intelligence',label:'Intelligence',routes:['ai-control','knowledge-ai','ai-mindset','ai-minds']},
  {id:'knowledge',label:'Knowledge',routes:['documentation']},
- {id:'systems',label:'Systems',routes:['health','history','settings']}
+ {id:'systems',label:'Systems',routes:['health','system-health','history','settings']}
 ];
 const names={command:'Site controls',enquiries:'Enquiries & CRM','client-portal':'Client rooms','project-operations':'Project operations','submission-center':'Submission intelligence','client-identities':'Client identities','business-control':'Business control',payments:'Legacy payments',projects:'Portfolio projects',content:'Website CMS',catalogue:'Design marketplace',branding:'Brand system',platform:'Platform pages',offers:'Campaigns',reviews:'Community', 'ai-control':'AI Intelligence','knowledge-ai':'Assistant profiles','ai-mindset':'Adviser briefs',health:'Infrastructure Flightdeck',history:'Releases & history',settings:'Settings'};
-const draftRoutes=new Set(['command','projects','content','catalogue','platform','offers','branding','history','settings','ai-mindset']);
+const draftRoutes=new Set(['command','projects','content','catalogue','platform','offers','branding','history','settings','ai-mindset','command-v2','ai-minds']);
 const mode=(route,tab)=>draftRoutes.has(route)||(route==='ai-control'&&tab==='personas')?'draft':route==='overview'?'overview':'immediate';
 const groupFor=route=>groups.find(g=>g.routes.includes(route))||groups[0];
 const title=(route,navigation)=>names[route]||navigation.find(n=>n[0]===route)?.[1]||'Overview';
