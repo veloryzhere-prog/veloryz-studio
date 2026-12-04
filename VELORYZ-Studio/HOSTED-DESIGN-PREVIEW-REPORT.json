@@ -1,35 +1,23 @@
 {
   "previous": 360,
-  "added": 378,
+  "added": 388,
   "cento": 100,
-  "dawidolko": 158,
+  "dawidolko": 168,
   "uiuxlabz": 120,
-  "addedStandalone": 29,
-  "hosted": 433,
-  "uniqueHosted": 433,
-  "all": 738,
+  "addedStandalone": 32,
+  "hosted": 446,
+  "uniqueHosted": 446,
+  "all": 748,
   "htmlOnly": 252,
-  "collection": 8,
-  "missing": 45,
+  "collection": 9,
+  "missing": 41,
   "sharedImages": [],
   "discovery": "GitHub publisher inventories and explicit demo references; URL liveness and iframe support not tested",
   "unresolved": [
     {
-      "id": "os-template-libraries-8b-site-template-collection",
-      "name": "8B site template collection",
-      "source": "https://github.com/8bsite",
-      "license": "MIT on template repos"
-    },
-    {
       "id": "os-template-libraries-bcms-starters",
       "name": "BCMS starters",
       "source": "https://github.com/bcms/starters",
-      "license": "MIT"
-    },
-    {
-      "id": "os-commerce-and-b2b-vercel-commerce",
-      "name": "Vercel Commerce",
-      "source": "https://github.com/vercel/commerce",
       "license": "MIT"
     },
     {
@@ -111,12 +99,6 @@
       "license": "AGPL-3.0"
     },
     {
-      "id": "os-project-management-wekan",
-      "name": "Wekan",
-      "source": "https://github.com/wekan/wekan",
-      "license": "MIT"
-    },
-    {
       "id": "os-project-management-appflowy",
       "name": "AppFlowy",
       "source": "https://github.com/AppFlowy-IO/AppFlowy",
@@ -162,12 +144,6 @@
       "id": "os-real-estate-real-estate-site",
       "name": "Real Estate Site",
       "source": "https://github.com/jkarelins/real-estate-site",
-      "license": "MIT"
-    },
-    {
-      "id": "os-jobs-and-hiring-bordful",
-      "name": "Bordful",
-      "source": "https://github.com/craftled/bordful",
       "license": "MIT"
     },
     {

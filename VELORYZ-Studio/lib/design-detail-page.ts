@@ -42,14 +42,14 @@ const head=(name:string,description:string,mode:'detail'|'immersive')=>
   '<link rel="stylesheet" href="/veloryz-silk-2026.css?v=20261123-route-r5">'+
   '<script src="/veloryz-silk-2026.js?v=20261123-route-r5" defer></script>'+ 
   '<link rel="stylesheet" href="/reference-elegance-r5.css?v=20261123-editorial-r5">':'')+
- '<script src="/veloryz-design-preview.js?v=20261204-hosted-v3" defer></script></head>';
+ '<script src="/veloryz-design-preview.js?v=20261204-hosted-v4" defer></script></head>';
 const brand=()=>'<a class="vz-market-brand" href="/" aria-label="VELORYZ Studio home"><img src="/assets/brand/official/Main-Dark-Ink-Transparent.webp" width="128" height="46" alt="VELORYZ Studio" decoding="async"><span class="vz-market-brand-text">VELORYZ<small>CREATIVE & TECHNOLOGY STUDIO</small></span></a>';
 const referenceOnly=(p:DesignPreviewRecord)=>p.rights==='restricted'||/NO LICENSE|CC BY-NC|RESTRICTED|PROPRIETARY|COMMONS CLAUSE/i.test(p.license||'');
 const hasPreview=(p:DesignPreviewRecord)=>Boolean(hostedPreviewUrl(p.liveDemo)||sourcePath(p));
 const projectUrl=(p:DesignPreviewRecord)=>'/create/?reference='+encodeURIComponent(p.id)+'&estimate='+Math.round(p.price||6000);
 const info=(p:DesignPreviewRecord)=>({
  id:p.id,name:p.name,localSource:sourcePath(p),...publicImage(p),isRunnable:Boolean(sourcePath(p)),
- fullPreviewUrl:'/design/'+p.id+'/preview/',price:p.price||6000,
+ fullPreviewUrl:'/design/'+p.id+'/preview/?veloryz-studios',price:p.price||6000,
  originalChildren:(p.originalChildren||[]).map(id=>catalogue.find(x=>x.id===id)).filter((x):x is DesignPreviewRecord=>Boolean(x)).map(x=>({id:x.id,name:x.name})),demo:https(p.liveDemo),hostedUrl:hostedPreviewUrl(p.liveDemo),previewKind:p.previewImageKind||'',mode:hasPreview(p)?'interactive':'visual'
 });
 const dataScript=(p:DesignPreviewRecord,mode:string)=>{
@@ -113,7 +113,7 @@ function previewStage(p:DesignPreviewRecord,immersive=false){
  '</div>';
 }
 export function renderDesignPreview(p:DesignPreviewRecord):string{
- const image=publicImage(p),price=money(p.price||6000),url='/design/'+p.id+'/preview/';
+ const image=publicImage(p),price=money(p.price||6000),url='/design/'+p.id+'/preview/?veloryz-studios';
  const related=catalogue.filter(x=>x.enabled!==false&&x.id!==p.id).sort((a,b)=>Number(b.category===p.category)-Number(a.category===p.category)||a.name.localeCompare(b.name)).slice(0,3);
  const isLive=hasPreview(p);
  const slug=esc(p.id),name=esc(p.name);
@@ -152,7 +152,7 @@ export function renderDesignFullPreview(p:DesignPreviewRecord):string{
  const active=catalogue.filter(x=>x.enabled!==false);
  const options=active.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===p.id?' selected':'')+'>'+esc(x.name)+(hostedPreviewUrl(x.liveDemo)?' · Hosted':sourcePath(x)?' · HTML':x.originalChildren?.length?' · Collection':' · Reference')+'</option>').join('');
  const index=active.findIndex(x=>x.id===p.id);
- const link=(x:DesignPreviewRecord|undefined,label:string)=>x?'<a class="vz-rv-icon" href="/design/'+esc(x.id)+'/preview/" aria-label="'+label+'">'+label+'</a>':'';
+ const link=(x:DesignPreviewRecord|undefined,label:string)=>x?'<a class="vz-rv-icon" href="/design/'+esc(x.id)+'/preview/?veloryz-studios" aria-label="'+label+'">'+label+'</a>':'';
  return head(p.name,p.description,'immersive').replace('</head>','<link rel="stylesheet" href="/design-review-studio.css?v=3"><script src="/design-review-studio.js?v=3" defer></script></head>')+
  '<body class="vz-market-body vz-market-immersive vz-rv"><a class="vz-market-skip" href="#vz-concept">Skip to design preview</a>'+
  '<div class="vz-market-immersive-app vz-rv-app"><header class="vz-market-immersive-head vz-rv-head">'+brand()+
@@ -166,7 +166,7 @@ export function renderDesignFullPreview(p:DesignPreviewRecord):string{
  '<section class="vz-rv-section" role="tabpanel" id="vz-rv-panel-0" aria-labelledby="vz-rv-tab-0"><h2>Source & identity</h2><dl><dt>Design ID</dt><dd>'+esc(p.id)+'</dd><dt>Creator</dt><dd>'+esc(p.author||'Not recorded')+'</dd><dt>License</dt><dd>'+esc(p.license||'Unverified')+'</dd><dt>Preview</dt><dd>'+(hosted?'Publisher website in isolated browser; availability depends on host':local?'Original source in isolated browser':'Source reference only; not a working local preview')+'</dd></dl><a href="/legal/design-notices/#'+esc(p.id)+'">Source notices ↗</a>'+
  (https(p.source)?'<a href="'+esc(https(p.source))+'" target="_blank" rel="noopener noreferrer">Original publisher/source ↗</a>':'')+
  (https(p.liveDemo)?'<a href="'+esc(hostedPreviewUrl(p.liveDemo))+'" target="_blank" rel="noopener noreferrer">Publisher live demo ↗</a>':'')+
- (p.originalChildren?.length?'<h2>Individual original designs</h2><p>Each item opens its own real source preview.</p>'+p.originalChildren.map(id=>catalogue.find(x=>x.id===id)).filter((x):x is DesignPreviewRecord=>Boolean(x)).map(x=>'<a href="/design/'+esc(x.id)+'/preview/">'+esc(x.name)+' ↗</a>').join(''):'')+
+ (p.originalChildren?.length?'<h2>Individual original designs</h2><p>Each item opens its own real source preview.</p>'+p.originalChildren.map(id=>catalogue.find(x=>x.id===id)).filter((x):x is DesignPreviewRecord=>Boolean(x)).map(x=>'<a href="/design/'+esc(x.id)+'/preview/?veloryz-studios">'+esc(x.name)+' ↗</a>').join(''):'')+
  (p.originalLicenseUrl?'<a href="'+esc(https(p.originalLicenseUrl))+'" target="_blank" rel="noopener noreferrer">Original license ↗</a><p class="vz-rv-note">Pinned upstream revision: '+esc(p.originalRevision)+'</p>':'')+
  (!local&&!hosted&&!p.originalChildren?.length?'<p class="vz-rv-note">Actual licensed HTML or a production build is still required. No substitute design is generated.</p>':'')+'</section>'+
  '<section class="vz-rv-section" role="tabpanel" hidden id="vz-rv-panel-1" aria-labelledby="vz-rv-tab-1"><h2>Browser observations</h2><p>Measure the actual preview at the selected viewport. These are limited DOM observations, not a Lighthouse score or human design rating.</p><button class="vz-rv-primary" type="button" data-rv-audit '+(!local?'disabled':'')+'>Run viewport checks</button><p id="vz-rv-audit-status" role="status">'+(local?'Not measured yet.':'Original HTML required.')+'</p><dl id="vz-rv-audit-results"></dl><p class="vz-rv-note">Automated visual quality, full accessibility, performance, and functionality require additional independent testing.</p></section>'+

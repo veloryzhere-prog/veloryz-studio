@@ -24,13 +24,14 @@ function updateProgress(value){
  if(label)label.textContent=currentPercent+'%';
 }
 function placeholder(title,message){
+ frame=null;clearTimeout(readyTimer);stage.dataset.previewState='unavailable';
  const box=document.createElement('div');box.className='vz-market-preview-unavailable';
  const mark=document.createElement('span');mark.textContent='VELORYZ / PREVIEW';
  const h=document.createElement('h2');h.textContent=title;
  const p=document.createElement('p');p.textContent=message;
  const a=document.createElement('a');a.href='/create/?reference='+encodeURIComponent(id);
  a.textContent='Customize with VELORYZ ↗';
- box.append(mark,h,p,a);if(design.demo&&/^https:\/\//.test(design.demo)){const source=document.createElement('a');source.href=design.demo;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Open publisher demo ↗';box.append(source);}content.replaceChildren(box);setStatus(message);
+ box.append(mark,h,p,a);if(design.demo&&/^https:\/\//.test(design.demo)){const source=document.createElement('a');source.href=design.hostedUrl||design.demo;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Open publisher demo ↗';box.append(source);}content.replaceChildren(box);setStatus(message);
 }
 function imagePreview(){
  clearTimeout(readyTimer);frame=null;stage.dataset.previewState='visual';updateProgress(0);
@@ -50,7 +51,7 @@ function imagePreview(){
 }
 function loadSite(){
  clearTimeout(readyTimer);sourceUI();stage.dataset.previewState='loading';updateProgress(0);frame=null;
- if(!sourceUrl()){if(live){placeholder(design.originalChildren?.length?'Choose an original design':'Original HTML not available',design.originalChildren?.length?'This is a collection. Select one of its actual source websites below.':'This record requires its original source or a verified application build. A screenshot is not an HTML preview.');if(Array.isArray(design.originalChildren)&&design.originalChildren.length){const list=document.createElement('div');list.style.cssText='display:flex;flex-wrap:wrap;gap:10px;max-height:45vh;overflow:auto;padding:12px';for(const item of design.originalChildren){if(!/^[a-z0-9-]+$/.test(item.id))continue;const a=document.createElement('a');a.href='/design/'+item.id+'/preview/';a.textContent=item.name+' ↗';list.append(a)}content.firstElementChild?.append(list)}return}imagePreview();return}
+ if(!sourceUrl()){if(live){placeholder(design.originalChildren?.length?'Choose an original design':'Original HTML not available',design.originalChildren?.length?'This is a collection. Select one of its actual source websites below.':'This record requires its original source or a verified application build. A screenshot is not an HTML preview.');if(Array.isArray(design.originalChildren)&&design.originalChildren.length){const list=document.createElement('div');list.style.cssText='display:flex;flex-wrap:wrap;gap:10px;max-height:45vh;overflow:auto;padding:12px';for(const item of design.originalChildren){if(!/^[a-z0-9-]+$/.test(item.id))continue;const a=document.createElement('a');a.href='/design/'+item.id+'/preview/?veloryz-studios';a.textContent=item.name+' ↗';list.append(a)}content.firstElementChild?.append(list)}return}imagePreview();return}
  const iframe=document.createElement('iframe');
  iframe.className='vz-market-live-iframe';
  iframe.title=escape(design.name)+' — original website, scroll to explore';

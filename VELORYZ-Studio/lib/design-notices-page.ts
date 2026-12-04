@@ -13,7 +13,7 @@ export function renderDesignNoticesPage():string{
   const licenseLink=local?'/design-source-previews/'+item.id+'/LICENSE':relay&&/^[a-z0-9-]+$/.test(key)?'/original-source-licenses/'+key+'.txt':'';
   const origin=/^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.\/-]+)?\/?$/.test(item.source)?item.source:'';
   return '<details class="vz-legal-item" id="'+escape(item.id)+'"><summary><span>'+escape(item.name)+'</span><small>'+escape(item.author)+'</small></summary><div class="vz-legal-details">'+
-   '<p>Upstream license: '+escape(item.license)+'. '+(local?'Original HTML is included in the local VELORYZ preview.':relay?'Original HTML is relayed from the pinned upstream source. Asset rights and browser behavior require verification.':'This source is listed for design research; a working application import is not claimed.')+'</p>'+
+   '<p>Upstream license: '+escape(item.license)+'. '+(local?'Original HTML is included in the local VELORYZ preview.':relay?'Original HTML is relayed from the pinned upstream source. Asset rights and browser behavior require verification.':('liveDemo' in item&&item.liveDemo)?'Publisher-hosted website linked in the viewer; embedding and reuse rights not guaranteed.':'This source is listed for design research; a working application import is not claimed.')+'</p>'+
    (licenseLink?'<a href="'+escape(licenseLink)+'" target="_blank" rel="noopener">Read original license</a>':'')+
    (origin?'<a href="'+escape(origin)+'" target="_blank" rel="noopener noreferrer">Original publisher / repository</a>':'')+
    (local?'<a href="/design-source-previews/'+escape(item.id)+'/README.md" target="_blank" rel="noopener">Original README</a>':'')+

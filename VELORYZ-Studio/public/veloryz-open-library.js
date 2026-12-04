@@ -6,7 +6,7 @@ const legacy=typeof previous.entries==='function'?previous.entries.bind(previous
 let imported=Array.isArray(window.VELORYZ_OPEN_DESIGNS)?window.VELORYZ_OPEN_DESIGNS:[],
 category='All',rights='All',motion='All',price='All',query='',sort='featured',page=1;
 const perPage=24;
-const saved=new Set(),compare=new Set();let onlySaved=false,previewFilter='All';
+const saved=new Set(),compare=new Set();let onlySaved=false,previewFilter='Original previews';
 const limit=3;
 // Explicit user shortlist only, scoped to this browser tab. No account or telemetry.
 try{for(const id of JSON.parse(sessionStorage.getItem('veloryz.market.shortlist.r47')||'[]'))if(typeof id==='string'&&/^[a-z0-9-]{2,100}$/.test(id)&&saved.size<2000)saved.add(id);}catch{}
@@ -79,7 +79,7 @@ function filtered(items){
  const res=items.filter(p=>p.sourceType!=='original-veloryz'&&(category==='All'||p.category===category)&&
   (rights==='All'||(rights==='imported'?canPreview(p):
   rights==='original'?p.sourceType==='original-veloryz':rights==='restricted'?referenceOnly(p):!referenceOnly(p)&&p.rights===rights))&&
-  (motion==='All'||motionLevel(p)===motion)&&priceMatch(p)&&(!onlySaved||saved.has(p.id))&&(previewFilter==='All'||previewLabel(p)===previewFilter)&&
+  (motion==='All'||motionLevel(p)===motion)&&priceMatch(p)&&(!onlySaved||saved.has(p.id))&&(previewFilter==='All'||previewFilter==='Original previews'&&(canPreview(p)||p.originalChildren?.length)||previewLabel(p)===previewFilter)&&
   (!q||[p.name,p.category,p.description,p.author,p.license,p.motion].join(' ').toLowerCase().includes(q)));
  if(sort==='name')res.sort((a,b)=>a.name.localeCompare(b.name));
  else if(sort==='motion')res.sort((a,b)=>({High:4,Medium:3,Low:2,Varies:1}[motionLevel(b)]||0)-({High:4,Medium:3,Low:2,Varies:1}[motionLevel(a)]||0));
@@ -140,7 +140,7 @@ function render(){
  '<h1>Find a design.<br>Make it yours.</h1>'+
  '<p>Browse curated website and product design references. Compare styles, starting build estimates and preview types, then choose a direction for your project.</p>'+
  '<div class="vz-source-hero-actions"><a href="#vz-source-collection">Browse designs ↗</a><a href="/create/">Start from scratch ↗</a></div>'+
- '<dl class="vz-r9-market-stats"><div><dt>'+s.total+'</dt><dd>published directions</dd></div><div><dt>'+s.live+'</dt><dd>interactive previews</dd></div><div><dt>'+money(lowest)+'</dt><dd>lowest starting build</dd></div></dl></div>'+
+ '<dl class="vz-r9-market-stats"><div><dt>'+s.total+'</dt><dd>published directions</dd></div><div><dt>'+s.live+'</dt><dd>original preview paths</dd></div><div><dt>'+money(lowest)+'</dt><dd>lowest starting build</dd></div></dl></div>'+
  '</section>'+
  '<section class="vz-source-collection" id="vz-source-collection"><div class="vz-source-section-head"><span class="vz-source-eyebrow">FULL DESIGN MARKETPLACE</span>'+
  '<div><h2>All design references</h2><p>Filter by industry, motion, source status or starting budget.</p></div></div>'+
@@ -149,7 +149,7 @@ function render(){
  '<label><span>Motion level</span><select data-source-motion>'+['All','High','Medium','Low','Varies'].map(v=>'<option'+(v===motion?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
  '<label><span>Starting budget (INR)</span><select data-source-price>'+['All','Under ₹15k','₹15k–₹30k','₹30k+'].map(v=>'<option'+(v===price?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
  '<label><span>Sort</span><select data-source-sort><option value="featured"'+(sort==='featured'?' selected':'')+'>Studio featured</option><option value="price-asc"'+(sort==='price-asc'?' selected':'')+'>Price: low to high</option><option value="price-desc"'+(sort==='price-desc'?' selected':'')+'>Price: high to low</option><option value="name"'+(sort==='name'?' selected':'')+'>Name A–Z</option><option value="motion"'+(sort==='motion'?' selected':'')+'>Motion rich first</option></select></label></div>'+
- '<div class="vz-r47-tools"><label>Preview availability <select data-r47-preview>'+['All','Hosted website','Interactive source','Design collection','Visual reference','No source image'].map(v=>'<option'+(previewFilter===v?' selected':'')+'>'+v+'</option>').join('')+'</select></label><button type="button" data-r47-saved aria-pressed="'+onlySaved+'">Saved designs ('+saved.size+')</button><a href="#vz-r47-comparison">Compare ('+compare.size+'/'+limit+')</a></div><section class="vz-r47-comparison" id="vz-r47-comparison" aria-label="Compare design directions"><h3>Compare your directions</h3><p data-r47-message role="status" aria-live="polite"></p><div data-r47-comparison>'+comparison()+'</div><p>Estimates are for individual development projects, not a combined checkout or source-code license.</p></section>'+
+ '<div class="vz-r47-tools"><label>Preview availability <select data-r47-preview>'+['Original previews','All','Hosted website','Interactive source','Design collection','Visual reference','No source image'].map(v=>'<option'+(previewFilter===v?' selected':'')+'>'+v+'</option>').join('')+'</select></label><button type="button" data-r47-saved aria-pressed="'+onlySaved+'">Saved designs ('+saved.size+')</button><a href="#vz-r47-comparison">Compare ('+compare.size+'/'+limit+')</a></div><section class="vz-r47-comparison" id="vz-r47-comparison" aria-label="Compare design directions"><h3>Compare your directions</h3><p data-r47-message role="status" aria-live="polite"></p><div data-r47-comparison>'+comparison()+'</div><p>Estimates are for individual development projects, not a combined checkout or source-code license.</p></section>'+
  '<p class="vz-r20-price-note">Starting build estimates are shown in INR. Final scope, licensing and billing currency are confirmed before work begins.</p><div class="vz-source-filters" role="group" aria-label="Source availability and usage context">'+[
   ['All','All ('+s.total+')'],['imported','Interactive source ('+s.live+')'],['candidate','Source candidate · verification pending'],['review','Source review needed'],['restricted','Reference only']
  ].map(([value,label])=>'<button type="button" data-source-rights="'+value+'" aria-pressed="'+(rights===value)+'">'+label+'</button>').join('')+'</div>'+
@@ -226,7 +226,7 @@ document.addEventListener('click',e=>{
  if(!b||!b.closest('#vz-real-library'))return;
  e.preventDefault();
  if(b.dataset.sourceRights!==undefined){rights=b.dataset.sourceRights;page=1;document.querySelectorAll('[data-source-rights]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));refresh()}
- if(b.hasAttribute('data-source-reset')){clearTimeout(searchTimer);category=rights=motion=price=previewFilter='All';onlySaved=false;query='';sort='featured';page=1;const preview=b.closest('#vz-real-library').querySelector('[data-r47-preview]');if(preview)preview.value='All';const root=b.closest('#vz-real-library');for(const key of ['category','motion','price'])root.querySelector('[data-source-'+key+']').value='All';root.querySelector('[data-source-search]').value='';root.querySelector('[data-source-sort]').value='featured';root.querySelectorAll('[data-source-rights]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.sourceRights==='All')));refresh();root.querySelector('[data-source-search]').focus({preventScroll:true});}
+ if(b.hasAttribute('data-source-reset')){clearTimeout(searchTimer);category=rights=motion=price='All';previewFilter='Original previews';onlySaved=false;query='';sort='featured';page=1;const preview=b.closest('#vz-real-library').querySelector('[data-r47-preview]');if(preview)preview.value='Original previews';const root=b.closest('#vz-real-library');for(const key of ['category','motion','price'])root.querySelector('[data-source-'+key+']').value='All';root.querySelector('[data-source-search]').value='';root.querySelector('[data-source-sort]').value='featured';root.querySelectorAll('[data-source-rights]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.sourceRights==='All')));refresh();root.querySelector('[data-source-search]').focus({preventScroll:true});}
  if(b.hasAttribute('data-source-more')){const oldCount=page*perPage;page++;refresh();const next=document.querySelectorAll('#vz-source-grid .vz-source-card')[oldCount];next?.querySelector('a')?.focus({preventScroll:true});}
 });
 document.addEventListener('input',e=>{
