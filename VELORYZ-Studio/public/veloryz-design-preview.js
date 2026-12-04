@@ -47,11 +47,11 @@ function imagePreview(){
 }
 function loadSite(){
  clearTimeout(readyTimer);stage.dataset.previewState='loading';updateProgress(0);
- if(!design.isRunnable||!design.localSource){imagePreview();return}
+ if(!design.isRunnable||!design.localSource){if(live){placeholder(design.originalChildren?.length?'Choose an original design':'Original HTML not available',design.originalChildren?.length?'This is a collection. Select one of its actual source websites below.':'This record requires its original source or a verified application build. A screenshot is not an HTML preview.');if(Array.isArray(design.originalChildren)&&design.originalChildren.length){const list=document.createElement('div');list.style.cssText='display:flex;flex-wrap:wrap;gap:10px;max-height:45vh;overflow:auto;padding:12px';for(const item of design.originalChildren){if(!/^[a-z0-9-]+$/.test(item.id))continue;const a=document.createElement('a');a.href='/design/'+item.id+'/preview/';a.textContent=item.name+' ↗';list.append(a)}content.firstElementChild?.append(list)}return}imagePreview();return}
  const iframe=document.createElement('iframe');
  iframe.className='vz-market-live-iframe';
  iframe.title=escape(design.name)+' — original website, scroll to explore';
- iframe.src=design.localSource+'?v=20261126-r43';
+ iframe.src=design.localSource+'?v=20261204-original';
  iframe.loading='eager';
  iframe.referrerPolicy='strict-origin-when-cross-origin';
  // Browser-enforced opaque origin isolates upstream source from Studio login/DOM.
@@ -63,7 +63,7 @@ function loadSite(){
   setStatus('Checking the original website assets…');
   command('report');
  },{once:true});
- iframe.addEventListener('error',()=>{if(frame!==iframe)return;if(design.image)imagePreview();else placeholder('Website temporarily unavailable','The preview could not load. The Studio can still help you scope this direction.')},{once:true});
+ iframe.addEventListener('error',()=>{if(frame!==iframe)return;if(!live&&design.image)imagePreview();else placeholder('Website temporarily unavailable','The preview could not load. The Studio can still help you scope this direction.')},{once:true});
  frame=iframe;
  content.replaceChildren(iframe);
  readyTimer=setTimeout(()=>{if(frame===iframe&&stage.dataset.previewState!=='ready'){stage.dataset.previewState='unconfirmed';setStatus('Original HTML loaded or loading · asset readiness not confirmed');}},18000);

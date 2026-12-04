@@ -9,6 +9,7 @@ import adminShell from './admin-shell';
 import {findDesignPreview,renderDesignPreview,renderDesignFullPreview} from './design-detail-page';
 import {renderDesignNoticesPage} from './design-notices-page';
 import {serveDesignAsset} from './design-asset-proxy';
+import {serveOriginalSource} from './original-source-relay';
 import {serveDesignImage} from './design-image-proxy';
 import openDesigns from '../public/veloryz-open-designs.json' with { type: 'json' };
 import { renderReviewsPage } from './reviews-page';
@@ -71,6 +72,7 @@ export async function GET(request: Request) {
   const csp=response.headers.get('Content-Security-Policy');if(csp)response.headers.set('Content-Security-Policy',csp.replace("form-action 'self'","form-action 'none'").replace("frame-ancestors 'self' https://chatgpt.com","frame-ancestors 'self'")+"; sandbox allow-scripts");
   return response;
  };
+ if(path.startsWith('/studio-original/'))return serveOriginalSource(request);
  const assetResponse=await serveDesignAsset(request);
  if(assetResponse)return assetResponse;
  const designImage=await serveDesignImage(request);

@@ -2,7 +2,7 @@
    demos. No cookies, URL parameters, DOM content, user input or secrets are sent.
    The parent viewer and this source iframe remain isolated (sandbox opaque origin). */
 (()=>{'use strict';
-const match=location.pathname.match(/^\/design-source-previews\/([a-z0-9-]+)\/index\.html$/);
+const match=location.pathname.match(/^\/design-source-previews\/([a-z0-9-]+)\/index\.html$/)||location.pathname.match(/^\/studio-original\/[a-z0-9-]+\/([a-z0-9-]+)\/.+\.html$/);
 if(!match||window.parent===window)return;
 const id=match[1];
 let queued=false;

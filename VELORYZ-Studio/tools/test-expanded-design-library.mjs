@@ -10,11 +10,11 @@ const has=(s,q,reason)=>assert.ok(s.includes(q),reason||'Missing: '+q);
 const collection=JSON.parse(read('public/veloryz-open-designs.json'));
 const retired=JSON.parse(read('public/veloryz-retired-original-templates.json'));
 const items=collection.items;
-assert.equal(items.length,110,'Retain all 110 researched source design records');
+assert.ok(items.length>=110,'Retain all 110 researched source design records and individual originals');
 assert.equal(collection.originals.length,0,'Remove outdated studio originals from public collection');
 assert.equal(retired.items.length,12,'Archive old in-house data for existing purchases and maintenance');
 assert.equal(retired.publiclyListed,false);
-assert.equal(new Set(items.map(x=>x.id)).size,110);
+assert.equal(new Set(items.map(x=>x.id)).size,items.length);
 assert.equal(new Set(items.map(x=>x.category)).size,16);
 assert.equal(Math.min(...items.map(x=>x.price)),6000,'Starting service estimate must reach INR 6,000');
 assert.equal(Math.max(...items.map(x=>x.price)),50000,'Premium service estimate must reach INR 50,000');
@@ -27,7 +27,7 @@ for(const item of items){
  assert.equal(item.priceModel,'starting_customization_quote','Prices are VELORYZ services, not upstream source relicensing');
  assert.ok(item.studioLicense.includes('upstream code'),'Third-party licensing must be preserved');
  assert.ok(['candidate','review','restricted'].includes(item.rights));
- assert.ok(['catalogued','real-upstream-html'].includes(item.importStatus));
+ assert.ok(['catalogued','real-upstream-html','upstream-html-relay'].includes(item.importStatus));
  if(item.importStatus==='real-upstream-html'){
   const dir='public/design-source-previews/'+item.id+'/';
   assert.equal(item.localSource,'/design-source-previews/'+item.id+'/index.html');
