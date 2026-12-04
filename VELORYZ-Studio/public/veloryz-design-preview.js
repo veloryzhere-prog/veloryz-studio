@@ -1,6 +1,6 @@
 /* VELORYZ Studio premium project and full-site preview controller.
    Actual site motion runs in its own scrolling document; parent page never
-   fakes the website scroll. Sandbox intentionally omits allow-same-origin. */
+   fakes the website scroll. Local originals remain opaque-origin; hosted documents use their external origin. */
 (()=>{'use strict';
 const data=document.getElementById('vz-design-data');
 const content=document.getElementById('vz-concept');
@@ -33,22 +33,6 @@ function placeholder(title,message){
  a.textContent='Customize with VELORYZ ↗';
  box.append(mark,h,p,a);if(design.demo&&/^https:\/\//.test(design.demo)){const source=document.createElement('a');source.href=design.demo;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Open publisher demo ↗';box.append(source);}content.replaceChildren(box);setStatus(message);
 }
-function imagePreview(){
- clearTimeout(readyTimer);frame=null;stage.dataset.previewState='visual';updateProgress(0);
- if(!design.image)return placeholder('Preview under preparation','A full interactive website has not been installed for this project. You can use the visual direction in your VELORYZ project brief.');
- const img=document.createElement('img');
- img.className='vz-market-screenshot';img.src=design.image;
- img.decoding='async';img.referrerPolicy='no-referrer';
- img.alt=design.name+' — actual publisher or repository project media';
- img.addEventListener('error',()=>{
-  if(!img.dataset.fallback&&design.fallbackImage&&img.src!==design.fallbackImage){
-   img.dataset.fallback='yes';img.src=design.fallbackImage;return;
-  }
-  placeholder('Preview temporarily unavailable','The original media host cannot supply this preview right now. You can still request a tailored design from the Studio.');
- });
- content.replaceChildren(img);
- setStatus((design.previewKind==='upstream-screenshot'?'Source screenshot':design.previewKind==='github-repository-cover'?'Repository cover':'Source reference')+' · interactive preview unavailable');
-}
 function loadSite(){
  clearTimeout(readyTimer);sourceUI();stage.dataset.previewState='loading';updateProgress(0);frame=null;
  if(!sourceUrl()){if(live){placeholder(design.originalChildren?.length?'Choose an original design':'Original HTML not available',design.originalChildren?.length?'This is a collection. Select one of its actual source websites below.':'This record requires its original source or a verified application build. A screenshot is not an HTML preview.');if(Array.isArray(design.originalChildren)&&design.originalChildren.length){const list=document.createElement('div');list.style.cssText='display:flex;flex-wrap:wrap;gap:10px;max-height:45vh;overflow:auto;padding:12px';for(const item of design.originalChildren){if(!/^[a-z0-9-]+$/.test(item.id))continue;const a=document.createElement('a');a.href='/design/'+item.id+'/preview/?veloryz-studios';a.textContent=item.name+' ↗';list.append(a)}content.firstElementChild?.append(list)}return}placeholder('Original source unavailable','This design has no installed original source or publisher demo.');return}
@@ -58,8 +42,7 @@ function loadSite(){
  iframe.src=hosted()?sourceUrl():sourceUrl()+'?v=20261204-original-fix-v5&veloryz-studios';
  iframe.loading='eager';
  iframe.referrerPolicy='strict-origin-when-cross-origin';
- // Browser-enforced opaque origin isolates upstream source from Studio login/DOM.
- // Do NOT add allow-same-origin to this sandbox.
+ // Local originals are opaque-origin; hosted mode has a publisher-only frame-src.
  if(hosted()&&new URL(sourceUrl(),location.href).origin!==location.origin){
   // The server permits only this exact external origin in frame-src, never self.
   iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-modals allow-pointer-lock');

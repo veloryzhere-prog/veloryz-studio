@@ -32,7 +32,7 @@ export async function serveOriginalSource(request:Request):Promise<Response>{
   const prefix='/studio-original/'+key+'/'+id+'/';
   // Resolve repository-root and template-root static paths without redirecting to Studio's home page.
   const rewritten=html.replace(/\b(src|href|poster)=(["'])\/(?!\/)([^"'#?]+)([^"']*)\2/gi,(whole,attr,quote,path,suffix)=>{const candidate=[folder+path,path].find(x=>src.files.includes(x));return candidate?attr+'='+quote+prefix+candidate+suffix+quote:whole;});
-  const body=/<\/head\s*>/i.test(rewritten)?rewritten.replace(/<\/head\s*>/i,injection+'const body=/<\/head\s*>/i.test(html)?html.replace(/<\/head\s*>/i,injection+'$&'):injection+html;'):injection+rewritten;
+  const body=/<\/head\s*>/i.test(rewritten)?rewritten.replace(/<\/head\s*>/i,tag=>injection+tag):injection+rewritten;
   h.set('Content-Security-Policy',"sandbox allow-scripts allow-modals; default-src 'none'; script-src "+u.origin+" https: 'unsafe-inline' 'unsafe-eval'; style-src "+u.origin+" https: 'unsafe-inline'; img-src "+u.origin+" https: data: blob:; font-src "+u.origin+" https: data:; media-src "+u.origin+" https: blob:; connect-src "+u.origin+"/studio-original/ https://raw.githubusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors "+u.origin+"; worker-src 'none'");
   return new Response(body,{headers:h});
  }

@@ -234,6 +234,9 @@ jobs:
       - name: Validate R51.6 visual CMS
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node tools/test-admin-visual-cms-r51.mjs
+      - name: Verify exact original design source routes and hosted origin policy
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node tools/test-hosted-design-previews.mjs && node --experimental-strip-types tools/test-hosted-url-policy.mjs && node tools/test-design-viewer-runtime.mjs && node tools/test-design-review-coverage.mjs
       - name: Validate internal VELORYZ design library, sources and creator routes
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node tools/test-expanded-design-library.mjs
