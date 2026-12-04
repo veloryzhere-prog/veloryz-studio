@@ -42,3 +42,26 @@ The detailed delivery QA request `VZ-F305ABE8747A` was submitted through the rea
 A subsequent Paper & Vermilion design release replaced the connected create page with a message-only form. This update reconnects the CURRENT short form, requires a project goal and enquiry consent, and restores the approved detailed planner under `/create/planner/`. Both routes share V1's inbox, receipt queue and safe-retry transport. The current public design is preserved.
 
 Owner authentication remains protected by the existing studio-password screen. Admin acceptance, invitation generation, client sign-in and private message/approval checks still require an authenticated owner session before they can be called end-to-end verified. The V1 deployment succeeded; its separate broad documentation gate also reports legacy source-text assertions and TypeScript errors in pre-existing edge-code documentation examples. These must not be presented as passing checks.
+
+
+## Automatic combined onboarding — 4 December 2026
+
+Supersedes the earlier owner-only onboarding handoff for new V2 submissions. V1 submissions retain their existing behavior. A database trigger atomically records one private outbox job with every new V2 enquiry. The JWT-protected V2 intake function starts it immediately; a Vault-authenticated pg_cron/pg_net invocation recovers queued preparation work every minute.
+
+The worker uses existing V1 enquiry acceptance and milestone contracts to create or reuse one linked workspace. This technical acceptance is registration only: scope, quote and schedule remain unagreed. It generates a cryptographically random 128-bit, project-specific, single-use invitation valid for 14 days; the invite table stores SHA-256 only. The reference is not an access credential. The public submission response never contains the login code.
+
+One Gmail MIME message contains the project/client/reference details, login code and private portal link, with the full paginated PDF brief attached. The PDF excludes the login code, invented invoice fields and irrelevant sales copy. Empty fields are omitted. Noto Sans and Noto Sans Devanagari are merged under SIL OFL; the exact UTF-8 original is embedded as a text attachment for original-language fidelity. Characters outside the embedded font coverage are visibly represented as Unicode code points rather than silently lost.
+
+Queue leases and atomic send preparation prevent concurrent workers/retries from issuing a second invitation/email. Failures before sending can retry up to five times; an ambiguous SMTP outcome is held as `uncertain`, with no automatic resend. SMTP cannot offer an absolute exactly-once Inbox-delivery guarantee. Gmail acceptance and observed Inbox delivery are verified separately. Reissuing access manually remains an explicit owner recovery action.
+
+The missing existing `logEmail` and `listEmailEvents` SHA-pinned contracts were registered, repairing admin email history without widening private table permissions. New queue/config tables have RLS, no anon/authenticated grants, and service-role-only RPCs. Existing unrelated project security advisories are not changed.
+
+### PDF content research
+
+PMI: https://www.pmi.org/blog/project-charter — use business purpose, scope, deliverables, stakeholders, constraints, assumptions, timing and budget. This receipt records submitted preferences; it does not fabricate an authorized charter or commercial agreement.
+OWASP: https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html — cryptographically random, securely stored, expiring, single-use tokens. Applied by analogy to project invitation codes.
+Supabase background/scheduling: https://supabase.com/docs/guides/functions/background-tasks and https://supabase.com/docs/guides/functions/schedule-functions — immediate processing plus a durable outbox and recovery schedule.
+
+### Validation
+
+Worker tests cover concurrent claims, one successful send, replay, ambiguous send hold, preparation failure, and missing mail configuration. Popup tests cover focus, close/return focus and reference escaping. Long PDF tests verify pagination, final-field retention and Hindi text rendering. Existing intake and safe-retry regression suites pass. Live combined-email verification is recorded below after deployment.
