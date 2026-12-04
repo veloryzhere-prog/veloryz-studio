@@ -15,9 +15,22 @@ const allowed={
 function fail(message,status=400){throw Object.assign(Error(message),{status})}
 function text(value,max,key,required=false){if(value===undefined&&!required)return '';if(typeof value!=='string'||value.length>max||/[<>\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value))fail('Check '+key+' and remove HTML/control characters.');const s=value.trim();if(required&&s.length<2)fail('Complete '+key+'.');return s}
 function link(value,key){const s=text(value,2000,key);if(!s)return '';let u;try{u=new URL(s)}catch{fail('Check '+key+'.')}if(!['http:','https:'].includes(u.protocol)||u.username||u.password)fail('Use a public HTTP or HTTPS '+key+'.');return s}
+export function quickEnquiry(input){
+ const b=input.brief;if(!b||typeof b!=='object'||Array.isArray(b)||b.consent!==true)fail('Acknowledge the enquiry privacy notice.');
+ const d={};for(const [k,max]of Object.entries({name:100,email:180,projectName:200,projectType:40,reference:200,timeline:50,budget:80,goal:1000}))d[k]=text(b[k],max,k,k!=='reference');
+ d.email=d.email.toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))fail('Enter a valid email.');
+ if(d.goal.length<10)fail('Describe your project in at least ten characters.');
+ if(!['Website','Digital product','Design or brand','Motion','Integration'].includes(d.projectType))fail('Choose a project type.');
+ if(!['Within 4 weeks','1–2 months','3 months or longer','Flexible'].includes(d.timeline))fail('Choose a timeline.');
+ if(!['Under ₹25,000','₹25,000–₹75,000','₹75,000–₹2,00,000','Above ₹2,00,000','To be discussed'].includes(d.budget))fail('Choose a budget preference.');
+ if(d.reference&&!/^[a-z0-9-]+$/.test(d.reference))fail('Choose a valid reference.');
+ const message=[['Project',d.projectName],['Project type',d.projectType],['Goal',d.goal],['Reference design ID',d.reference||'None'],['Timeline preference',d.timeline],['Budget preference',d.budget],['Contact name',d.name],['Contact email',d.email],['Enquiry acknowledgement','Yes'],['Source','VELORYZ V2 quick enquiry'],['Commercial status','Pending review. Not an agreed quote, paid booking or request for immediate access.']].map(([k,v])=>k+': '+v).join('\n');
+ return {requestId:input.requestId.toLowerCase(),kind:'project',name:d.name,email:d.email,phone:'',company:'',budget:d.budget,message,consent:true,website:''};
+}
 export function blueprintEnquiry(input){
  if(!input||input.version!==1||input.website)fail('Invalid submission format.');
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.requestId||''))fail('Invalid submission reference.');
+ if(input.mode==='quick')return quickEnquiry(input);
  const b=input.brief;if(!b||typeof b!=='object'||Array.isArray(b)||b.version!==5||b.consent!==true||b.scopeConfirmed!==true)fail('Review your scope and acknowledge the submission policies.');
  const out={};
  for(const [key,max] of Object.entries({projectName:200,goal:1000,currentSite:200,businessName:200,industry:200,audience:500,businessDescription:1000,references:2000,referenceNotes:1000,materialLink:200,technicalNotes:1000,languages:200,futureScope:1000,deadline:200,referenceId:200,name:100,email:180,phone:20,company:200,notes:1000}))out[key]=text(b[key],max,key,['projectName','goal','businessName','audience','name','email'].includes(key));

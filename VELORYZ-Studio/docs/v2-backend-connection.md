@@ -33,3 +33,12 @@ V2 `/client/` and `/admin/` hand off to the actual V1 workspaces on veloryz.onli
 ## Rollback
 
 Revert V2 frontend configuration/commit. V1 endpoints, tables, sessions and existing projects were not replaced. Do not delete project data as a rollback action.
+
+
+## Live verification and later design compatibility — 4 December 2026
+
+The detailed delivery QA request `VZ-F305ABE8747A` was submitted through the real V2 UI. V1 stores its complete 4,423-character brief, with the technical and final-note markers retained. Its existing activity trigger created one event. The registration queue reached `sent`, and the email was independently found in the connected owner Gmail Inbox. No duplicate enquiry was observed for that test.
+
+A subsequent Paper & Vermilion design release replaced the connected create page with a message-only form. This update reconnects the CURRENT short form, requires a project goal and enquiry consent, and restores the approved detailed planner under `/create/planner/`. Both routes share V1's inbox, receipt queue and safe-retry transport. The current public design is preserved.
+
+Owner authentication remains protected by the existing studio-password screen. Admin acceptance, invitation generation, client sign-in and private message/approval checks still require an authenticated owner session before they can be called end-to-end verified. The V1 deployment succeeded; its separate broad documentation gate also reports legacy source-text assertions and TypeScript errors in pre-existing edge-code documentation examples. These must not be presented as passing checks.
