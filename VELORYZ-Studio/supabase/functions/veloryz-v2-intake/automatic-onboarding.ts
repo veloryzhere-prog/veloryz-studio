@@ -15,7 +15,7 @@ export async function processOnboarding(reference=''){
   // Reconstruct from the immutable enquiry, not a 1,700-character workspace summary.
   const request=(await db('getEnquiry',job.request_id))[0];
   if(!request||request.email!==project.client_email)throw Error('Recipient mismatch');
-  project.brief_details=request.message;project.created_at=request.created_at;
+  project.brief_details=request.message;project.created_at=request.created_at;project.client_company=request.company;project.client_phone=request.phone;
   const bytes=await onboardingPdf(project);
   const raw=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
   const code='VZ-'+raw.toUpperCase().match(/.{4}/g)!.join('-');
@@ -27,7 +27,7 @@ export async function processOnboarding(reference=''){
   sending=true;
   const result=await sendGmailMail({to:project.client_email,...onboardingMail(project,code,expires),attachments:[{filename:'VELORYZ-'+job.reference+'-Project-Brief.pdf',bytes,contentType:'application/pdf'}]});
   await finish(result.status==='sent'?'sent':'uncertain',result.status==='sent'?'':'Mail acceptance unconfirmed; owner must inspect provider before resending',result.provider_message_id||'');
-  await db('logEmail',crypto.randomUUID(),project.id,'onboarding',project.client_email,'veloryz.here@gmail.com','gmail-smtp-465',result.status,result.provider_message_id||'',result.status==='sent'?'':'Onboarding delivery requires review',new Date().toISOString(),new Date().toISOString());
+  await db('logEmail',crypto.randomUUID(),project.id,'onboarding',project.client_email,'veloryz.here@gmail.com','gmail-smtp-465',result.status==='sent'?'sent':'uncertain',result.provider_message_id||'',result.status==='sent'?'':'Onboarding delivery requires review',new Date().toISOString(),new Date().toISOString());
  }catch{
   try{await finish(sending?'uncertain':'pending',sending?'Send began; check provider before any resend':'Preparation failed; queued for retry');}catch{}
  }

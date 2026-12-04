@@ -20,7 +20,7 @@ export async function onboardingPdf(project:any,theme='editorial'){
  function heading(v:string){if(y<115)next();y-=9;text(v.toUpperCase(),10,true);page.drawLine({start:{x:M,y:y+7},end:{x:W-M,y:y+7},thickness:.5,color:accent});y-=5;}
  next();text(project.title,22,true);text('Registered · scope review pending',11,true);
  heading('01 / Registration & client');
- text('Reference: '+project.request_reference+'\nSubmitted: '+new Date(project.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'long',timeStyle:'short'})+' IST\nClient: '+project.client_name+'\nEmail: '+project.client_email);
+ text('Reference: '+project.request_reference+'\nSubmitted: '+new Date(project.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'long',timeStyle:'short'})+' IST\nClient: '+project.client_name+'\nEmail: '+project.client_email+(project.client_company?'\nCompany: '+project.client_company:'')+(project.client_phone?'\nPhone: '+project.client_phone:''));
  heading('02 / Your submitted requirements');
  for(const row of briefRows(project.brief_details||project.summary)){text(row,10);}
  heading('03 / Next steps & confirmation');

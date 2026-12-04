@@ -65,3 +65,11 @@ Supabase background/scheduling: https://supabase.com/docs/guides/functions/backg
 ### Validation
 
 Worker tests cover concurrent claims, one successful send, replay, ambiguous send hold, preparation failure, and missing mail configuration. Popup tests cover focus, close/return focus and reference escaping. Long PDF tests verify pagination, final-field retention and Hindi text rendering. Existing intake and safe-retry regression suites pass. Live combined-email verification is recorded below after deployment.
+
+### Live evidence and remaining approval
+
+The current V3 edge deployment is active. QA reference VZ-DC0B46E6FC62 created exactly one linked workspace, one invitation and no legacy email job. The combined Gmail email was independently found in the owner Inbox with its 372,105-byte PDF. Secure invitation entry opened the correct client project; the invitation was consumed and a client message and studio reply appeared in the same private thread. Queue attempts remained one. Supabase mail audit SELECT/INSERT grants were repaired for service_role only; anon/authenticated access remains revoked.
+
+The follow-up candidate adds optional company/phone and the submission date to the email, optional company/phone to the PDF, and labels unconfirmed SMTP audit entries as uncertain. This candidate passed worker and content tests but is NOT deployed: automatic approval review rejected the live replacement bundle for production-outage/workflow-disruption risk and requires user re-approval. Keep V3 active until approval. No authentication, routing, legacy receipt, or SMTP transport code is changed by this candidate.
+
+The V2 Pages deployment and V1 Cloudflare deployment succeeded. Existing broad V1 documentation/live-UI gates still fail; this release is not represented as an all-green full-platform verification.
