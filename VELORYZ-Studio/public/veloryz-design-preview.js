@@ -66,7 +66,7 @@ function loadSite(){
  iframe.addEventListener('error',()=>{if(frame!==iframe)return;if(design.image)imagePreview();else placeholder('Website temporarily unavailable','The preview could not load. The Studio can still help you scope this direction.')},{once:true});
  frame=iframe;
  content.replaceChildren(iframe);
- readyTimer=setTimeout(()=>{if(frame===iframe&&stage.dataset.previewState!=='ready')imagePreview()},18000);
+ readyTimer=setTimeout(()=>{if(frame===iframe&&stage.dataset.previewState!=='ready'){stage.dataset.previewState='unconfirmed';setStatus('Original HTML loaded or loading · asset readiness not confirmed');}},18000);
  setStatus('Loading the real website...');
 }
 function command(name,delta=0){
@@ -125,7 +125,7 @@ if(live){
  window.addEventListener('wheel',event=>{
   if(!frame||!design.isRunnable)return;
   if(event.target.closest('button,a,.vz-market-devices'))return;
-  if(stage.contains(event.target))return; // stage already forwards its overlay wheel
+  if(stage.contains(event.target)||event.target.closest('.vz-rv-inspector,.vz-rv-tools,.vz-rv-head,.vz-rv-foot'))return; // stage already forwards its overlay wheel
   event.preventDefault();command('wheel',event.deltaY);
  },{passive:false});
 }

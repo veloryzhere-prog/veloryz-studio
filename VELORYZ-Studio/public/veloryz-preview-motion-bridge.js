@@ -41,6 +41,11 @@ window.addEventListener('message',event=>{
  if(event.source!==window.parent)return;
  const message=event.data;
  if(!message||message.type!=='veloryz:preview-command'||message.id!==id)return;
+ if(message.command==='audit'){
+ const images=[...document.images].filter(i=>i.getClientRects().length&&i.loading!=='lazy');
+ const metrics={width:innerWidth,height:innerHeight,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),images:images.length,failedImages:images.filter(i=>i.complete&&!i.naturalWidth).length,pendingImages:images.filter(i=>!i.complete).length,missingAlt:images.filter(i=>!i.hasAttribute('alt')).length,h1:document.querySelectorAll('h1').length,links:document.querySelectorAll('a[href]').length,buttons:document.querySelectorAll('button').length,stylesheets:document.querySelectorAll('link[rel~=stylesheet]').length,unconfirmedStyles:[...document.querySelectorAll('link[rel~=stylesheet]')].filter(l=>!l.sheet).length};
+ window.parent.postMessage({type:'veloryz:preview-audit',id,requestId:String(message.requestId||'').slice(0,80),metrics},'*');return;
+ }
  if(message.command==='report'){report();ready();return}
  if(message.command==='top'){
   window.scrollTo({top:0,left:0,behavior:'auto'});
