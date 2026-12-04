@@ -78,7 +78,7 @@ has(detail,'export function renderDesignFullPreview','Dedicated full-site previe
 has(detail,'/assets/brand/official/Main-Dark-Ink-Transparent.webp','Use original studio logo asset');
 has(detail,'vz-market-pricebox','Price card on every detail');
 has(detail,'vz-market-related-grid','Real related projects');
-has(detail,"'/design/'+p.id+'/preview/'",'Same-domain live preview');
+has(detail,"'/design/'+p.id+'/preview/?veloryz-studios'",'Same-domain live preview');
 has(detail,'id="vz-made-with"','Interactive watermark');
 has(detail,'/legal/design-notices/','Legal notices remain accessible');
 assert.ok(!detail.includes('Try original live demo'));
@@ -87,8 +87,9 @@ assert.ok(!detail.includes('const original=designs.originals.find'),'Retired ori
 has(detail,'findDesignPreview','Direct route lookup remains static and reliable');
 has(detail,"isRunnable:Boolean(sourcePath(p))",'Do not claim an actual site exists for screenshot-only entries');
 
-has(preview,"setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-pointer-lock')",'Opaque-origin real-site isolation');
-assert.ok(!/setAttribute\(['"]sandbox['"],[^)]*allow-same-origin/.test(preview),'Do not permit third-party code access to Studio origin');
+has(preview,"else iframe.setAttribute('sandbox','allow-scripts allow-modals allow-pointer-lock')",'Opaque-origin original HTML isolation');
+has(preview,"new URL(sourceUrl(),location.href).origin!==location.origin",'Hosted frame never shares the Studio origin');
+has(read('lib/design-hosted-preview.ts'),"directives.push('frame-src '+origin)",'Hosted CSP authorizes only the selected publisher origin');
 has(preview,"event.source!==frame.contentWindow",'Verify postMessage comes from current preview frame');
 has(preview,"msg.id!==id",'Reject foreign preview identifiers');
 has(preview,"type:'veloryz:preview-command'",'Forward scroll to real iframe document');
@@ -138,4 +139,4 @@ has(quickActionsCss,'.vz-quick-actions--footer','Keep the Quick Actions presenta
 for(const name of ['public/veloryz-open-library.js','public/veloryz-design-preview.js','public/veloryz-preview-motion-bridge.js','public/creator-v4.js','public/reference-site-upgrade.js']){
  assert.doesNotThrow(()=>new Function(read(name)),'Invalid browser JS '+name);
 }
-console.log('PASS: 110 individually priced VELORYZ customization references (INR 6000–50000), 12 outdated originals archived, 11 working upstream HTML previews, true iframe scroll motion and controls, original brand, responsive details and license safety.');
+console.log('PASS: individually priced VELORYZ customization references (INR 6000–50000), 12 outdated originals archived, 11 archived original HTML previews and independently indexed upstream sources, true iframe scroll motion and controls, original brand, responsive details and license safety.');

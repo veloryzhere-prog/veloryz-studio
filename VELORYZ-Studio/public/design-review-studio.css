@@ -29,3 +29,5 @@
 
 /* Hosted source browser chrome */
 .vz-rv-source-controls{display:flex;gap:5px;flex-wrap:wrap}.vz-rv .vz-market-browser-address{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%;font-family:ui-monospace,monospace;font-size:11px}.vz-rv .vz-rv-canvas{display:flex;flex-direction:column;gap:8px}.vz-rv .vz-rv-canvas .vz-market-device-shell{flex:1;min-height:0;height:auto;width:100%}.vz-rv-host-help{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 10px;background:#fff;border:1px solid var(--rv-line);border-radius:8px;font-size:11px;color:#42483e}.vz-rv-host-help[hidden]{display:none}.vz-rv-host-help a{color:#24482e;text-decoration:underline}.vz-rv-host-help span{flex:1 1 180px}.vz-rv-host-help button{padding:5px 8px!important}.vz-rv .vz-market-live-iframe{background:white}.vz-rv [data-vz-source=hosted][aria-pressed=true]{background:#dce99c!important}
+
+.vz-rv .vz-rv-canvas{align-items:center}.vz-rv-host-help{width:100%;box-sizing:border-box}.vz-rv .vz-market-browser-address{min-width:0;flex:1}.vz-rv .vz-market-device-shell{min-height:0}.vz-rv .vz-market-display{min-height:160px}

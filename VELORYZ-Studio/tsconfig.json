@@ -49,6 +49,8 @@
     ".sites-runtime",
     "outputs",
     "work",
-    "supabase/functions"
+    "supabase/functions",
+    "docs/r55-onboarding-mail-edge.ts",
+    "docs/r57-legacy-receipt-edge.ts"
   ]
 }

@@ -6,7 +6,7 @@ import {renderHtmlDocument} from './docs-server-html';
 import {knowledgeResponse,knowledgeRoutes,knowledgeCanonical,documentationSource} from './knowledge-v8';
 import clientPortalShell from './client-portal-shell';
 import adminShell from './admin-shell';
-import {findDesignPreview,renderDesignPreview,renderDesignFullPreview} from './design-detail-page';
+import {findDesignPreview,renderDesignPreview,renderDesignFullPreview,selectDesignSource} from './design-detail-page';
 import {allowHostedPreview} from './design-hosted-preview';
 import {renderDesignNoticesPage} from './design-notices-page';
 import {serveDesignAsset} from './design-asset-proxy';
@@ -74,6 +74,9 @@ export async function GET(request: Request) {
   return response;
  };
  if(path.startsWith('/studio-original/'))return serveOriginalSource(request);
+ // Static files are served by the framework/assets binding before this fallback.
+ // A missing original must never fall through to the generic Studio SPA document.
+ if(path.startsWith('/design-source-previews/'))return new Response('Original design asset not found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
  const assetResponse=await serveDesignAsset(request);
  if(assetResponse)return assetResponse;
  const designImage=await serveDesignImage(request);
@@ -140,19 +143,20 @@ export async function GET(request: Request) {
  if(previewMatch){
   const design=findDesignPreview(previewMatch[1]);
   if(!design)return new Response('Preview not available',{status:404});
-  return allowHostedPreview(secureHtml(renderDesignFullPreview(design),200,true),design.liveDemo);
+  const selection=selectDesignSource(design,request.url);
+  return allowHostedPreview(secureHtml(renderDesignFullPreview(design,selection),200,true),selection.kind==='hosted'?selection.url:null,request.url);
  }
  // Full VELORYZ project detail page with independent real-site preview.
  const designMatch=path.match(/^\/design\/([a-z0-9-]+)(?:\/|\/index\.html)?$/);
  if(designMatch){
   // The 110 indexed sites and 12 Studio originals must never depend on CMS availability.
   const staticDesign=findDesignPreview(designMatch[1]);
-  if(staticDesign)return allowHostedPreview(secureHtml(renderDesignPreview(staticDesign),200,true),staticDesign.liveDemo);
+  if(staticDesign){const selection=selectDesignSource(staticDesign,request.url);return allowHostedPreview(secureHtml(renderDesignPreview(staticDesign,selection),200,true),selection.kind==='hosted'?selection.url:null,request.url);}
   // Retain historic CMS links without publishing the old inspirations in the new catalogue.
   try{
    const published=await getPublished(env,request.url);
    const design=findDesignPreview(designMatch[1],published.state.catalogue||[]);
-   if(design)return allowHostedPreview(secureHtml(renderDesignPreview(design),200,true),design.liveDemo);
+   if(design){const selection=selectDesignSource(design,request.url);return allowHostedPreview(secureHtml(renderDesignPreview(design,selection),200,true),selection.kind==='hosted'?selection.url:null,request.url);}
   }catch{/* A temporary CMS outage must not affect static design routes. */}
   return new Response('Design not found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
  }

@@ -42,18 +42,29 @@ const head=(name:string,description:string,mode:'detail'|'immersive')=>
   '<link rel="stylesheet" href="/veloryz-silk-2026.css?v=20261123-route-r5">'+
   '<script src="/veloryz-silk-2026.js?v=20261123-route-r5" defer></script>'+ 
   '<link rel="stylesheet" href="/reference-elegance-r5.css?v=20261123-editorial-r5">':'')+
- '<script src="/veloryz-design-preview.js?v=20261204-hosted-v4" defer></script></head>';
+ '<script src="/veloryz-design-preview.js?v=20261204-original-fix-v5" defer></script></head>';
 const brand=()=>'<a class="vz-market-brand" href="/" aria-label="VELORYZ Studio home"><img src="/assets/brand/official/Main-Dark-Ink-Transparent.webp" width="128" height="46" alt="VELORYZ Studio" decoding="async"><span class="vz-market-brand-text">VELORYZ<small>CREATIVE & TECHNOLOGY STUDIO</small></span></a>';
 const referenceOnly=(p:DesignPreviewRecord)=>p.rights==='restricted'||/NO LICENSE|CC BY-NC|RESTRICTED|PROPRIETARY|COMMONS CLAUSE/i.test(p.license||'');
 const hasPreview=(p:DesignPreviewRecord)=>Boolean(hostedPreviewUrl(p.liveDemo)||sourcePath(p));
+export type PreviewSelection={kind:'local'|'hosted'|'none';url:string};
+export function selectDesignSource(p:DesignPreviewRecord,requestUrl?:string):PreviewSelection{
+ const local=sourcePath(p);const q=requestUrl?new URL(requestUrl).searchParams:new URLSearchParams();
+ const live=hostedPreviewUrl(p.liveDemo,q.get('clean')!=='1');
+ const same=live&&requestUrl&&new URL(live).origin===new URL(requestUrl).origin;
+ const hosted=same?'':live;
+ if(q.get('source')==='live'&&hosted)return {kind:'hosted',url:hosted};
+ if(local)return {kind:'local',url:local};
+ if(hosted)return {kind:'hosted',url:hosted};
+ return {kind:'none',url:''};
+}
 const projectUrl=(p:DesignPreviewRecord)=>'/create/?reference='+encodeURIComponent(p.id)+'&estimate='+Math.round(p.price||6000);
 const info=(p:DesignPreviewRecord)=>({
  id:p.id,name:p.name,localSource:sourcePath(p),...publicImage(p),isRunnable:Boolean(sourcePath(p)),
  fullPreviewUrl:'/design/'+p.id+'/preview/?veloryz-studios',price:p.price||6000,
  originalChildren:(p.originalChildren||[]).map(id=>catalogue.find(x=>x.id===id)).filter((x):x is DesignPreviewRecord=>Boolean(x)).map(x=>({id:x.id,name:x.name})),demo:https(p.liveDemo),hostedUrl:hostedPreviewUrl(p.liveDemo),previewKind:p.previewImageKind||'',mode:hasPreview(p)?'interactive':'visual'
 });
-const dataScript=(p:DesignPreviewRecord,mode:string)=>{
- const json=JSON.stringify({...info(p),mode}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+const dataScript=(p:DesignPreviewRecord,mode:string,selection:PreviewSelection)=>{
+ const json=JSON.stringify({...info(p),mode,selectedSource:selection.kind,selectedUrl:selection.url}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
  return '<script id="vz-design-data" type="application/json">'+json+'</script>';
 };
 const headings:Record<string,string>={
@@ -103,16 +114,16 @@ function deviceControls(){
  '<button type="button" data-vz-device="tablet" aria-pressed="false" title="Tablet preview">▥ <span>Tablet</span></button>'+
  '<button type="button" data-vz-device="mobile" aria-pressed="false" title="Mobile preview">▯ <span>Mobile</span></button></div>';
 }
-function previewStage(p:DesignPreviewRecord,immersive=false){
+function previewStage(p:DesignPreviewRecord,immersive=false,selection=selectDesignSource(p)){
  return '<div class="vz-market-device-shell" id="vz-stage" data-vz-device="desktop">'+
  '<div class="vz-market-browser"><div class="vz-market-dots" aria-hidden="true"><i></i><i></i><i></i></div>'+
- '<span class="vz-market-browser-address" id="vz-browser-address" title="'+esc(hostedPreviewUrl(p.liveDemo)||sourcePath(p)||p.id)+'">'+esc(hostedPreviewUrl(p.liveDemo)||sourcePath(p)||'Choose a source')+'</span><span>VELORYZ VIEW</span></div>'+
+ '<span class="vz-market-browser-address" id="vz-browser-address" title="'+esc(selection.url||p.id)+'">'+esc(selection.url||'Choose a source')+'</span><span>VELORYZ VIEW</span></div>'+
  '<div class="vz-market-display" id="vz-concept" aria-label="Actual design preview" aria-live="polite"><div class="vz-market-loading">Opening the experience…</div></div>'+
  '<button id="vz-made-with" class="vz-market-watermark" type="button" aria-haspopup="dialog" aria-controls="vz-studio-about" title="About the VELORYZ preview experience">'+
  '<strong>V.</strong><span>Preview by <b>VELORYZ</b></span><span aria-hidden="true">↗</span></button>'+
  '</div>';
 }
-export function renderDesignPreview(p:DesignPreviewRecord):string{
+export function renderDesignPreview(p:DesignPreviewRecord,selection=selectDesignSource(p)):string{
  const image=publicImage(p),price=money(p.price||6000),url='/design/'+p.id+'/preview/?veloryz-studios';
  const related=catalogue.filter(x=>x.enabled!==false&&x.id!==p.id).sort((a,b)=>Number(b.category===p.category)-Number(a.category===p.category)||a.name.localeCompare(b.name)).slice(0,3);
  const isLive=hasPreview(p);
@@ -136,7 +147,7 @@ export function renderDesignPreview(p:DesignPreviewRecord):string{
  '<section class="vz-market-preview-section" id="vz-preview"><div class="vz-market-section-heading"><div><span class="vz-market-eyebrow">02 / EXPLORE THE EXPERIENCE</span><h2>A closer look.<br><em>Every interaction.</em></h2></div><a href="'+url+'" class="vz-market-outline-btn">'+(isLive?'Launch interactive preview':'Open visual reference')+' <span>↗</span></a></div>'+
  '<div class="vz-market-toolbar"><span class="vz-market-toolbar-title"><i></i> PREVIEW / VELORYZ</span>'+deviceControls()+
  '<a href="'+url+'" class="vz-market-preview-launch">View site in immersive mode ↗</a></div>'+
- '<div class="vz-market-stage-wrap">'+previewStage(p)+'</div>'+
+ '<div class="vz-market-stage-wrap">'+previewStage(p,false,selection)+'</div>'+
  '<div class="vz-market-preview-foot"><span id="vz-preview-caption">Scroll inside the preview, or launch the full experience.</span><div><button type="button" data-vz-reload>Reload ↻</button><a href="'+url+'">Full page ↗</a></div></div></section>'+
  '<section class="vz-market-services"><span class="vz-market-eyebrow">03 / MAKE IT YOURS</span><div class="vz-market-services-grid"><h2>Designed for your idea.<br><em>Built by our studio.</em></h2>'+
  '<div><p>Start with this direction and work with VELORYZ on the structure, content, motion, responsiveness and integrations that matter for your project.</p>'+
@@ -145,22 +156,22 @@ export function renderDesignPreview(p:DesignPreviewRecord):string{
  '<section class="vz-market-related"><div class="vz-market-related-head"><div><span class="vz-market-eyebrow">04 / KEEP DISCOVERING</span><h2>More to explore.</h2></div><a href="/design/">View entire collection ↗</a></div>'+
  '<div class="vz-market-related-grid">'+related.map(card).join('')+'</div></section>'+
  '</main><footer class="vz-market-footer">'+brand()+'<span>Independent creative & technology studio.</span><div><a href="/design/">Design Collection</a><a href="/legal/design-notices/">Legal notices</a></div></footer></div>'+
- dataScript(p,'detail')+modal(p)+'</body></html>';
+ dataScript(p,'detail',selection)+modal(p)+'</body></html>';
 }
-export function renderDesignFullPreview(p:DesignPreviewRecord):string{
+export function renderDesignFullPreview(p:DesignPreviewRecord,selection=selectDesignSource(p)):string{
  const back='/design/'+p.id+'/',name=esc(p.name),local=Boolean(sourcePath(p)),hosted=Boolean(hostedPreviewUrl(p.liveDemo));
  const active=catalogue.filter(x=>x.enabled!==false);
  const options=active.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===p.id?' selected':'')+'>'+esc(x.name)+(hostedPreviewUrl(x.liveDemo)?' · Hosted':sourcePath(x)?' · HTML':x.originalChildren?.length?' · Collection':' · Reference')+'</option>').join('');
  const index=active.findIndex(x=>x.id===p.id);
  const link=(x:DesignPreviewRecord|undefined,label:string)=>x?'<a class="vz-rv-icon" href="/design/'+esc(x.id)+'/preview/?veloryz-studios" aria-label="'+label+'">'+label+'</a>':'';
- return head(p.name,p.description,'immersive').replace('</head>','<link rel="stylesheet" href="/design-review-studio.css?v=3"><script src="/design-review-studio.js?v=3" defer></script></head>')+
+ return head(p.name,p.description,'immersive').replace('</head>','<link rel="stylesheet" href="/design-review-studio.css?v=5"><script src="/design-review-studio.js?v=5" defer></script></head>')+
  '<body class="vz-market-body vz-market-immersive vz-rv"><a class="vz-market-skip" href="#vz-concept">Skip to design preview</a>'+
  '<div class="vz-market-immersive-app vz-rv-app"><header class="vz-market-immersive-head vz-rv-head">'+brand()+
  '<div class="vz-rv-title"><a href="/design/">Design library</a><span> / </span><strong>'+name+'</strong><small>'+esc(p.category)+'</small></div>'+
  '<nav><a href="'+back+'">Details</a><button type="button" data-rv-save>Save</button><button type="button" data-rv-share>Share</button><a class="vz-market-preview-start" href="'+projectUrl(p)+'">Create your brief ↗</a></nav></header>'+
  '<div class="vz-market-immersive-tools vz-rv-tools"><div class="vz-rv-switch">'+link(active[index-1],'Previous')+'<label class="vz-rv-sr" for="vz-rv-select">Select design</label><select id="vz-rv-select">'+options+'</select>'+link(active[index+1],'Next')+'</div>'+
- deviceControls()+'<div class="vz-rv-source-controls" role="group" aria-label="Preview source">'+(hosted?'<button type="button" data-vz-source="hosted" aria-pressed="true">Live website</button>':'')+(local?'<button type="button" data-vz-source="local" aria-pressed="'+(!hosted)+'">Original HTML</button>':'')+'</div><div class="vz-market-actions"><button data-vz-restart type="button">↑ Top</button><button data-vz-reload type="button">↻ Reload</button><button data-vz-fullscreen type="button">⛶ Expand</button><button data-rv-panel type="button" aria-expanded="true" aria-controls="vz-rv-inspector">Inspector</button></div></div>'+
- '<div class="vz-rv-work"><main class="vz-market-immersive-canvas vz-rv-canvas" id="vz-immersive-canvas">'+previewStage(p,true)+(hosted?'<div class="vz-rv-host-help" id="vz-host-help"><span>External website · embedding and interactions depend on publisher permissions.</span><a href="'+esc(hostedPreviewUrl(p.liveDemo))+'" target="_blank" rel="noopener noreferrer">Open original ↗</a>'+(local?'<button type="button" data-vz-source="local">Use original HTML instead</button>':'')+'</div>':'')+'</main>'+
+ deviceControls()+'<div class="vz-rv-source-controls" role="group" aria-label="Preview source">'+(hosted?'<button type="button" data-vz-source="hosted" aria-pressed="'+(selection.kind==='hosted')+'">Live website</button>':'')+(local?'<button type="button" data-vz-source="local" aria-pressed="'+(selection.kind==='local')+'">Original HTML</button>':'')+'</div><div class="vz-market-actions"><button data-vz-restart type="button">↑ Top</button><button data-vz-reload type="button">↻ Reload</button><button data-vz-fullscreen type="button">⛶ Expand</button><button data-rv-panel type="button" aria-expanded="true" aria-controls="vz-rv-inspector">Inspector</button></div></div>'+
+ '<div class="vz-rv-work"><main class="vz-market-immersive-canvas vz-rv-canvas" id="vz-immersive-canvas">'+previewStage(p,true,selection)+(hosted?'<div class="vz-rv-host-help" id="vz-host-help"><span>External website · publisher may block embedding. Switch to original HTML when available.</span><a href="'+esc(hostedPreviewUrl(p.liveDemo))+'" target="_blank" rel="noopener noreferrer">Open original ↗</a><button type="button" data-vz-clean>Retry without URL tag</button>'+(local?'<button type="button" data-vz-source="local">Use original HTML instead</button>':'')+'</div>':'')+'</main>'+
  '<aside id="vz-rv-inspector" class="vz-rv-inspector" aria-label="Design inspector"><div class="vz-rv-inspect-head"><span class="vz-rv-kicker">VELORYZ / DESIGN INTELLIGENCE</span><h1>'+name+'</h1><p>'+esc(p.description)+'</p><span class="vz-rv-status">'+(hosted?'Publisher-hosted original · embedding unverified':local?(p.originalHtmlPath?'Original upstream HTML · pinned source':'Original HTML installed'):(p.originalChildren?.length?'Original template collection':'Original HTML not installed'))+'</span></div>'+
  '<div class="vz-rv-tabs" role="tablist" aria-label="Inspector sections">'+['Overview','Audit','Review','Brief'].map((label,i)=>'<button type="button" role="tab" id="vz-rv-tab-'+i+'" aria-controls="vz-rv-panel-'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-rv-tab="'+i+'">'+label+'</button>').join('')+'</div>'+
  '<section class="vz-rv-section" role="tabpanel" id="vz-rv-panel-0" aria-labelledby="vz-rv-tab-0"><h2>Source & identity</h2><dl><dt>Design ID</dt><dd>'+esc(p.id)+'</dd><dt>Creator</dt><dd>'+esc(p.author||'Not recorded')+'</dd><dt>License</dt><dd>'+esc(p.license||'Unverified')+'</dd><dt>Preview</dt><dd>'+(hosted?'Publisher website in isolated browser; availability depends on host':local?'Original source in isolated browser':'Source reference only; not a working local preview')+'</dd></dl><a href="/legal/design-notices/#'+esc(p.id)+'">Source notices ↗</a>'+
@@ -173,5 +184,5 @@ export function renderDesignFullPreview(p:DesignPreviewRecord):string{
  '<section class="vz-rv-section" role="tabpanel" hidden id="vz-rv-panel-2" aria-labelledby="vz-rv-tab-2"><h2>Design feedback</h2><p>No verified per-design review feed is connected. Write firsthand observations for this design; your draft remains on this device until exported.</p><form id="vz-rv-review"><label>Display name<input name="name" maxlength="60" required autocomplete="nickname"></label><label>Rating<select name="rating" required><option value="">Select rating</option><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Mixed</option><option value="2">2 — Needs work</option><option value="1">1 — Poor</option></select></label><label>Your real experience<textarea name="review" minlength="25" maxlength="800" required rows="5"></textarea></label><label>Improvement suggestion<textarea name="improvement" maxlength="300" rows="3"></textarea></label><label class="vz-rv-check"><input type="checkbox" name="confirm" required> This is my genuine experience of this design.</label><button class="vz-rv-primary" type="submit">Save private review draft</button><button type="button" data-rv-export-review>Export review draft</button><p id="vz-rv-review-status" role="status"></p></form></section>'+
  '<section class="vz-rv-section" role="tabpanel" hidden id="vz-rv-panel-3" aria-labelledby="vz-rv-tab-3"><h2>Make it yours.</h2><p>Your brief is linked to this exact design. Source rights and scope must be checked before reuse.</p><form id="vz-rv-brief"><label>Business / project name<input name="business" required maxlength="120"></label><label>Target audience<input name="audience" maxlength="200"></label><label>What should stay?<textarea name="keep" rows="3" maxlength="1000"></textarea></label><label>What should change?<textarea name="change" rows="4" maxlength="1500"></textarea></label><label>Required pages and features<textarea name="features" rows="4" maxlength="1500"></textarea></label><label>Budget preference<input name="budget" maxlength="100"></label><label>Timeline preference<input name="timeline" maxlength="100"></label><button class="vz-rv-primary" type="submit">Save brief & export</button><p id="vz-rv-brief-status" role="status"></p></form><a class="vz-rv-primary" href="'+projectUrl(p)+'">Continue to project creator ↗</a><p class="vz-rv-note">Download your brief to attach to the project request. The saved local draft is not automatically submitted.</p></section></aside></div>'+
  '<footer class="vz-market-immersive-bottom vz-rv-foot"><span id="vz-preview-caption">Checking preview availability…</span><div class="vz-market-progress" aria-label="Website scroll progress"><span id="vz-progress-fill"></span></div><span id="vz-progress-text">0%</span><a href="/design/">Back to library ↗</a></footer></div>'+
- dataScript(p,'immersive')+modal(p)+'</body></html>';
+ dataScript(p,'immersive',selection)+modal(p)+'</body></html>';
 }

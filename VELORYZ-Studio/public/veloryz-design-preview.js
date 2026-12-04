@@ -10,9 +10,9 @@ if(!data||!content||!stage)return;
 let design;
 try{design=JSON.parse(data.textContent||'{}')}catch{return}
 const live=design.mode==='immersive',id=design.id;
-let frame=null,currentPercent=0,readyTimer=0,source=design.hostedUrl?'hosted':'local';
+let frame=null,currentPercent=0,readyTimer=0,source=design.selectedSource||'none';
 const hosted=()=>source==='hosted';
-const sourceUrl=()=>hosted()?design.hostedUrl:design.localSource;
+const sourceUrl=()=>design.selectedUrl||'';
 function sourceUI(){stage.dataset.source=source;const address=document.getElementById('vz-browser-address');if(address){address.textContent=sourceUrl()||'Original source unavailable';address.title=address.textContent;}document.querySelectorAll('[data-vz-source][aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vzSource===source)));const audit=document.querySelector('[data-rv-audit]');if(audit)audit.disabled=hosted()||!design.localSource;const help=document.getElementById('vz-host-help');if(help)help.hidden=!hosted();}
 const setStatus=message=>{if(caption)caption.textContent=message};
 const escape=s=>String(s||'');
@@ -31,7 +31,7 @@ function placeholder(title,message){
  const p=document.createElement('p');p.textContent=message;
  const a=document.createElement('a');a.href='/create/?reference='+encodeURIComponent(id);
  a.textContent='Customize with VELORYZ ↗';
- box.append(mark,h,p,a);if(design.demo&&/^https:\/\//.test(design.demo)){const source=document.createElement('a');source.href=design.hostedUrl||design.demo;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Open publisher demo ↗';box.append(source);}content.replaceChildren(box);setStatus(message);
+ box.append(mark,h,p,a);if(design.demo&&/^https:\/\//.test(design.demo)){const source=document.createElement('a');source.href=design.demo;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Open publisher demo ↗';box.append(source);}content.replaceChildren(box);setStatus(message);
 }
 function imagePreview(){
  clearTimeout(readyTimer);frame=null;stage.dataset.previewState='visual';updateProgress(0);
@@ -51,24 +51,27 @@ function imagePreview(){
 }
 function loadSite(){
  clearTimeout(readyTimer);sourceUI();stage.dataset.previewState='loading';updateProgress(0);frame=null;
- if(!sourceUrl()){if(live){placeholder(design.originalChildren?.length?'Choose an original design':'Original HTML not available',design.originalChildren?.length?'This is a collection. Select one of its actual source websites below.':'This record requires its original source or a verified application build. A screenshot is not an HTML preview.');if(Array.isArray(design.originalChildren)&&design.originalChildren.length){const list=document.createElement('div');list.style.cssText='display:flex;flex-wrap:wrap;gap:10px;max-height:45vh;overflow:auto;padding:12px';for(const item of design.originalChildren){if(!/^[a-z0-9-]+$/.test(item.id))continue;const a=document.createElement('a');a.href='/design/'+item.id+'/preview/?veloryz-studios';a.textContent=item.name+' ↗';list.append(a)}content.firstElementChild?.append(list)}return}imagePreview();return}
+ if(!sourceUrl()){if(live){placeholder(design.originalChildren?.length?'Choose an original design':'Original HTML not available',design.originalChildren?.length?'This is a collection. Select one of its actual source websites below.':'This record requires its original source or a verified application build. A screenshot is not an HTML preview.');if(Array.isArray(design.originalChildren)&&design.originalChildren.length){const list=document.createElement('div');list.style.cssText='display:flex;flex-wrap:wrap;gap:10px;max-height:45vh;overflow:auto;padding:12px';for(const item of design.originalChildren){if(!/^[a-z0-9-]+$/.test(item.id))continue;const a=document.createElement('a');a.href='/design/'+item.id+'/preview/?veloryz-studios';a.textContent=item.name+' ↗';list.append(a)}content.firstElementChild?.append(list)}return}placeholder('Original source unavailable','This design has no installed original source or publisher demo.');return}
  const iframe=document.createElement('iframe');
  iframe.className='vz-market-live-iframe';
  iframe.title=escape(design.name)+' — original website, scroll to explore';
- iframe.src=hosted()?design.hostedUrl:design.localSource+'?v=20261204-original&veloryz-studios';
+ iframe.src=hosted()?sourceUrl():sourceUrl()+'?v=20261204-original-fix-v5&veloryz-studios';
  iframe.loading='eager';
  iframe.referrerPolicy='strict-origin-when-cross-origin';
  // Browser-enforced opaque origin isolates upstream source from Studio login/DOM.
  // Do NOT add allow-same-origin to this sandbox.
- iframe.setAttribute('sandbox',hosted()?'allow-scripts allow-modals allow-pointer-lock':'allow-scripts allow-forms allow-modals allow-pointer-lock');
+ if(hosted()&&new URL(sourceUrl(),location.href).origin!==location.origin){
+  // The server permits only this exact external origin in frame-src, never self.
+  iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-modals allow-pointer-lock');
+ }else iframe.setAttribute('sandbox','allow-scripts allow-modals allow-pointer-lock');
  iframe.setAttribute('allow','fullscreen');
  iframe.addEventListener('load',()=>{
   if(frame!==iframe||stage.dataset.previewState==='ready')return;
-  if(hosted()){clearTimeout(readyTimer);stage.dataset.previewState='hosted-unverified';setStatus('Publisher website frame loaded · browser restrictions may prevent display');return;}
+  if(hosted()){clearTimeout(readyTimer);stage.dataset.previewState='hosted-unverified';setStatus('Publisher frame requested · content visibility cannot be confirmed across origins');return;}
   setStatus('Checking the original website assets…');
   command('report');
  },{once:true});
- iframe.addEventListener('error',()=>{if(frame!==iframe)return;if(!hosted()&&!live&&design.image)imagePreview();else placeholder('Website temporarily unavailable','The preview could not load. The Studio can still help you scope this direction.')},{once:true});
+ iframe.addEventListener('error',()=>{if(frame!==iframe)return;placeholder('Website temporarily unavailable','The preview could not load. The Studio can still help you scope this direction.')},{once:true});
  frame=iframe;
  content.replaceChildren(iframe);
  readyTimer=setTimeout(()=>{if(frame===iframe&&stage.dataset.previewState!=='ready'){stage.dataset.previewState='unconfirmed';setStatus(hosted()?'Publisher site is loading or blocked · try the original link or HTML mode if available':'Original HTML loaded or loading · asset readiness not confirmed');}},18000);
@@ -90,9 +93,10 @@ window.addEventListener('message',event=>{
 });
 loadSite();
 document.addEventListener('click',event=>{
- const control=event.target.closest('[data-vz-source],[data-vz-device],[data-vz-restart],[data-vz-reload],[data-vz-fullscreen],[data-vz-close],#vz-made-with');
+ const control=event.target.closest('[data-vz-clean],[data-vz-source],[data-vz-device],[data-vz-restart],[data-vz-reload],[data-vz-fullscreen],[data-vz-close],#vz-made-with');
  if(!control)return;
- if(control.dataset.vzSource){const next=control.dataset.vzSource;if(next==='hosted'&&design.hostedUrl||next==='local'&&design.localSource){source=next;loadSite();}return;}
+ if(control.hasAttribute('data-vz-clean')){const u=new URL(location.href);u.searchParams.set('source','live');u.searchParams.set('clean','1');location.assign(u.href);return;}
+ if(control.dataset.vzSource){const next=control.dataset.vzSource;if(next==='hosted'&&design.hostedUrl||next==='local'&&design.localSource){const u=new URL(location.href);u.searchParams.set('source',next==='hosted'?'live':'html');u.searchParams.delete('clean');location.assign(u.href);}return;}
  if(control.dataset.vzDevice){
   const width=control.dataset.vzDevice;
   if(!['desktop','tablet','mobile'].includes(width))return;
