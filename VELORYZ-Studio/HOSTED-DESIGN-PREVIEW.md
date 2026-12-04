@@ -1,0 +1,9 @@
+# Publisher-hosted browser preview — release notes
+
+The studio's former preview controller ignored liveDemo when an original local source was absent; the parent Content-Security-Policy allowed same-origin frames only. Both were corrected. The selected catalogue ID determines its exact publisher URL; the requested suffix is ?veloryz-studios (or &veloryz-studios if a query is already present, before the fragment). The URL shown is the requested start URL, not an inaccessible cross-origin navigation history.
+
+Live website is the default whenever the publisher provides one; original HTML mode remains available where installed or pinned to upstream source. A collection lists independent child designs. Unresolved records display a source-unavailable message, never a generic website or cover in the immersive canvas. Gallery cards still may use the matching publisher screenshot as a thumbnail only.
+
+The hosted iframe remains opaque-origin sandboxed, without top-level navigation, popups, or real form submissions. Cross-origin DOM inspection and native history are unavailable. Publisher X-Frame-Options and CSP frame-ancestors cannot be overridden, and some apps require cookies or storage. A load event does not prove content is visible; the viewer explicitly labels it unverified. If embedding is blocked, switch to original HTML when available or open the source separately.
+
+Publisher inventories yielded 433 unique hosted URLs, including 378 newly indexed individual collection designs. 252 further records have original HTML paths only, eight collection records list individual children, 45 have neither a confirmed publisher demo nor an original HTML path. All are distinct catalogue IDs. URLs are publisher-listed, not individually network/browser verified. No live deploy or main-branch change. Run the build, browser smoke tests and CSP/XFO checks before publishing. Do not claim all sites render.

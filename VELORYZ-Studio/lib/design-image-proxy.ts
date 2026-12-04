@@ -7,7 +7,7 @@ import catalog from '../public/veloryz-open-designs.json' with { type:'json' };
 const hostAllowed=(hostname:string)=>[
  'raw.githubusercontent.com','opengraph.githubassets.com','github.com','user-images.githubusercontent.com',
  'marmelab.com','refine.ams3.cdn.digitaloceanspaces.com','assets.startbootstrap.com',
- 'adminmart.github.io','cdn.dribbble.com','images.unsplash.com'
+ 'adminmart.github.io','uiuxlabz.github.io','cdn.dribbble.com','images.unsplash.com'
 ].includes(hostname)||hostname.endsWith('.githubusercontent.com');
 export async function serveDesignImage(request:Request):Promise<Response|null>{
  const {pathname}=new URL(request.url);

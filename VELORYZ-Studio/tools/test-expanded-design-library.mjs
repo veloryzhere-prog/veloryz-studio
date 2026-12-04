@@ -45,6 +45,7 @@ for(const item of items){
 }
 assert.equal(items.filter(x=>x.importStatus==='real-upstream-html').length,11);
 assert.ok(items.filter(x=>x.previewImageKind==='upstream-screenshot').length>=20);
+assert.ok(items.filter(x=>x.liveDemo).length>=433);
 const gallery=read('public/veloryz-open-library.js');
 const galleryCss=read('public/veloryz-open-library.css');
 const detail=read('lib/design-detail-page.ts');

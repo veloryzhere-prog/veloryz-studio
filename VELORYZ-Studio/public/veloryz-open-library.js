@@ -9,10 +9,12 @@ const perPage=24;
 const saved=new Set(),compare=new Set();let onlySaved=false,previewFilter='All';
 const limit=3;
 // Explicit user shortlist only, scoped to this browser tab. No account or telemetry.
-try{for(const id of JSON.parse(sessionStorage.getItem('veloryz.market.shortlist.r47')||'[]'))if(typeof id==='string'&&/^[a-z0-9-]{2,100}$/.test(id)&&saved.size<110)saved.add(id);}catch{}
+try{for(const id of JSON.parse(sessionStorage.getItem('veloryz.market.shortlist.r47')||'[]'))if(typeof id==='string'&&/^[a-z0-9-]{2,100}$/.test(id)&&saved.size<2000)saved.add(id);}catch{}
 function persistSaved(){try{sessionStorage.setItem('veloryz.market.shortlist.r47',JSON.stringify([...saved]));}catch{}}
 const referenceOnly=p=>p.rights==='restricted'||/NO LICENSE|CC BY-NC|RESTRICTED|PROPRIETARY|COMMONS CLAUSE/i.test(p.license||'');
-const previewLabel=p=>(p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')?'Interactive source':p.previewImage?'Visual reference':'No source image';
+const hasHosted=p=>typeof p.liveDemo==='string'&&/^https:\/\//.test(p.liveDemo);
+const canPreview=p=>hasHosted(p)||p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay';
+const previewLabel=p=>hasHosted(p)?'Hosted website':p.originalChildren?.length?'Design collection':(p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')?'Interactive source':p.previewImage?'Visual reference':'No source image';
 const handoffLabel=p=>referenceOnly(p)?'Discuss an independent design':'Request a scoped build';
 let observer=null,loadStarted=false,searchTimer=0;
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -37,19 +39,19 @@ function entries(){
  for(const item of [...imported,...cms])if(item?.id&&item.enabled!==false&&item.sourceType!=='original-veloryz'&&!found.has(item.id))found.set(item.id,item);
  return [...found.values()];
 }
-const prettyStatus=p=>p.sourceType==='original-veloryz'?['VELORYZ Original','original']:
+const prettyStatus=p=>hasHosted(p)?['Hosted website','imported']:p.originalChildren?.length?['Design collection','review']:p.sourceType==='original-veloryz'?['VELORYZ Original','original']:
  (p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')?['Interactive','imported']:
  referenceOnly(p)?['Creative Reference','restricted']:['Studio Collection','review'];
-const screenshotKind=p=>p.sourceType==='original-veloryz'?'Original first-party cover':
+const screenshotKind=p=>!p.previewImage&&canPreview(p)?'Original website available':p.sourceType==='original-veloryz'?'Original first-party cover':
  p.previewImageKind==='upstream-screenshot'?'Original screenshot':
  p.previewImageKind==='published-reference-image'?'Published reference image':
  p.previewImageKind==='github-repository-cover'?'Repository cover — not a screenshot':p.previewImageKind==='upstream-preview-graphic'?'Source preview graphic':'Source image unavailable';
 function art(p){
  const screenshot=p.previewImage&&p.sourceType!=='original-veloryz'?'/studio-preview-images/'+encodeURIComponent(p.id):(p.previewImage||p.image||(p.originalTemplateId?'/template-covers/'+p.originalTemplateId+'.svg':''));
  const isTrueScreenshot=['upstream-screenshot','published-reference-image'].includes(p.previewImageKind);
- return '<a class="vz-source-shot" href="'+path(p)+'" aria-label="Explore '+escape(p.name)+' in the VELORYZ source viewer">'+
+ return '<a class="vz-source-shot" href="'+path(p)+'preview/?veloryz-studios" aria-label="Explore '+escape(p.name)+' in the VELORYZ source viewer">'+
  (screenshot?'<img class="vz-source-image" src="'+escape(screenshot)+'" data-fallback-src="'+escape(p.previewImage||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+escape(p.name)+' — '+escape(screenshotKind(p))+'">':
- '<span class="vz-source-noimage"><span>PREVIEW COMING SOON</span><strong>'+escape(p.name)+'</strong></span>')+
+ '<span class="vz-source-noimage"><span>'+escape(canPreview(p)?'OPEN ORIGINAL WEBSITE':p.originalChildren?.length?'EXPLORE COLLECTION':'SOURCE PREVIEW UNAVAILABLE')+'</span><strong>'+escape(p.name)+'</strong></span>')+
  '<span class="vz-source-image-top"><span>'+escape(screenshotKind(p))+'</span><span aria-hidden="true">↗</span></span>'+
  '</a>';
 }
@@ -62,10 +64,10 @@ function card(p,i){
  '<div class="vz-source-card-body"><div class="vz-r9-card-title"><h3><a href="'+path(p)+'">'+escape(p.name)+'</a></h3></div><p>'+escape(p.description||'Open the source gallery for details.')+'</p>'+
  '<div class="vz-r9-card-signals"><span><img src="/assets/brand/veloryz-mark.svg" alt="">'+escape(trust)+'</span><span>'+escape(motionLevel(p))+' motion</span><span>'+escape(p.license||'Source terms')+'</span></div>'+
  '<div class="vz-source-price"><span>VELORYZ BUILD FROM</span><strong>'+money(p.price)+'</strong></div>'+
- '<div class="vz-source-card-actions"><a href="'+path(p)+'">Details ↗</a><a href="'+path(p)+'preview/">'+((p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')?'Interactive preview':p.previewImage?'Visual reference':'Preview availability')+' ↗</a><a href="'+createPath(p)+'">'+handoffLabel(p)+' ↗</a></div><div class="vz-r47-card-tools"><button type="button" data-r47-save="'+escape(p.id)+'" aria-pressed="'+savedHere+'">'+(savedHere?'Saved ✓':'Save design')+'</button><button type="button" data-r47-compare="'+escape(p.id)+'" aria-pressed="'+compared+'">'+(compared?'Compared ✓':'Compare')+'</button></div></div></article>';
+ '<div class="vz-source-card-actions"><a href="'+path(p)+'">Details ↗</a><a href="'+path(p)+'preview/?veloryz-studios">'+(canPreview(p)?'Open original website':p.originalChildren?.length?'Browse original designs':'Preview availability')+' ↗</a><a href="'+createPath(p)+'">'+handoffLabel(p)+' ↗</a></div><div class="vz-r47-card-tools"><button type="button" data-r47-save="'+escape(p.id)+'" aria-pressed="'+savedHere+'">'+(savedHere?'Saved ✓':'Save design')+'</button><button type="button" data-r47-compare="'+escape(p.id)+'" aria-pressed="'+compared+'">'+(compared?'Compared ✓':'Compare')+'</button></div></div></article>';
 }
 function score(p){
- return (p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')?400:
+ return canPreview(p)?400:
  (p.previewImageKind==='upstream-screenshot'?290:0)+
  (p.sourceType==='original-veloryz'?200:0)+
  (p.previewImageKind==='published-reference-image'?90:0);
@@ -75,7 +77,7 @@ function priceMatch(p){const n=Number(p.price||6000);return price==='All'||price
 function filtered(items){
  const q=query.toLowerCase();
  const res=items.filter(p=>p.sourceType!=='original-veloryz'&&(category==='All'||p.category===category)&&
-  (rights==='All'||(rights==='imported'?(p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay'):
+  (rights==='All'||(rights==='imported'?canPreview(p):
   rights==='original'?p.sourceType==='original-veloryz':rights==='restricted'?referenceOnly(p):!referenceOnly(p)&&p.rights===rights))&&
   (motion==='All'||motionLevel(p)===motion)&&priceMatch(p)&&(!onlySaved||saved.has(p.id))&&(previewFilter==='All'||previewLabel(p)===previewFilter)&&
   (!q||[p.name,p.category,p.description,p.author,p.license,p.motion].join(' ').toLowerCase().includes(q)));
@@ -87,7 +89,7 @@ function filtered(items){
  return res;
 }
 function stats(items){return{
- total:items.length,live:items.filter(p=>(p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')).length,
+ total:items.length,live:items.filter(canPreview).length,
  originals:items.filter(p=>p.sourceType==='original-veloryz').length,
  candidates:items.filter(p=>p.rights==='candidate'&&!referenceOnly(p)).length
 }}
@@ -147,7 +149,7 @@ function render(){
  '<label><span>Motion level</span><select data-source-motion>'+['All','High','Medium','Low','Varies'].map(v=>'<option'+(v===motion?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
  '<label><span>Starting budget (INR)</span><select data-source-price>'+['All','Under ₹15k','₹15k–₹30k','₹30k+'].map(v=>'<option'+(v===price?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
  '<label><span>Sort</span><select data-source-sort><option value="featured"'+(sort==='featured'?' selected':'')+'>Studio featured</option><option value="price-asc"'+(sort==='price-asc'?' selected':'')+'>Price: low to high</option><option value="price-desc"'+(sort==='price-desc'?' selected':'')+'>Price: high to low</option><option value="name"'+(sort==='name'?' selected':'')+'>Name A–Z</option><option value="motion"'+(sort==='motion'?' selected':'')+'>Motion rich first</option></select></label></div>'+
- '<div class="vz-r47-tools"><label>Preview availability <select data-r47-preview>'+['All','Interactive source','Visual reference','No source image'].map(v=>'<option'+(previewFilter===v?' selected':'')+'>'+v+'</option>').join('')+'</select></label><button type="button" data-r47-saved aria-pressed="'+onlySaved+'">Saved designs ('+saved.size+')</button><a href="#vz-r47-comparison">Compare ('+compare.size+'/'+limit+')</a></div><section class="vz-r47-comparison" id="vz-r47-comparison" aria-label="Compare design directions"><h3>Compare your directions</h3><p data-r47-message role="status" aria-live="polite"></p><div data-r47-comparison>'+comparison()+'</div><p>Estimates are for individual development projects, not a combined checkout or source-code license.</p></section>'+
+ '<div class="vz-r47-tools"><label>Preview availability <select data-r47-preview>'+['All','Hosted website','Interactive source','Design collection','Visual reference','No source image'].map(v=>'<option'+(previewFilter===v?' selected':'')+'>'+v+'</option>').join('')+'</select></label><button type="button" data-r47-saved aria-pressed="'+onlySaved+'">Saved designs ('+saved.size+')</button><a href="#vz-r47-comparison">Compare ('+compare.size+'/'+limit+')</a></div><section class="vz-r47-comparison" id="vz-r47-comparison" aria-label="Compare design directions"><h3>Compare your directions</h3><p data-r47-message role="status" aria-live="polite"></p><div data-r47-comparison>'+comparison()+'</div><p>Estimates are for individual development projects, not a combined checkout or source-code license.</p></section>'+
  '<p class="vz-r20-price-note">Starting build estimates are shown in INR. Final scope, licensing and billing currency are confirmed before work begins.</p><div class="vz-source-filters" role="group" aria-label="Source availability and usage context">'+[
   ['All','All ('+s.total+')'],['imported','Interactive source ('+s.live+')'],['candidate','Source candidate · verification pending'],['review','Source review needed'],['restricted','Reference only']
  ].map(([value,label])=>'<button type="button" data-source-rights="'+value+'" aria-pressed="'+(rights===value)+'">'+label+'</button>').join('')+'</div>'+
