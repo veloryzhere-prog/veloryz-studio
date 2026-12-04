@@ -3,7 +3,7 @@ import {milestoneModel,money,dateLabel,needsDetails} from './milestone-model.mjs
 // Shared by the static browser download and server email attachment.
 export async function renderMilestonePdf(input,deps){
  const m=input.version===1&&input.milestones?input:await milestoneModel(input);
- const {PDFDocument,StandardFonts,rgb,fontkit,fontBase64}=deps;
+ const {PDFDocument,StandardFonts,rgb,PDFString,fontkit,fontBase64}=deps;
  const doc=await PDFDocument.create();doc.registerFontkit(fontkit);
  const regular=await doc.embedFont(Uint8Array.from(atob(fontBase64),c=>c.charCodeAt(0)),{subset:false});
  const bold=await doc.embedFont(Uint8Array.from(atob(boldBase64),c=>c.charCodeAt(0)),{subset:false}),mono=await doc.embedFont(StandardFonts.Courier);
@@ -43,6 +43,10 @@ export async function renderMilestonePdf(input,deps){
  para(m.totalMinor===null?'Budget preference: '+m.budgetText+'. Fee and payment dates require agreement.':'Client budget preference only. Indicative splits; no deposit is due from this draft.',M,641,CW,7.2,1,regular,muted);
  rect(M,661,CW,109);const half=CW/2;
  m.terms.forEach(([label,text],i)=>{const x=M+(i%2)*half+11,top=671+Math.floor(i/2)*48;draw(label.toUpperCase(),x,top,7.7,bold);para(text,x,top+14,half-23,7.4,3,regular,muted);});
+ // Real PDF link annotations sit precisely over the two visible policy URLs.
+ const policyText=m.terms[3][1],policyX=M+half+11,policyTop=733,policySize=7.4;
+ const policyLinks=[['veloryz.online/trust','https://veloryz.online/trust'],['veloryzhere-prog.github.io/veloryz-studiov2/refunds/','https://veloryzhere-prog.github.io/veloryz-studiov2/refunds/index.html']];
+ wrap(policyText,half-23,policySize,regular).slice(0,3).forEach((row,i)=>{for(const [visible,target] of policyLinks){const at=row.indexOf(visible);if(at<0)continue;const left=policyX+regular.widthOfTextAtSize(row.slice(0,at),policySize),right=left+regular.widthOfTextAtSize(visible,policySize),y=H-(policyTop+i*policySize*1.45)-policySize-2;const annotation=doc.context.obj({Type:'Annot',Subtype:'Link',Rect:[left,y,right,y+policySize+4],Border:[0,0,0],A:{S:'URI',URI:PDFString.of(target)}});page.node.addAnnot(doc.context.register(annotation));}});
  para(m.footer,M,780,CW,6.7,3,regular,muted);
  const needsSecond=needsDetails(m);
  if(needsSecond){pageHeader(true);draw('Your requirements, at a glance.',M,136,20,bold);para('This is a concise summary. Full submitted wording is retained in the embedded original-brief.txt and, after registration, in your private workspace.',M,170,CW,9,3,regular,muted);let y=218;
