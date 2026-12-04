@@ -12,7 +12,7 @@ const limit=3;
 try{for(const id of JSON.parse(sessionStorage.getItem('veloryz.market.shortlist.r47')||'[]'))if(typeof id==='string'&&/^[a-z0-9-]{2,100}$/.test(id)&&saved.size<110)saved.add(id);}catch{}
 function persistSaved(){try{sessionStorage.setItem('veloryz.market.shortlist.r47',JSON.stringify([...saved]));}catch{}}
 const referenceOnly=p=>p.rights==='restricted'||/NO LICENSE|CC BY-NC|RESTRICTED|PROPRIETARY|COMMONS CLAUSE/i.test(p.license||'');
-const previewLabel=p=>p.importStatus==='real-upstream-html'?'Interactive source':p.previewImage?'Visual reference':'No source image';
+const previewLabel=p=>(p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')?'Interactive source':p.previewImage?'Visual reference':'No source image';
 const handoffLabel=p=>referenceOnly(p)?'Discuss an independent design':'Request a scoped build';
 let observer=null,loadStarted=false,searchTimer=0;
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -38,7 +38,7 @@ function entries(){
  return [...found.values()];
 }
 const prettyStatus=p=>p.sourceType==='original-veloryz'?['VELORYZ Original','original']:
- p.importStatus==='real-upstream-html'?['Interactive','imported']:
+ (p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')?['Interactive','imported']:
  referenceOnly(p)?['Creative Reference','restricted']:['Studio Collection','review'];
 const screenshotKind=p=>p.sourceType==='original-veloryz'?'Original first-party cover':
  p.previewImageKind==='upstream-screenshot'?'Original screenshot':
@@ -62,10 +62,10 @@ function card(p,i){
  '<div class="vz-source-card-body"><div class="vz-r9-card-title"><h3><a href="'+path(p)+'">'+escape(p.name)+'</a></h3></div><p>'+escape(p.description||'Open the source gallery for details.')+'</p>'+
  '<div class="vz-r9-card-signals"><span><img src="/assets/brand/veloryz-mark.svg" alt="">'+escape(trust)+'</span><span>'+escape(motionLevel(p))+' motion</span><span>'+escape(p.license||'Source terms')+'</span></div>'+
  '<div class="vz-source-price"><span>VELORYZ BUILD FROM</span><strong>'+money(p.price)+'</strong></div>'+
- '<div class="vz-source-card-actions"><a href="'+path(p)+'">Details ↗</a><a href="'+path(p)+'preview/">'+(p.importStatus==='real-upstream-html'?'Interactive preview':p.previewImage?'Visual reference':'Preview availability')+' ↗</a><a href="'+createPath(p)+'">'+handoffLabel(p)+' ↗</a></div><div class="vz-r47-card-tools"><button type="button" data-r47-save="'+escape(p.id)+'" aria-pressed="'+savedHere+'">'+(savedHere?'Saved ✓':'Save design')+'</button><button type="button" data-r47-compare="'+escape(p.id)+'" aria-pressed="'+compared+'">'+(compared?'Compared ✓':'Compare')+'</button></div></div></article>';
+ '<div class="vz-source-card-actions"><a href="'+path(p)+'">Details ↗</a><a href="'+path(p)+'preview/">'+((p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')?'Interactive preview':p.previewImage?'Visual reference':'Preview availability')+' ↗</a><a href="'+createPath(p)+'">'+handoffLabel(p)+' ↗</a></div><div class="vz-r47-card-tools"><button type="button" data-r47-save="'+escape(p.id)+'" aria-pressed="'+savedHere+'">'+(savedHere?'Saved ✓':'Save design')+'</button><button type="button" data-r47-compare="'+escape(p.id)+'" aria-pressed="'+compared+'">'+(compared?'Compared ✓':'Compare')+'</button></div></div></article>';
 }
 function score(p){
- return p.importStatus==='real-upstream-html'?400:
+ return (p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')?400:
  (p.previewImageKind==='upstream-screenshot'?290:0)+
  (p.sourceType==='original-veloryz'?200:0)+
  (p.previewImageKind==='published-reference-image'?90:0);
@@ -75,7 +75,7 @@ function priceMatch(p){const n=Number(p.price||6000);return price==='All'||price
 function filtered(items){
  const q=query.toLowerCase();
  const res=items.filter(p=>p.sourceType!=='original-veloryz'&&(category==='All'||p.category===category)&&
-  (rights==='All'||(rights==='imported'?p.importStatus==='real-upstream-html':
+  (rights==='All'||(rights==='imported'?(p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay'):
   rights==='original'?p.sourceType==='original-veloryz':rights==='restricted'?referenceOnly(p):!referenceOnly(p)&&p.rights===rights))&&
   (motion==='All'||motionLevel(p)===motion)&&priceMatch(p)&&(!onlySaved||saved.has(p.id))&&(previewFilter==='All'||previewLabel(p)===previewFilter)&&
   (!q||[p.name,p.category,p.description,p.author,p.license,p.motion].join(' ').toLowerCase().includes(q)));
@@ -87,12 +87,12 @@ function filtered(items){
  return res;
 }
 function stats(items){return{
- total:items.length,live:items.filter(p=>p.importStatus==='real-upstream-html').length,
+ total:items.length,live:items.filter(p=>(p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')).length,
  originals:items.filter(p=>p.sourceType==='original-veloryz').length,
  candidates:items.filter(p=>p.rights==='candidate'&&!referenceOnly(p)).length
 }}
 function showcase(){
- const picks=entries().filter(p=>p.importStatus==='real-upstream-html').slice(0,3);
+ const picks=entries().filter(p=>(p.importStatus==='real-upstream-html'||p.importStatus==='upstream-html-relay')).slice(0,3);
  return '<div class="vz-source-home-showcase">'+picks.map(p=>
  '<article class="vz-source-home-card">'+art(p)+'<div><span class="vz-source-home-category">'+escape(p.category)+' / VELORYZ STUDIO</span>'+
  '<h3>'+escape(p.name)+'</h3><p>'+escape(p.description)+'</p><strong>From '+money(p.price)+'</strong><a href="'+path(p)+'">Explore design ↗</a></div></article>'

@@ -7,7 +7,7 @@ const escape=(v:unknown)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 export function renderDesignNoticesPage():string{
  const sources=[...catalog.items].sort((a,b)=>a.name.localeCompare(b.name));
  const records=sources.map(item=>{
-  const local=item.importStatus==='real-upstream-html'&&/^[a-z0-9-]+$/.test(item.id);
+  const local=(item.importStatus==='real-upstream-html'||item.importStatus==='upstream-html-relay')&&/^[a-z0-9-]+$/.test(item.id);
   const licenseLink=local?'/design-source-previews/'+item.id+'/LICENSE':'';
   const origin=/^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/?$/.test(item.source)?item.source:'';
   return '<details class="vz-legal-item" id="'+escape(item.id)+'"><summary><span>'+escape(item.name)+'</span><small>'+escape(item.author)+'</small></summary><div class="vz-legal-details">'+
