@@ -1,4 +1,6 @@
 import manifest from './original-source-manifest.json' with {type:'json'};
+import snapshots from './original-html-snapshots.json' with {type:'json'};
+const archived=snapshots as Record<string,string>;
 type Source={repo:string;revision:string;license:string;files:string[];entries:Record<string,string>};
 const sources=manifest as Record<string,Source>;
 const mime:Record<string,string>={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',mjs:'text/javascript; charset=utf-8',json:'application/json',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',ico:'image/x-icon',avif:'image/avif',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',webm:'video/webm',mp4:'video/mp4',glb:'model/gltf-binary',gltf:'model/gltf+json',map:'application/json'};
@@ -11,7 +13,8 @@ export async function serveOriginalSource(request:Request):Promise<Response>{
  if(!src||!Object.hasOwn(src.entries,id)||file.split('/').some(x=>!x||x==='.'||x==='..')||!src.files.includes(file))return fail(404,'Original source file not indexed.');
  const ext=file.split('.').pop()?.toLowerCase()||'';if(!mime[ext])return fail(415,'Unsupported file.');
  try{
- const upstream=await fetch('https://raw.githubusercontent.com/'+src.repo+'/'+src.revision+'/'+file,{redirect:'error',signal:AbortSignal.timeout(12000)});
+ const cached=ext==='html'&&Object.hasOwn(archived,key+'/'+file)?archived[key+'/'+file]:null;
+ const upstream=cached!==null?new Response(cached,{headers:{'Content-Type':'text/html; charset=utf-8'}}):await fetch('https://raw.githubusercontent.com/'+src.repo+'/'+src.revision+'/'+file,{redirect:'error',signal:AbortSignal.timeout(12000)});
  if(!upstream.ok||!upstream.body)return fail(502,'Original publisher file unavailable.');
  const max=16*1024*1024;
  if(Number(upstream.headers.get('content-length')||0)>max)return fail(413,'Original asset too large.');

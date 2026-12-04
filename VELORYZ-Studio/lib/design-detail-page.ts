@@ -48,7 +48,7 @@ const projectUrl=(p:DesignPreviewRecord)=>'/create/?reference='+encodeURICompone
 const info=(p:DesignPreviewRecord)=>({
  id:p.id,name:p.name,localSource:sourcePath(p),...publicImage(p),isRunnable:Boolean(sourcePath(p)),
  fullPreviewUrl:'/design/'+p.id+'/preview/',price:p.price||6000,
- demo:https(p.liveDemo),previewKind:p.previewImageKind||'',mode:sourcePath(p)?'interactive':'visual'
+ originalChildren:(p.originalChildren||[]).map(id=>catalogue.find(x=>x.id===id)).filter((x):x is DesignPreviewRecord=>Boolean(x)).map(x=>({id:x.id,name:x.name})),demo:https(p.liveDemo),previewKind:p.previewImageKind||'',mode:sourcePath(p)?'interactive':'visual'
 });
 const dataScript=(p:DesignPreviewRecord,mode:string)=>{
  const json=JSON.stringify({...info(p),mode}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');

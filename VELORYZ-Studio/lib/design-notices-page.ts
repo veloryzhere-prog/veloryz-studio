@@ -7,11 +7,13 @@ const escape=(v:unknown)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 export function renderDesignNoticesPage():string{
  const sources=[...catalog.items].sort((a,b)=>a.name.localeCompare(b.name));
  const records=sources.map(item=>{
-  const local=(item.importStatus==='real-upstream-html'||item.importStatus==='upstream-html-relay')&&/^[a-z0-9-]+$/.test(item.id);
-  const licenseLink=local?'/design-source-previews/'+item.id+'/LICENSE':'';
-  const origin=/^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/?$/.test(item.source)?item.source:'';
+  const local=item.importStatus==='real-upstream-html'&&/^[a-z0-9-]+$/.test(item.id);
+  const relay=item.importStatus==='upstream-html-relay'&&'originalHtmlPath' in item&&typeof item.originalHtmlPath==='string';
+  const key=relay?String(item.originalHtmlPath).split('/')[2]:'';
+  const licenseLink=local?'/design-source-previews/'+item.id+'/LICENSE':relay&&/^[a-z0-9-]+$/.test(key)?'/original-source-licenses/'+key+'.txt':'';
+  const origin=/^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.\/-]+)?\/?$/.test(item.source)?item.source:'';
   return '<details class="vz-legal-item" id="'+escape(item.id)+'"><summary><span>'+escape(item.name)+'</span><small>'+escape(item.author)+'</small></summary><div class="vz-legal-details">'+
-   '<p>Upstream license: '+escape(item.license)+'. '+(local?'Original HTML is included in the local VELORYZ preview.':'This source is listed for design research; a working application import is not claimed.')+'</p>'+
+   '<p>Upstream license: '+escape(item.license)+'. '+(local?'Original HTML is included in the local VELORYZ preview.':relay?'Original HTML is relayed from the pinned upstream source. Asset rights and browser behavior require verification.':'This source is listed for design research; a working application import is not claimed.')+'</p>'+
    (licenseLink?'<a href="'+escape(licenseLink)+'" target="_blank" rel="noopener">Read original license</a>':'')+
    (origin?'<a href="'+escape(origin)+'" target="_blank" rel="noopener noreferrer">Original publisher / repository</a>':'')+
    (local?'<a href="/design-source-previews/'+escape(item.id)+'/README.md" target="_blank" rel="noopener">Original README</a>':'')+
