@@ -87,11 +87,25 @@ jobs:
           VELORYZ_UI_RELEASE: silk-ui-20261123-r5
           VELORYZ_PROBE_ATTEMPTS: 20
         run: node tools/check-live-ui-release.mjs
-      - name: Verify actual distinct production preview routes
-        run: node tools/check-live-design-previews.mjs
       - name: Verify R49 public assistant inference and private archive denial
         run: node tools/check-live-intelligence-r49.mjs
       - name: Verify R50 private download denial
         run: node tools/check-live-workspace-r50.mjs
       - name: Verify deployed R51 owner shell and access boundary
         run: node tools/check-live-admin-os-r51.mjs
+
+  original-previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: VELORYZ-Studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify actual distinct production preview routes
+        env:
+          VELORYZ_LIVE_URL: https://veloryz.online
+        run: node tools/check-live-design-previews.mjs

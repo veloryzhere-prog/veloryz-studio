@@ -70,8 +70,8 @@ assert.ok(!security.includes('const projectLink='),'Do not reinstate the removed
 assert.ok(!security.includes("projectLink+'</body>'"),'Do not inject retired Create button into document');
 assert.ok(security.includes("'Content-Security-Policy'")&&security.includes('nonce-'),'Existing CSP/nonces must be preserved');
 assert.ok(handler.includes('secureHtml(clientPortalShell,200,true)'),'The Client Portal is excluded from Silk injection');
-assert.ok(handler.includes('secureHtml(renderDesignFullPreview(design),200,true)'),'Immersive design preview is excluded');
-assert.ok(handler.includes('secureHtml(renderDesignPreview(staticDesign),200,true)'),'Design details retain their own UI');
+assert.ok(handler.includes('secureHtml(renderDesignFullPreview(design,selection),200,true)'),'Immersive design preview is excluded');
+assert.ok(handler.includes('secureHtml(renderDesignPreview(staticDesign,selection),200,true)'),'Design details retain their own UI');
 assert.ok(handler.includes('return secureHtml(adminShell,200,true)'),'Admin UI is excluded');
 assert.ok(handler.includes('const response=secureHtml(html,known?200:404)'),'Normal public pages use the shared renderer');
 
