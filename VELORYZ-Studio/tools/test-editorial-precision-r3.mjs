@@ -28,3 +28,8 @@ test('route scope and accessibility rules exist',()=>{
  assert.match(css,/html\[data-vz-editorial\]/);assert.match(css,/prefers-reduced-motion:reduce/);
  assert.match(css,/:focus-visible/);assert.match(js,/path!=='\/'/);assert.match(js,/studio:route/);
 });
+
+test('standalone pages set scope before paint',()=>{
+ for(const p of ['lib/design-detail-page.ts','lib/knowledge-v8.ts','lib/motion-hub-page.ts']) assert.match(read(p),/<html data-vz-editorial/);
+ assert.match(read('public/editorial-precision-r3.css'),/#main \.ch-head/);
+});

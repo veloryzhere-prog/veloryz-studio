@@ -29,7 +29,7 @@ const publicImage=(design:DesignPreviewRecord)=>{
  return {image:publisher?'/studio-preview-images/'+design.id:'',fallbackImage:publisher};
 };
 const head=(name:string,description:string,mode:'detail'|'immersive')=>
- '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+ '<!doctype html><html data-vz-editorial lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
  '<meta name="robots" content="noindex,follow"><meta name="theme-color" content="#17151a">'+
  '<title>'+esc(name)+' — '+(mode==='immersive'?'Immersive Live Preview':'Website Design')+' | VELORYZ Studio</title>'+
  '<meta name="description" content="'+esc(description)+'">'+

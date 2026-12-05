@@ -21,7 +21,7 @@ import { getPublished, handleApi } from './cms-api.mjs';
 import { studioDocsRoutes, studioDocsSummaries, studioDocsCategories } from './studio-docs-routes.mjs';
 export const dynamic = 'force-dynamic';
 // Scope editorial changes to non-home responses. Never touch the reference homepage.
-const editorial = (html:string) => html.replace('</head>', '<link rel="stylesheet" href="/editorial-precision-r3.css?v=20261205-1"><script src="/editorial-precision-r3.js?v=20261205-1" defer></script> </head>');
+const editorial = (html:string) => html.replace(/<html(?=\s|>)/i,'<html data-vz-editorial').replace('</head>', '<link rel="stylesheet" href="/editorial-precision-r3.css?v=20261205-1"><script src="/editorial-precision-r3.js?v=20261205-1" defer></script> </head>');
 const isDocumentPath=(p:string)=>p==='/docs'||p.startsWith('/docs/')||p==='/help/studio'||p.startsWith('/help/studio/');
 const htmlDocumentPath=(p:string)=>{
  const base=canonicalPath(p);
