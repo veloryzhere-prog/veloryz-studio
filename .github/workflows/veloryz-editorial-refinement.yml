@@ -1,0 +1,34 @@
+name: VELORYZ editorial refinement checks
+on:
+  pull_request:
+    paths:
+      - 'VELORYZ-Studio/public/editorial-precision-r3.*'
+      - 'VELORYZ-Studio/public/veloryz-open-library.js'
+      - 'VELORYZ-Studio/lib/page-handler.ts'
+      - 'VELORYZ-Studio/lib/design-detail-page.ts'
+      - 'VELORYZ-Studio/tools/test-editorial-precision-r3.mjs'
+      - '.github/workflows/veloryz-editorial-refinement.yml'
+permissions:
+  contents: read
+jobs:
+  source-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: VELORYZ-Studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify scripts and route isolation
+        run: |
+          node --check public/editorial-precision-r3.js
+          node --check public/veloryz-open-library.js
+          node --test tools/test-editorial-precision-r3.mjs
+      - name: Verify catalogue filtering and exact original preview routing
+        run: |
+          node tools/test-marketplace-r47.mjs
+          node tools/test-design-market-r9.mjs
+          node tools/test-design-viewer-runtime.mjs
