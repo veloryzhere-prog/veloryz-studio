@@ -42,7 +42,7 @@ const head=(name:string,description:string,mode:'detail'|'immersive')=>
   '<link rel="stylesheet" href="/veloryz-silk-2026.css?v=20261123-route-r5">'+
   '<script src="/veloryz-silk-2026.js?v=20261123-route-r5" defer></script>'+ 
   '<link rel="stylesheet" href="/reference-elegance-r5.css?v=20261123-editorial-r5">':'')+
- '<script src="/veloryz-design-preview.js?v=20261204-original-fix-v5" defer></script></head>';
+ '<script src="/veloryz-design-preview.js?v=20261204-original-fix-v5" defer></script><link rel="stylesheet" href="/editorial-precision-r3.css?v=20261205-1"><script src="/editorial-precision-r3.js?v=20261205-1" defer></script></head>';
 const brand=()=>'<a class="vz-market-brand" href="/" aria-label="VELORYZ Studio home"><img src="/assets/brand/official/Main-Dark-Ink-Transparent.webp" width="128" height="46" alt="VELORYZ Studio" decoding="async"><span class="vz-market-brand-text">VELORYZ<small>CREATIVE & TECHNOLOGY STUDIO</small></span></a>';
 const referenceOnly=(p:DesignPreviewRecord)=>p.rights==='restricted'||/NO LICENSE|CC BY-NC|RESTRICTED|PROPRIETARY|COMMONS CLAUSE/i.test(p.license||'');
 const hasPreview=(p:DesignPreviewRecord)=>Boolean(hostedPreviewUrl(p.liveDemo)||sourcePath(p));
@@ -134,14 +134,14 @@ export function renderDesignPreview(p:DesignPreviewRecord,selection=selectDesign
  return title+'<body class="vz-market-body"><a class="vz-market-skip" href="#main">Skip to main content</a><div class="vz-market-site">'+
  '<header class="vz-market-nav">'+brand()+'<nav aria-label="Primary navigation"><a href="/design/">All designs</a><a href="/studio/">Studio</a><a class="vz-market-nav-cta" href="'+projectUrl(p)+'">Start a project ↗</a></nav></header>'+
  '<main id="main"><div class="vz-market-breadcrumb"><a href="/design/">Design Collection</a><span>/</span><span>'+esc(p.category)+'</span><span>/</span><strong>'+name+'</strong></div>'+
- '<section class="vz-market-project-hero"><div class="vz-market-project-lead"><span class="vz-market-eyebrow"><i></i> VELORYZ STUDIO / CURATED EXPERIENCE · '+esc(p.category)+'</span>'+
+ '<section class="vz-market-project-hero vz-r3-detail-layout"><div class="vz-market-project-lead"><span class="vz-market-eyebrow"><i></i> VELORYZ STUDIO / CURATED EXPERIENCE · '+esc(p.category)+'</span>'+
  '<h1>'+name+'</h1><p>'+esc(p.description)+'</p>'+
  '<div class="vz-market-hero-tags"><span>'+esc(isLive?'Interactive original-site preview':'Visual design reference')+'</span><span>Customizable with VELORYZ</span><span>Responsive project scope</span></div>'+
  '<div class="vz-market-hero-actions"><a class="vz-market-btn" href="'+url+'">'+(isLive?'View interactive preview':'View source reference')+' <span>↗</span></a><a class="vz-market-textbtn" href="#vz-market-overview">Project overview ↓</a></div></div>'+
+ '<section class="vz-market-hero-image">'+imageHTML+'<a href="'+url+'" class="vz-market-image-play"><span>↗</span> '+(isLive?'Open immersive preview':'Explore source reference')+'</a>'+
+ '<div class="vz-market-image-credit"><span>VELORYZ DESIGN COLLECTION</span><span>PROJECT '+slug.toUpperCase()+'</span></div></section>'+
  '<aside class="vz-market-pricebox" aria-label="Starting project pricing"><span>STARTING FROM</span><div>'+price+'<small>INR</small></div><p>Estimated starting price for a VELORYZ Studio customization project.</p>'+
  '<p>Recorded source license: '+esc(p.license||'Unverified')+'. '+(referenceOnly(p)?'Reference only: request an independent design; reuse is not offered.':'Source and asset rights require verification before reuse.')+'</p><a href="/legal/design-notices/#'+esc(p.id)+'">Source and licensing details ↗</a><a class="vz-market-btn" href="'+projectUrl(p)+'">'+(referenceOnly(p)?'Discuss an independent design':'Request a scoped build')+' ↗</a><span class="vz-market-price-note">No payment taken here · Final scope & rights confirmed before agreement</span></aside></section>'+
- '<section class="vz-market-hero-image">'+imageHTML+'<a href="'+url+'" class="vz-market-image-play"><span>↗</span> Open immersive preview</a>'+
- '<div class="vz-market-image-credit"><span>VELORYZ DESIGN COLLECTION</span><span>PROJECT '+slug.toUpperCase()+'</span></div></section>'+
  '<section class="vz-market-editorial" id="vz-market-overview"><div class="vz-market-editorial-head"><span class="vz-market-eyebrow">01 / THE CONCEPT</span><h2>'+esc(headings[p.category]||'Build something distinctive.')+'</h2></div>'+
  '<div class="vz-market-editorial-copy"><p>'+esc(p.description)+' This design is part of a collection of real digital references selected by VELORYZ for custom website and interface projects.</p>'+
  '<div class="vz-market-specs"><div><span>Discipline</span><strong>'+esc(p.category)+'</strong></div><div><span>Experience</span><strong>'+esc(isLive?'Live interactive website':'Visual design exploration')+'</strong></div><div><span>Studio starting estimate</span><strong>'+price+'</strong></div><div><span>Delivery</span><strong>Scoped with the VELORYZ team</strong></div></div></div></section>'+

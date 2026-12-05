@@ -20,6 +20,8 @@ import { publicOrigin,canonicalPath } from './site-origin.mjs';
 import { getPublished, handleApi } from './cms-api.mjs';
 import { studioDocsRoutes, studioDocsSummaries, studioDocsCategories } from './studio-docs-routes.mjs';
 export const dynamic = 'force-dynamic';
+// Scope editorial changes to non-home responses. Never touch the reference homepage.
+const editorial = (html:string) => html.replace('</head>', '<link rel="stylesheet" href="/editorial-precision-r3.css?v=20261205-1"><script src="/editorial-precision-r3.js?v=20261205-1" defer></script> </head>');
 const isDocumentPath=(p:string)=>p==='/docs'||p.startsWith('/docs/')||p==='/help/studio'||p.startsWith('/help/studio/');
 const htmlDocumentPath=(p:string)=>{
  const base=canonicalPath(p);
@@ -132,11 +134,11 @@ export async function GET(request: Request) {
  if(path==='/googleb802659617480672.html')return new Response('google-site-verification: googleb802659617480672.html',{
   status:200,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'}
  });
- if(path==='/reviews.html'||path==='/reviews'||path==='/reviews/')return secureHtml(renderReviewsPage(),200);
- if(path==='/roadmap.html'||path==='/roadmap'||path==='/roadmap/')return secureHtml(renderRoadmapPage(),200);
+ if(path==='/reviews.html'||path==='/reviews'||path==='/reviews/')return secureHtml(editorial(renderReviewsPage()),200);
+ if(path==='/roadmap.html'||path==='/roadmap'||path==='/roadmap/')return secureHtml(editorial(renderRoadmapPage()),200);
  if(path==='/.well-known/security.txt')return new Response('Contact: mailto:veloryz.here@gmail.com\nExpires: 2027-11-22T00:00:00Z\nPreferred-Languages: en\nCanonical: https://veloryz.online/.well-known/security.txt\n',{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public,max-age=86400','X-Content-Type-Options':'nosniff'}});
  if(path==='/admin/reviews.html')return new Response(null,{status:302,headers:{Location:new URL('/admin/#/reviews',request.url).toString(),'Cache-Control':'no-store','X-Robots-Tag':'noindex,nofollow'}});
- if(path==='/client'||path==='/client/')return secureHtml(clientPortalShell,200,true);
+ if(path==='/client'||path==='/client/')return secureHtml(editorial(clientPortalShell),200,true);
  // Immersive first-party VELORYZ preview: no outer-page scrolling, so original
  // scroll-driven motion runs inside the actual source site's own document.
  const previewMatch=path.match(/^\/design\/([a-z0-9-]+)\/preview\/?$/);
@@ -281,7 +283,7 @@ export async function GET(request: Request) {
   }
   html=html.replace('</head>',`<script type="application/ld+json">${serialise(structured)}</script></head>`);
  }
- const response=secureHtml(html,known?200:404);
+ const response=secureHtml(known&&normal!=='/'?editorial(html):html,known?200:404);
  if(!import.meta.env.DEV&&base!==new URL(request.url).origin)response.headers.set('X-Robots-Tag','noindex, nofollow');
  return response;
 }

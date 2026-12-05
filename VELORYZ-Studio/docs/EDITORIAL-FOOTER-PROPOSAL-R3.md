@@ -1,0 +1,8 @@
+# VELORYZ footer proposal — editorial trust index (not installed)
+Homepage and all current footer markup remain unchanged until approval.
+## Layout
+Warm ivory or deep espresso (sample #26211c), 1440px max content, 64px desktop / 20px mobile gutter. A concise invitation "Let's make it matter." and one contact action. Four columns: Studio (Work, Services, Studio, Process), Explore (Design marketplace, Motion Hub, Project Creator, Pricing), Support (Help Centre, Documentation, Project guides, Client portal, Report a bug), Contact (verified studio email, Contact page, Book a conversation). A second documentation row: Studio handbook, project guides, architecture, privacy and copyright. Links must resolve before release; existing documentation collections and /terms/ are authoritative.
+## Policy strip
+Prominent, always visible "Refund & cancellation policy" alongside Privacy, Terms and Cookies. Use existing /terms/ until a separately approved canonical refund page is published. Do not create financial promises or invent eligibility. Proposed design: warm clay outlined link, short subtitle "Understand cancellations and project refunds before you commit", subtle directional arrow and underline on hover/focus; no continuous pulse or gating. No fake trust seals.
+## Motion and responsive
+Hover directional underline, rolling arrow (180–250ms), press compression only, keyboard focus ring, reduced-motion static equivalent. Four columns desktop, two tablet, one/two mobile depending on width; all links accessible without hover, target 44px. Footer wordmark from official asset, restrained legal baseline. No change to the existing footer in this PR.
